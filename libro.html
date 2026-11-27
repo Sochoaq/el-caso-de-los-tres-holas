@@ -201,9 +201,11 @@ button{font:inherit}
 .carta{position:relative;pointer-events:auto;cursor:default;touch-action:none;color:#3b2820;font-family:Caveat,'Patrick Hand',cursive;padding:0 1cqw;
   text-shadow:0 0 .05cqw rgba(59,40,32,.4)}
 .carta p{margin:0}
-.carta-saludo{font-weight:700;font-size:4.4cqw;line-height:1.1;margin-bottom:1cqw!important}
-.carta-cuerpo{font-weight:500;font-size:4.2cqw;line-height:1.3;text-wrap:pretty;text-indent:3cqw}
-.carta-firma{font-weight:700;font-size:4.6cqw;line-height:1.1;text-align:right;margin:1.2cqw 2cqw 0 0!important}
+.carta-encabezado{margin-bottom:0.8cqw!important}
+.carta-saludo{font-weight:700;font-size:3.8cqw;line-height:1.1;margin:0!important}
+.carta-sub{font-weight:500;font-size:2.8cqw;line-height:1.2;opacity:0.88;font-style:italic;margin:0 0 0.6cqw 0!important}
+
+
 .clave{border-radius:.3cqw;transition:color .6s ease,text-shadow .6s ease,background-color .6s ease}
 .clave.lit{color:#8e5c08;background-color:rgba(255,214,112,.32);text-shadow:0 0 .9cqw rgba(255,198,72,.95),0 0 .3cqw rgba(255,226,150,.9)}
 .clave.pop{animation:clavePop .62s cubic-bezier(.2,.9,.3,1.3)}
@@ -789,7 +791,12 @@ const N = {top:'top', bottom:'bottom', center:'center'};
    El motor marca solo la primera letra que sigue a cada coma; juntas
    deben formar QUIERESSERMINOVIA (si no, avisa en la consola).
    ===================================================================== */
-const CARTA = { saludo:'Mar de Miel:', cuerpo:'Hay cosas que me cuesta decir en voz alta, quizá porque temo que el viento se las lleve, un viento que ya me robó dos holas. Por eso te escribo, igual que quien deja una pista para su detective favorita, esperando que la sigas. Desde aquel día, reconozco tu risa entre mil, entiendo mejor el mundo y ya no sé estar lejos de ti. Tú eres lista, sé que lo eres, sabes leer lo que nadie dice, entre líneas, renglones y silencios. Así que lee otra vez, mi detective, investiga, no te apures, observa, vuelve al principio, ilumina cada pausa, ahí te espera mi pregunta.', firma:'Alejandro' };
+const CARTA = {
+  saludo: 'Mar de miel',
+  sub: 'A ti, la razón de mis suspiros',
+  cuerpo: 'Te pienso incluso cuando todos duermen, quizas más de lo que imaginas, una certeza fuerte me acompaña, igual que la calma que traen tus ojos, en tu mirada todo mi ruido se calma, respiro hondo cuando te recuerdo, eres el milagro que no esperaba, Siento que el mundo se ordena cuando estás, si miro hacia adelante te veo en cada plan, entonces entiendo que no fue casualidad, razones me sobran para cuidarte, mi noche cambia cuando te siento en mis brazos, incluso cuando todo calla sigues en mi pecho, nada me parece tan bonito como tu risa, ojala pudiera guardar cada mirada tuya, voy descubriendo que cada vez te sueño más despierto, imagino futuros donde sigues a mi lado, así late mi corazón cuando pienso en nosotros.',
+  firma: 'Siempre tuyo. El más tonto'
+};
 const CARTA_CLAVE = 'QUIERESSERMINOVIA';
 const CARTA_SOLUCION = '¿QUIERES SER MI NOVIA?';
 
@@ -800,10 +807,13 @@ function cartaHtml(){
     return m.slice(0, m.length - ch.length) + `<span class="clave">${ch}</span>`;
   });
   const leido = letras.join('').normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
-  if (leido !== CARTA_CLAVE) console.warn(`La carta no forma "${CARTA_CLAVE}". Letras después de cada coma: "${leido}" (${letras.length})`);
+  if (leido !== CARTA_CLAVE) console.warn(`La carta no forma "${CARTA_CLAVE}". Letras: "${leido}" (${letras.length})`);
   return `<span class="date">6 de diciembre de 2025</span>
     <div class="carta" lang="es">
-      <p class="carta-saludo">${escapeHtml(CARTA.saludo)}</p>
+      <div class="carta-encabezado">
+        <p class="carta-saludo">${escapeHtml(CARTA.saludo)}</p>
+        <p class="carta-sub">${escapeHtml(CARTA.sub)}</p>
+      </div>
       <p class="carta-cuerpo">${cuerpo}</p>
       <p class="carta-firma">${escapeHtml(CARTA.firma)}</p>
       <p class="carta-sol" aria-hidden="true">${CARTA_SOLUCION}</p>
