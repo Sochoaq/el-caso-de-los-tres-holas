@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion del cuento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf4e8; --ink:#3b2820; --muted:#76604f; --card:#fffdf8; --line:#eadfcb;
+  --sun:#f7c631; --honey:#f5b841; --honey-d:#a8690a; --night:#1b1f3b; --sea:#0fa3b1;
+  --magic:#6a3fa0; --magic-bg:#f3ecfb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 16px 80px}
+header{text-align:center;padding:24px 0 8px}
+header h1{font-family:Fredoka;font-weight:700;font-size:clamp(30px,5vw,52px);margin:0;line-height:1.1}
+header h1 span{color:var(--honey-d)}
+header p{color:var(--muted);margin:10px auto 0;max-width:660px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+nav a{font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+section{margin-top:56px}
+h2{font-family:Fredoka;font-size:30px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:780px}
+
+/* estilo elegido */
+.style{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:24px;align-items:start}
+.style img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+@media (max-width:760px){.style{grid-template-columns:1fr}}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.trait{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.trait b{font-family:Fredoka;font-size:16px;display:block}
+.prompt{background:#2b2118;color:#f7ead2;border-radius:14px;padding:14px 16px;font-family:Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin:8px 0 0;position:relative}
+.prompt .copy{position:absolute;top:8px;right:8px;font-family:Nunito;font-weight:800;font-size:12px;border:0;border-radius:999px;padding:4px 10px;background:var(--honey);color:#3a2600;cursor:pointer}
+.k{font-weight:800;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-top:16px}
+
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.who{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.who h3{font-family:Fredoka;margin:0 0 4px;font-size:20px}
+.who .role{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--honey-d)}
+.who p{margin:6px 0 0;font-size:14.5px}
+.who.m{background:var(--magic-bg);border-color:#ddcdf2}
+.who.m .role{color:var(--magic)}
+
+/* letra */
+.typo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center}
+.typo .demo{background:linear-gradient(160deg,#fff4cf,#ffe08a);border-radius:14px;padding:24px}
+.typo table{font-size:14.5px;border-collapse:collapse}
+.typo td{padding:4px 12px 4px 0;vertical-align:top}
+.typo td:first-child{color:var(--muted);white-space:nowrap}
+.bubble{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:4px 14px;margin-top:12px;font-family:'Patrick Hand';font-size:20px}
+.bubble.think{border-style:dashed;border-radius:26px;font-size:18px;margin-left:6px}
+@media (max-width:760px){.typo{grid-template-columns:1fr}}
+
+/* reglas */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rule b{font-family:Fredoka;font-size:18px;display:block;margin-bottom:2px}
+.rule span{font-size:14.5px;color:var(--muted)}
+
+/* guion */
+.act{font-family:Fredoka;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:38px 0 12px;display:flex;align-items:center;gap:10px}
+.act::before{content:"";width:28px;height:10px;border-radius:5px;background:var(--c)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pages .spread{grid-column:1/-1}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:760px){.spread{grid-template-columns:1fr}}
+.thumb{position:relative;aspect-ratio:1;display:grid;padding:14px;color:#fff;overflow:hidden}
+.spread .thumb{aspect-ratio:2/1;grid-template-columns:1fr 1fr;gap:28px}
+.spread .thumb::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.55);z-index:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0}
+.txt{font-family:Fredoka;font-weight:500;font-size:clamp(13px,1.45vw,17px);line-height:1.25;background:rgba(27,20,16,.55);border-radius:10px;padding:6px 9px;align-self:flex-start;max-width:100%}
+.txt.date{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px}
+.bubbles{display:flex;gap:5px;flex-wrap:wrap}
+.b{font-family:'Patrick Hand';font-size:14px;color:var(--ink);background:#fff;border-radius:12px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.b.t{border:2px dashed var(--ink);background:#fffbe8}
+.num{font-family:Fredoka;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);border-radius:999px;padding:2px 10px;align-self:flex-end}
+.info{padding:14px 16px 16px;font-size:14.5px}
+.info h3.ph{font-family:Fredoka;font-size:18px;margin:0 0 6px}
+.info p{margin:5px 0}
+.real{color:var(--ink)}
+.magia{background:var(--magic-bg);border:1px solid #ddcdf2;border-radius:10px;padding:7px 10px;margin:8px 0}
+.magia b{color:var(--magic)}
+.egg{color:var(--honey-d)}
+footer{margin-top:60px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<div style="background:#fff8ea; border-left:4px solid #f5b841; padding:12px 16px; margin:20px 0; border-radius:4px;">
+  <h4 style="margin:0 0 6px; color:#8c5a1e;">🔍 Acertijo de aniversario: Las Comas de Miel</h4>
+  <p style="margin:0; font-size:14px; line-height:1.5;">Oculto a lo largo de los casos mediante 10 comas doradas (&lt;span class="coma-miel"&gt;,&lt;/span&gt;). Al reunir las palabras que nacen de cada coma, Mar de Miel descubre la pregunta secreta de Alejandro: <b>«Quiero caminar siempre a tu lado, siempre tuyo… ¿quieres ser mi novia por siempre?»</b>.</p>
+</div>
+
+<div class="wrap">
+
+<header>
+  <h1>El caso de los tres holas<br><span>Un misterio que nunca quiero cerrar</span></h1>
+  <p>Edición Maestra Unificada de Alejandro y Mar de Miel · 44 páginas (24 vistas) · 21 × 21 cm</p>
+  <nav>
+    <a href="#estilo">1 · Estilo</a>
+    <a href="#personajes">2 · Personajes</a>
+    <a href="#letra">3 · Letra</a>
+    <a href="#guion">4 · Página por página</a>
+  </nav>
+</header>
+
+<!-- ============ ESTILO ============ -->
+<section id="estilo">
+  <h2>1 · El estilo elegido</h2>
+  <div class="style">
+    <img src="estilo_elegido_abeja.png" alt="Referencia de estilo: la pareja volando sobre una abeja gigante">
+    <div>
+      <p class="lead" style="margin-bottom:8px">Es un cuento pintado a mano: gouache suave con textura de lápiz de color sobre papel. Se siente como un libro infantil clásico con aire de película Ghibli. Es tierno y sencillo, y deja que la magia se vea.</p>
+      <div class="traits">
+        <div class="trait"><b>Caras</b>Redondas, ojos grandes y brillantes con destellos blancos (como en el estilo F), mejillas rosadas y sonrisa pequeña.</div>
+        <div class="trait"><b>Proporciones</b>Cabeza un poco grande, alrededor de 1:4. Tierno, pero no chibi.</div>
+        <div class="trait"><b>Línea</b>Contorno café suave, nunca negro duro.</div>
+        <div class="trait"><b>Color</b>Azul cielo fresco, verde pasto, miel dorada y nubes pintadas.</div>
+      </div>
+      <div class="k">Prompt de estilo fijo (va al inicio de cada ilustración)</div>
+      <div class="prompt" id="p-style"><button class="copy" data-copy="p-style">Copiar</button>Hand-painted 2D children's picture book illustration, soft gouache and colored-pencil texture on warm paper grain, cozy Studio-Ghibli-inspired storybook feel. Cute rounded character design: large round glossy dark-brown eyes with small white sparkle highlights, rosy blush cheeks, small gentle smiles, slightly large heads (about 1:4 head-to-body ratio), soft warm-brown outlines (never hard black). Fresh sky blue, grass green and warm honey-gold palette, painterly fluffy clouds, whimsical and tender. No text, no letters, no speech bubbles, no watermark.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERSONAJES ============ -->
+<section id="personajes">
+  <h2>2 · Personajes</h2>
+  <p class="lead">Ellos dos tal como son, más dos personajes mágicos. Los fondos y el estilo son los de la abeja, y Mar de Miel sigue la <b>Opción A (Ghibli / Cuento Clásico Fiel)</b> inspirada en su foto real. Ambos van con <b>cabello negro</b>, como en la vida real (en la imagen de la abeja aparecen castaños).</p>
+  <div class="cast">
+    <div class="who">
+      <span class="role">Protagonista</span>
+      <h3>Alejandro</h3>
+      <p>Cabello negro corto con flequillo despeinado y piel clara. Tiene los mismos ojos grandes y brillantes para que haga juego con ella, y se le cierran al reír. Se sonroja fácil. <b>Siempre</b> lleva reloj plateado en la muñeca izquierda y manilla negra en la derecha.</p>
+    </div>
+    <div class="who" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:18px;align-items:start">
+      <img src="ref_mar_real.jpg" alt="Referencia real de Mar de Miel (Opción A)" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:62% 35%;border-radius:12px;display:block">
+      <div>
+        <span class="role">Protagonista · Opción A (Ghibli / Cuento Clásico Fiel)</span>
+        <h3>Mar de Miel</h3>
+        <p>Pintada en el estilo gouache de la abeja siguiendo la <b>Opción A</b>: piel clara-cálida suave, rostro ovalado con pómulos delicados y hoyuelo sutil, cejas oscuras pobladas bien definidas y ojos café oscuro almendrados de mirada dulce y serena. Cabello negro azabache, liso en la coronilla con raya natural, recogido detrás de su oreja izquierda dejando ver su arete dorado, y ondas largas cayendo por la espalda. Sonrisa cerrada serena en rosa natural.</p>
+        <p><b>Continuidad:</b> aretes dorados (estrellitas o argollas), pulsera morada trenzada en la muñeca derecha, moña negra en la izquierda, uñas vino y, desde el 6 de diciembre, su delicado anillo de flor.</p>
+        <div class="k">Prompt de Mar de Miel (pegar después del prompt de estilo)</div>
+        <div class="prompt" id="p-her"><button class="copy" data-copy="p-her">Copiar</button>Mar de Miel: a sweet young woman with warm light-tan skin, jet-black hair parted naturally—smooth at the crown, tucked behind her left ear to show a small gold star/hoop earring, and cascading in long voluminous waves down her back. Soft oval face with delicate cheekbones, defined dark eyebrows, warm almond-shaped dark-brown eyes with white sparkle highlights, rosy blush cheeks, a serene gentle closed-lip smile in natural pink, a braided purple bracelet on her right wrist, black hair tie on her left wrist, wine-red nails. Adorable and faithful to her real face in every illustration.</div>
+      </div>
+    </div>
+    <div class="who m">
+      <span class="role">Personaje mágico</span>
+      <h3>Chispa</h3>
+      <p>Una abejita de luz color miel que nace del tercer "Holaa". Es la que une la historia: susurra secretos, cose hilos de miel y ayuda con el sillón. Es pequeñita, redonda, brilla y tiene alas color menta.</p>
+    </div>
+    <div class="who m">
+      <span class="role">Personaje mágico</span>
+      <h3>La Abeja Grande</h3>
+      <p>Cuando ella dice "sí" entre los girasoles, Chispa crece y se vuelve la abeja gigante y peluda de tu referencia. Desde entonces los lleva volando a todas sus aventuras, hasta San Andrés.</p>
+    </div>
+  </div>
+  <div class="k">¿Por qué una abeja?</div>
+  <p style="margin:4px 0 0;max-width:780px">Mar de <b>Miel</b> → abejas. El libro termina en San Andrés "donde el Mar y la Miel se encuentran": el nombre de ella cierra la historia.</p>
+</section>
+
+<!-- ============ LETRA ============ -->
+<section id="letra">
+  <h2>3 · Letra del libro</h2>
+  <div class="typo">
+    <div class="demo">
+      <div style="font-family:Fredoka;font-weight:700;font-size:30px;line-height:1.1;color:#5a3200">Todo empezó<br>con tres holas</div>
+      <p style="font-family:Nunito;font-weight:600;font-size:17px;margin:10px 0 0">El tercero llevaba una chispa dentro.</p>
+      <span class="bubble">Holaa</span>
+    </div>
+    <table>
+      <tr><td>Títulos y fechas</td><td><b>Fredoka</b> Bold, 28–36 pt, color café <code>#3B2820</code></td></tr>
+      <tr><td>Narración</td><td><b>Nunito</b> SemiBold, 16–18 pt</td></tr>
+      <tr><td>Globos</td><td><b>Patrick Hand</b>, 18–20 pt, en globo blanco con borde café</td></tr>
+      <tr><td>Pensamientos</td><td><b>Patrick Hand</b> en globo con borde punteado</td></tr>
+    </table>
+  </div>
+  <div class="rules" style="margin-top:16px">
+    <div class="rule"><b>Máximo 15–22 palabras</b><span>de narración por media página. El dibujo cuenta la magia y el texto cuenta lo real.</span></div>
+    <div class="rule"><b>Ilustración sin texto</b><span>Todas las imágenes se generan sin letras. El texto y los globos se ponen encima en Canva.</span></div>
+    <div class="rule"><b>Margen de 1,8 cm junto al lomo</b><span>Sangrado de 3 mm. En Canva: Archivo → Ver → Mostrar márgenes y sangrado.</span></div>
+  </div>
+</section>
+
+<!-- ============ GUION ============ -->
+<section id="guion">
+  <h2>4 · Página por página</h2>
+  <p class="lead">Cada página tiene dos capas: <b>lo real</b> (tu boceto, con los chistes intactos) y <b class="magia" style="padding:0 6px;border:0;border-radius:4px">la magia</b> (lo que el dibujo le agrega de fantasía). Abajo de cada miniatura está el texto exacto para pegar en Canva.</p>
+
+  <div class="pages">
+    <div class="pg">
+      <div class="thumb" style="background:linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 30%,#f7c631 55%,#0fa3b1 100%)">
+        <div class="half">
+          <div class="txt" style="font-weight:700;font-size:20px">Nuestra historia<br><span style="font-size:14px;font-weight:500">De tres holas a un hogar</span></div>
+          <span class="num">p. 1 · Portada</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Portada</h3>
+        <p class="magia"><b>La magia:</b> los dos volando sobre la Abeja Grande, de espaldas, ella con la cabeza en el hombro de él. Abajo se ve todo su mundo de izquierda a derecha: la noche con murciélagos, el campo de girasoles, las montañas, el desierto y el mar turquesa.</p>
+        <p class="egg"><b>Easter egg:</b> tres globitos de "hola" flotando como estrellas.</p>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="thumb" style="background:linear-gradient(170deg,#faf4e8,#f7c631)">
+        <div class="half">
+          <div class="txt">Para Mar de Miel,<br>la chispa que lo encendió todo.</div>
+          <div class="txt date">6·12·2025 → 6·12·2026</div>
+          <span class="num">p. 2 · Dedicatoria</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Dedicatoria</h3>
+        <p class="magia"><b>La magia:</b> Chispa dormida dentro de un girasol pequeño, con mucho espacio vacío alrededor para el texto.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="act" style="--c:#5c4768">Prólogo · La flor entre todas las flores</div>
+  <div class="pages">
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(120deg,#171b36 0%,#2b244d 52%,#5c4768 100%)">
+        <div class="half">
+          <div class="txt">Hace ya varios años, yo ya te había visto desde lejos.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Entre todas las flores, tú brillabas distinto: eras mi flor.</div>
+          <span class="num">pp. 3–4 · Prólogo</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">La flor entre todas las flores</h3>
+        <p class="real"><b>Lo real:</b> años antes del 6 de octubre de 2025, Alejandro ya había visto a Mar de Miel de lejos en su mismo mundo/campus.</p>
+        <p class="magia"><b>La magia (El Principito × Ghibli):</b> un jardín crepuscular de flores índigo y lavanda apagado. Alejandro la contempla desde un sendero tranquilo a la izquierda; a la derecha, Mar de Miel (Opción A) brilla con un aura tibia color miel dorada entre pétalos luminosos, como la flor única de su historia.</p>
+        <p class="egg"><b>Easter egg:</b> un brote diminuto de girasol aún cerrado entre las flores lavanda y tres luciérnagas doradas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="act" style="--c:#3e2f5b">Acto I · Las noches mágicas</div>
+  <div class="pages">
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#1b1f3b,#3e2f5b 60%,#5a4a8a)">
+        <div class="half">
+          <div class="txt date">6 de octubre de 2025</div>
+          <div class="txt">Un día envié mis holas por el viento de la noche… pero el viento travieso se llevó los dos primeros.</div>
+          <div class="bubbles"><span class="b">Hola</span><span class="b">Holaa</span><span class="b">¿Un mensaje que no carga?</span></div>
+        </div>
+        <div class="half">
+          <div class="bubbles"><span class="b">Solo te vi por Luis y quise conocerte</span></div>
+          <div class="txt">Nuestro amigo Luis te avisó la verdad. Y del tercer farolito nació Chispa.</div>
+          <span class="num">pp. 5–6</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Los mensajes perdidos · 6 de octubre de 2025</h3>
+        <p class="real"><b>Lo real:</b> él envió "Hola" dos veces pensando que no se mandó. A ella Instagram le mostró <i>"tengo un mensaje borrado / que no carga"</i>, y un amigo en común (<b>Luis</b>) le avisó que Alejandro le había escrito.</p>
+        <p class="magia"><b>La magia:</b> el viento travieso de la noche deshace los dos primeros farolitos en polvo de estrellas sobre los techos. En la ventana de ella, nuestro amigo Luis le susurra la verdad mientras su celular brilla; junto al cristal, el tercer farolito se abre como una flor y da a luz a <b>Chispa</b>.</p>
+        <p class="egg"><b>Easter egg:</b> él asomado detrás de una cortina, sonrojado, con su reloj plateado visible.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#3e2f5b,#4b3f9e 50%,#1b1f3b)">
+        <div class="half">
+          <div class="txt">Pero funcionó, porque empezamos a hablar…</div>
+          <div class="bubbles"><span class="b">¿Cuál es tu segundo nombre?</span><span class="b">Adivina</span><span class="b">…¿Valentina?</span></div>
+          <div class="bubbles"><span class="b t">Voy a impresionarla</span><span class="b t">Se debió asustar… ¿va a pensar que soy un acosador?</span></div>
+        </div>
+        <div class="half">
+          <div class="txt">Pensé que te habías asustado al saber tu nombre sin que me lo dijeras… pero te saqué una risa y me contaste tu plan: una cueva, de noche, llena de murciélagos.</div>
+          <div class="bubbles"><span class="b">Vamos, y de paso te conozco un poquito</span></div>
+          <span class="num">pp. 7–8</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Valentina y la Cueva de los Murciélagos</h3>
+        <p class="real"><b>Lo real:</b> al adivinar su segundo nombre sin que ella se lo hubiera dicho, él pensó primero en impresionarla pero luego temió haberla asustado pensando que era un acosador. Sin embargo, ella se rió y lo invitó a la Cueva de los Murciélagos (<i>"Vamos jaja, y de paso te conozco un poquito"</i>).</p>
+        <p class="magia"><b>La magia (izquierda):</b> Chispa, escondida en el hombro de él, le susurra "Valentina" al oído. Así "adivinó"… lo que hace todavía más gracioso el <i>"Es acosador"</i>.<br><b>La magia (derecha):</b> un murciélago cartero con gorrita entrega la invitación a la Cueva bajo la luna creciente.</p>
+        <p class="egg"><b>Easter egg:</b> nueve luciérnagas brillando como las letras V-A-L-E-N-T-I-N-A en el fondo de ella.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#4a1f5a,#8a4fa0 50%,#2c2a5a)">
+        <div class="half">
+          <div class="txt">Y nos disfrazamos días antes. La mejor pareja:</div>
+          <div class="bubbles"><span class="b" style="font-family:Fredoka;font-size:16px">Super Basura y Brujita ♡</span></div>
+        </div>
+        <div class="half">
+          <div class="txt">Esa noche nos quedamos juntos. Y desde entonces, ya no nos separamos.</div>
+          <span class="num">pp. 9–10</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">1 de noviembre · Super Basura y Brujita</h3>
+        <p class="real"><b>Lo real:</b> sus disfraces: él con antifaz y emblema azul, ella de lila y plateado.</p>
+        <p class="magia"><b>La magia (izquierda):</b> los disfraces cobran vida. Super Basura vuela con capa y la tapa de una caneca como escudo. Brujita, con sombrero de bruja, deja una estela de estrellas lilas.<br><b>La magia (derecha):</b> los dos dormidos y Chispa cosiendo un hilo de miel dorada entre sus meñiques.</p>
+        <p class="egg"><b>Easter egg:</b> una calabaza con la cara de él, asustado.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)">
+        <div class="half">
+          <div class="txt">Por fin llegó la noche de la cueva. De la roca brotó un río de murciélagos sonrientes, cómplices de nuestra primera gran aventura.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Nos llevaron de la mano hacia una luna gigante, y en pleno vuelo la noche empezó a teñirse de amanecer.</div>
+          <span class="num">pp. 11–12</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso n.º 4 · La cueva de los murciélagos</h3>
+        <p class="magia"><b>La magia:</b> desde la cueva nocturna, unos murciélagos sonrientes los levantan de las manos y los llevan volando hacia la luna. A la derecha la noche empieza a volverse amanecer dorado.</p>
+        <p class="egg"><b>Easter egg:</b> un murciélago bebé abrazado a la pierna de él.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#141736 0%,#2e2459 55%,#4b386e 100%)">
+        <div class="half">
+          <div class="txt date">31 de octubre de 2025</div>
+          <div class="txt">Cuando llegó el verdadero Halloween cambiamos de capa: tú brillabas como Starfire y yo te escoltaba como Nightwing.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Ni el susto más grande me hizo soltarte: hasta la calabaza se reía de este héroe tan asustadizo.</div>
+          <span class="num">pp. 13–14</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso n.º 5 · La noche de Halloween</h3>
+        <p class="magia"><b>La magia:</b> noche clásica de Halloween entre calabazas encendidas y azoteas con guirnaldas de farolitos; Alejandro de Nightwing y Mar de Miel de Starfire bajo la luna.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(115deg,#f3dec3 0%,#fbe7a8 52%,#9ad1d4 100%)">
+        <div class="half">
+          <div class="txt date">Noviembre de 2025</div>
+          <div class="txt">Cada día contigo dejó una pista nueva: sudamos en el gimnasio con Chispa y nos pintamos el cabello entre risas frente al espejo.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Entre funciones de teatro y tardes eternas, la vida se volvió aventura… mientras un brote de girasol despertaba en silencio.</div>
+          <span class="num">pp. 15–16</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso n.º 6 · Pistas de cada día</h3>
+        <p class="magia"><b>La magia:</b> escenas cotidianas enlazadas por pétalos y brochas de luz: gimnasio con Chispa, pintándose el cabello frente al espejo y yendo al teatro mientras despierta un brote de girasol.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="act" style="--c:#f7c631">Acto II · La pista final</div>
+  <div class="pages">
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)">
+        <div class="half">
+          <div class="txt">Con tantas pruebas reunidas, una noche escribí en secreto mi pista final, bajo la luz tibia de Chispa: un acertijo escondido entre comas.</div>
+        </div>
+        <div class="half">
+          <div class="txt date">6 de diciembre de 2025</div>
+          <div class="txt">La carta secreta (17 comas → QUIERESSERMINOVIA)</div>
+          <span class="num">pp. 17–18</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso n.º 7 · La pista final (La carta)</h3>
+        <p class="magia"><b>La magia:</b> en la boca de la cueva Alejandro escribe a la luz de Chispa; al cruzar el lomo amanece sobre una hoja con lacre vino donde Chispa sostiene una lupa sobre una coma.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(170deg,#f5b841,#f7c631 45%,#3a6b35)">
+        <div class="half">
+          <div class="txt date">6 de diciembre de 2025</div>
+          <div class="txt">En un campo de girasoles leíste mi carta despacio, como lees tus novelas, y encontraste la pregunta escondida entre las comas.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Caso resuelto. Dijiste que sí, y todos los girasoles se voltearon a escucharte.</div>
+          <span class="num">pp. 19–20 · Clímax</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso resuelto · El campo de girasoles</h3>
+        <p class="real"><b>Lo real:</b> los girasoles rodeados de pinos. Ella con vestido negro y botas, él con camiseta negra y pantalón beige. Ella le toma la cara y le besa la mejilla.</p>
+        <p class="magia"><b>La magia:</b> todos los girasoles dejaron de mirar al sol y se voltearon hacia ellos, como un público. Cuando ella dice "sí", Chispa brilla y crece hasta volverse <b>la Abeja Grande</b>, que se asoma tímida por detrás de los girasoles.</p>
+        <p class="egg"><b>Easter egg:</b> un recuadro pequeño con sus manos unidas (anillo de flor, pulsera morada y manilla negra).</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(115deg,#fbd88b 0%,#8ecae6 42%,#243258 68%,#161c38 100%)">
+        <div class="half">
+          <div class="txt date">31 de diciembre de 2025 · Tame, Arauca</div>
+          <div class="txt">Las pistas nos guiaron a Tame, Arauca, tierra de ríos claros donde creciste y conocí a tus abuelitos, que te iluminan el alma.</div>
+        </div>
+        <div class="half">
+          <div class="txt">En «Nuestro Paraíso», tres casitas abrazadas —abuelita, mamá y bisabuela—, recibimos nuestro primer fin de año juntos.</div>
+          <span class="num">pp. 21–22</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Expediente n.º 1 · Nuestro Paraíso</h3>
+        <p class="magia"><b>La magia:</b> Tame, Arauca al atardecer dorado con sus abuelitos, tres casitas abrazadas (abuelita, mamá y bisabuela) y la cabaña «Nuestro Paraíso» bajo fuegos de Fin de Año.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb">
+        <img src="estilo_elegido_abeja.png" alt="" style="object-position:center 35%">
+        <div class="half">
+          <div class="txt">Con el caso resuelto seguimos la pista del mundo: cielos que no caben en una foto,</div>
+        </div>
+        <div class="half">
+          <div class="txt">montañas, caminos nuevos y desiertos donde hasta los cactus tienen jugo.</div>
+          <span class="num">pp. 23–24</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Expediente n.º 2 · Cielos, montañas y desiertos</h3>
+        <p class="magia"><b>La magia:</b> es la escena de tu referencia. Los dos montados en la Abeja Grande volando sobre montañas verdes, que a la derecha se vuelven un desierto con cactus y un río.</p>
+        <p class="egg"><b>Easter egg:</b> el vaso verde de jugo de cactus en la mano de ella.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#c2532c,#d97b43 50%,#f5b841)">
+        <div class="half">
+          <div class="txt">Cada salida sumó una prueba de lo felices que éramos: comida rica, teatro, deporte…</div>
+        </div>
+        <div class="half">
+          <div class="txt">…y un candado que lo confiesa todo.</div>
+          <span class="num">pp. 25–26</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Expediente n.º 3 · Las pruebas</h3>
+        <p class="magia"><b>La magia:</b> un teatro donde el público son girasoles con gafitas de ópera. Ellos corren sobre un camino de nubes y la Abeja Grande les marca el ritmo. En la mesa hay un plato gigante con cubiertos que bailan.</p>
+        <p class="egg"><b>Easter egg:</b> el candado dorado de corazón "Storia D'Amore" brillando en una baranda.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="act" style="--c:#e27d60">Acto III · Expedientes de la casa</div>
+  <div class="pages">
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(120deg,#cfeaf4 0%,#98c97b 46%,#355a3b 74%,#223528 100%)">
+        <div class="half">
+          <div class="txt date">Pesca, Boyacá</div>
+          <div class="txt">Al graduarme de la universidad, mi birrete voló alto y elegimos construir nuestro hogar. Luego te llevé a conocer Pesca, mi pueblo natal.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Probaste las empanadas del Picaflor, caminaste el campo donde crecí y vimos nacer millones de frailejones entre la niebla.</div>
+          <span class="num">pp. 27–28</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Expediente n.º 4 · Mis raíces en Pesca</h3>
+        <p class="magia"><b>La magia:</b> el birrete despega como faro; en Pesca, Boyacá, un picaflor comparte empanadas sobre el campo verde y nacen millones de frailejones en niebla dorada.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#c98a4a,#e9c99a 50%,#8c5a3c)">
+        <div class="half">
+          <div class="txt">De tantas pistas nació algo todavía más bonito: nuestro propio hogar ♡</div>
+        </div>
+        <div class="half">
+          <div class="txt">Subimos un sillón por la escalera. El único misterio que nunca hemos resuelto:</div>
+          <div class="bubbles"><span class="b">¡A la de tres!</span><span class="b">¿Tu tres o mi tres?</span></div>
+          <span class="num">pp. 29–30</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso n.º 8 · El misterio del sillón</h3>
+        <p class="magia"><b>La magia (izquierda):</b> una casita acogedora que crece de una semilla de girasol, con una ventana redonda en forma de panal.<br><b>La magia (derecha):</b> el sillón está atascado en la escalera con cara de fastidio. Un enjambre de abejitas ayuda a empujar y Chispa, muy cómoda, va sentada encima sin ayudar.</p>
+        <p class="egg"><b>Easter egg:</b> el tablero "Felices mesesitos" con post-its, la tira de fotos en el espejo y los dos gatitos de cerámica guiñando un ojo.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(110deg,#f3dec3,#e27d60 50%,#1b1f3b)">
+        <div class="half">
+          <div class="txt">En esa cocina hicimos pizza y sushi, con harina hasta en las pestañas.</div>
+          <div class="bubbles"><span class="b" style="font-family:Fredoka">Somos chef y suchef</span></div>
+        </div>
+        <div class="half">
+          <div class="txt">Y me duermo con su mirada y me despierto con su sonrisa.</div>
+          <span class="num">pp. 31–32</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso n.º 9 · Chef y suchef</h3>
+        <p class="magia"><b>La magia (izquierda):</b> la harina cae como nieve, los rollos de sushi nadan como peces por el aire y la pizza gira sola. Chispa lleva un gorro de chef diminuto.<br><b>La magia (derecha):</b> página dividida. De noche, la luna los arropa con una cobija de estrellas. De día, el sol se asoma por la ventana a ver la sonrisa de ella.</p>
+        <p class="egg"><b>Easter egg:</b> un sushi en forma de corazón, y ella con el hoodie negro de él y sus gafas redondas.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(115deg,#0d1b36 0%,#103b5c 48%,#132a4a 78%,#2c476b 100%)">
+        <div class="half">
+          <div class="txt">Como en una fábula del océano, durante dos lunas aprendí a nadar contigo; y cuando el trabajo me alejaba una semana, tu faro de miel guiaba mi barca.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Incluso cuando el dengue cubrió con su nube a tus hermanitos, nuestro farol de amor disipó la tormenta y vencimos juntos.</div>
+          <span class="num">pp. 33–34</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Expediente n.º 5 · Dos lunas y un faro</h3>
+        <p class="magia"><b>La magia (Life of Pi):</b> océano bioluminiscente nocturno bajo dos lunas aprendiendo a nadar, la barca guiada por el faro del hogar y el farol disipando la nube del dengue.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(115deg,#ffe2b0 0%,#f7c67e 45%,#f5a962 78%,#d97b43 100%)">
+        <div class="half">
+          <div class="txt">Luego llegó tu gran día: con toga, birrete y una sonrisa inmensa, te graduaste brillando más que nunca.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Rodeados de toda tu familia celebramos que nuestra historia es también una constelación de abrazos que siempre nos sostiene.</div>
+          <span class="num">pp. 35–36</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Expediente n.º 6 · La constelación familiar</h3>
+        <p class="magia"><b>La magia:</b> atardecer dorado festivo con toga, birrete y toda la familia reunida como una constelación compartida.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="act" style="--c:#0fa3b1">Acto IV · Caso abierto</div>
+  <div class="pages">
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(115deg,#1b1f3b 0%,#2e2a5c 58%,#0fa3b1 100%)">
+        <div class="half">
+          <div class="txt">Al cumplirse el primer año, nuestra casa soltó pétalos al cielo y tendió un puente hasta las estrellas.</div>
+        </div>
+        <div class="half">
+          <div class="txt">La Abeja Grande voló entre constelaciones hechas de nuestras pistas, rumbo a un mar color turquesa.</div>
+          <span class="num">pp. 37–38</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">La Travesía de Estrellas</h3>
+        <p class="magia"><b>La magia (puente de fantasía):</b> en la víspera del aniversario, el techo de su casita suelta pétalos dorados de girasol que forman un puente luminoso en el cielo estrellado. Vuelan sobre <b>La Abeja Grande</b> pasando entre constelaciones de las pistas del año hacia un resplandor turquesa en el horizonte derecho.</p>
+        <p class="egg"><b>Easter egg:</b> Chispa vuela delante guiándolos con un pétalo luminoso como brújula.</p>
+      </div>
+    </div>
+
+    <div class="pg spread">
+      <div class="thumb" style="background:linear-gradient(180deg,#ff9f68 0%,#f5b841 30%,#0fa3b1 62%,#0b6f7c 100%)">
+        <div class="half">
+          <div class="txt date">6 de diciembre de 2026 · San Andrés</div>
+          <div class="txt">Un año después de aquel campo, los girasoles nos trajeron hasta el mar. Todas las pistas conducían aquí.</div>
+        </div>
+        <div class="half">
+          <div class="txt">Aquí, donde el Mar y la Miel se encuentran.</div>
+          <span class="num">pp. 39–40 · Gran final</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Caso abierto · San Andrés · Gran final</h3>
+        <p class="real"><b>Lo real:</b> su primer aniversario frente al mar de siete colores. Él con camisa clara y ella con vestido de playa y un girasol en el pelo.</p>
+        <p class="magia"><b>La magia:</b> la Abeja Grande los deja en la playa al atardecer. Los pétalos de girasol caen al mar y flotan como lucecitas doradas, y los siete colores del agua brillan como cintas. Chispa vuela hacia el sol y se vuelve su reflejo en el agua.</p>
+        <p class="egg"><b>Clave emocional:</b> mismo encuadre y misma pose que los girasoles (pp. 19–20). Solo cambia el campo dorado por el mar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pages" style="margin-top:18px">
+    <div class="pg">
+      <div class="thumb" style="background:linear-gradient(170deg,#faf4e8,#72ddf7)">
+        <div class="half">
+          <div class="txt" style="font-weight:700;font-size:28px">Te amo ♡</div>
+          <div class="txt" style="font-family:'Patrick Hand';font-size:16px">Alejandro</div>
+          <span class="num">p. 41 · Cierre</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Te amo</h3>
+        <p class="magia"><b>La magia:</b> Chispa dormida sobre un girasol que flota en el agua turquesa. Hay mucho espacio vacío para una dedicatoria escrita a mano.</p>
+      </div>
+    </div>
+    <div class="pg">
+      <div class="thumb" style="background:linear-gradient(170deg,#0fa3b1,#f7c631)">
+        <div class="half">
+          <div class="txt" style="font-size:14px">Caso abierto · desde el 6 · 10 · 2025</div>
+          <span class="num">p. 42 · Contraportada</span>
+        </div>
+      </div>
+      <div class="info">
+        <h3 class="ph">Contraportada</h3>
+        <p class="magia"><b>La magia:</b> un girasol junto a una caracola de San Andrés, con tres chispitas de miel volando encima (los tres holas).</p>
+        <p class="egg"><b>Opcional:</b> un código QR pequeño con su canción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>42 páginas (23 vistas) · 21 × 21 cm · Edición Maestra Unificada</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.dataset.copy);
+    var text=el.textContent.replace(btn.textContent,'').trim();
+    try{navigator.clipboard.writeText(text).then(function(){btn.textContent='¡Copiado!';setTimeout(function(){btn.textContent='Copiar'},1500)})}catch(e){}
+  });
+});
+</script>
+</body>
+</html>

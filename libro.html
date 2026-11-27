@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24170f">
+<title>El caso de los tres holas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Special+Elite&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   EL CASO DE LOS TRES HOLAS — motor del libro (v3)
+   Tipografía: Playfair Display (títulos, casos, capitulares),
+   Special Elite (expedientes, fechas, sellos), Caveat (la carta),
+   Nunito (narración), Patrick Hand (globos), Fredoka (solo interfaz).
+   Todas en Google Fonts; cubren tildes, ¿¡, ñ y comillas del español.
+   ===================================================================== */
+:root{
+  --ink:#3b2820; --line:#5b3a2a; --paper:#faf4e8; --cream:#fff6e3;
+  --honey:#f5b841; --honey-d:#d9962b; --honey-dd:#a8690a;
+  --cloth:#26305a; --cloth-d:#161c38;
+  --s:600px; --ov:13px; --dur:950ms;
+  --ease-page:cubic-bezier(.42,.03,.22,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --linen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .16' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.42'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .95' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .11' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .05 0 0 0 0 .02 1.5 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#24170f;color:var(--cream);font-family:Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+
+/* ---------- la mesa: madera tibia bajo una lámpara ---------- */
+.table{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 48% 42% at 24% 6%, rgba(255,206,132,.42), rgba(255,184,104,.14) 48%, transparent 76%),
+    radial-gradient(ellipse 70% 60% at 50% 52%, rgba(255,190,120,.10), transparent 70%),
+    radial-gradient(ellipse 95% 80% at 50% 48%, transparent 46%, rgba(8,4,2,.62) 100%),
+    var(--wood),
+    linear-gradient(176deg,#6a4630 0%,#4a301f 45%,#2c1b11 100%);
+  background-size:auto,auto,auto,100% 100%,auto}
+.table::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35}
+
+/* motas doradas flotando bajo la lámpara */
+.desk-motes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mote{position:absolute;left:var(--x);top:var(--y);width:var(--sz);height:var(--sz);border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,248,214,.95) 0%,rgba(247,198,84,.58) 42%,rgba(245,184,65,0) 74%);
+  box-shadow:0 0 8px rgba(255,214,120,.32);
+  animation:moteFloat var(--dur) ease-in-out var(--del) infinite}
+@keyframes moteFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(.75);opacity:0}
+  22%{opacity:var(--op)}
+  50%{transform:translate3d(var(--dx),var(--dy),0) scale(1.12);opacity:calc(var(--op) * .72)}
+  78%{opacity:var(--op)}
+}
+
+/* ---------- escenario y libro ---------- */
+#stage{position:fixed;left:0;right:0;top:62px;bottom:104px;display:grid;place-items:center;z-index:1;perspective:2600px;perspective-origin:50% 30%}
+.mode-page #stage{top:54px;bottom:122px}
+.book{position:relative;width:calc(var(--s)*2);height:var(--s);perspective:2600px;cursor:pointer;
+  transition:transform 1.25s var(--ease-page);transform-origin:50% 60%}
+.mode-page .book{width:var(--s);perspective:1800px}
+.book.closed-front{transform:translateX(calc(var(--s)*-.5)) rotateX(11deg) rotateZ(-2.4deg) scale(.93)}
+.book.closed-back{transform:translateX(calc(var(--s)*.5)) rotateX(11deg) rotateZ(2deg) scale(.93)}
+.book:focus-visible{outline:none}
+
+.bshadow{position:absolute;left:-.5%;right:-.5%;top:3%;bottom:-3.5%;z-index:0;border-radius:2%;background:rgba(8,4,1,.62);filter:blur(calc(var(--s)*.035));transition:left .75s ease-out .55s,right .75s ease-out .55s}
+.closed-front .bshadow{left:50%}
+.closed-back .bshadow{right:50%}
+.mode-page .bshadow{left:0;right:0}
+
+.block{position:absolute;top:0;width:var(--s);height:var(--s);z-index:2;background:#efe6d3;display:none}
+.block.L{left:0}.block.R{left:var(--s)}
+.block.on{display:block}
+
+/* ---------- hojas que giran ---------- */
+.leaf{position:absolute;top:0;left:var(--s);width:var(--s);height:var(--s);transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.mode-page .leaf{left:0}
+.leaf.flipped{transform:rotateY(-180deg)}
+.leaf.off{display:none}
+.mode-page .leaf.flipped:not(.anim-f):not(.anim-b){visibility:hidden}
+.mode-book .leaf.board{top:calc(var(--ov)*-1);height:calc(var(--s) + var(--ov)*2);width:calc(var(--s) + var(--ov))}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.bk{transform:rotateY(180deg)}
+.board .face{background:var(--cloth)}
+.mode-book .leaf.cover .face.fr{border-radius:0 .9% .9% 0}
+.mode-book .leaf.cover .face.bk{border-radius:.9% 0 0 .9%}
+.mode-book .leaf.backcover .face.fr{border-radius:0 .9% .9% 0}
+.mode-book .leaf.backcover .face.bk{border-radius:.9% 0 0 .9%}
+.mode-page .leaf.cover .face,.mode-page .leaf.backcover .face{border-radius:1.2%}
+
+@keyframes flipF{0%{transform:rotateY(0)}30%{transform:rotateY(-52deg) skewY(-1.1deg)}70%{transform:rotateY(-128deg) skewY(1.1deg)}100%{transform:rotateY(-180deg)}}
+@keyframes flipB{0%{transform:rotateY(-180deg)}30%{transform:rotateY(-128deg) skewY(1.1deg)}70%{transform:rotateY(-52deg) skewY(-1.1deg)}100%{transform:rotateY(0)}}
+.leaf.anim-f{animation:flipF var(--dur) var(--ease-page) forwards;z-index:200!important}
+.leaf.anim-b{animation:flipB var(--dur) var(--ease-page) forwards;z-index:200!important}
+
+/* luz y sombra sobre la hoja mientras gira */
+.shade{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0}
+.fr>.shade{background:linear-gradient(90deg,rgba(28,14,4,.06),rgba(255,250,236,.22) 42%,rgba(28,14,4,.46))}
+.bk>.shade{background:linear-gradient(270deg,rgba(28,14,4,.06),rgba(255,250,236,.18) 40%,rgba(28,14,4,.5))}
+.anim-f .fr>.shade,.anim-b .bk>.shade{animation:shOut var(--dur) var(--ease-page) forwards}
+.anim-f .bk>.shade,.anim-b .fr>.shade{animation:shIn var(--dur) var(--ease-page) forwards}
+@keyframes shOut{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes shIn{0%,50%{opacity:1}100%{opacity:0}}
+.cast{position:absolute;top:0;width:var(--s);height:var(--s);z-index:150;pointer-events:none;opacity:0}
+.cast.R{left:var(--s);transform-origin:0 50%;background:linear-gradient(90deg,rgba(22,11,4,.55),rgba(22,11,4,.2) 30%,transparent 72%)}
+.cast.L{left:0;transform-origin:100% 50%;background:linear-gradient(270deg,rgba(22,11,4,.55),rgba(22,11,4,.2) 30%,transparent 72%)}
+.mode-page .cast{display:none}
+.turn-f .cast.R,.turn-b .cast.L{animation:castOut var(--dur) var(--ease-page)}
+.turn-f .cast.L,.turn-b .cast.R{animation:castIn var(--dur) var(--ease-page)}
+@keyframes castOut{0%{opacity:0;transform:scaleX(1)}18%{opacity:.85}49%{opacity:.6;transform:scaleX(.2)}50%,100%{opacity:0;transform:scaleX(.2)}}
+@keyframes castIn{0%,50%{opacity:0;transform:scaleX(.2)}52%{opacity:.6}100%{opacity:0;transform:scaleX(1)}}
+
+/* lomo: pliegue de encuadernación */
+.gutter{position:absolute;top:0;bottom:0;width:16%;z-index:8;pointer-events:none;display:none}
+.mode-book .gutter{display:block}
+.fr>.gutter{left:0;background:linear-gradient(90deg,rgba(38,20,8,.42),rgba(38,20,8,.16) 9%,rgba(255,244,222,.07) 22%,rgba(38,20,8,.04) 40%,transparent)}
+.bk>.gutter{right:0;background:linear-gradient(270deg,rgba(38,20,8,.42),rgba(38,20,8,.16) 9%,rgba(255,244,222,.07) 22%,rgba(38,20,8,.04) 40%,transparent)}
+
+/* ---------- la hoja impresa ---------- */
+.sheet{position:absolute;inset:0;overflow:hidden;background:var(--paper);container-type:size;color:var(--ink);font-kerning:normal;font-feature-settings:"kern","liga"}
+.grain{position:absolute;inset:0;z-index:7;pointer-events:none;background:var(--grain);background-size:240px 240px;opacity:.55}
+.art{position:absolute;inset:0;overflow:hidden}
+.art>svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.art-img.c-L,.art-img.c-R{width:200%}
+.art-img.c-R{left:-100%}
+.art-img.c-pf{object-position:50% 72%}
+.art-img.c-pb{object-position:50% 25%}
+.temp-bg{position:absolute;top:0;bottom:0;left:0;width:100%}
+.c-L>.temp-bg,.c-R>.temp-bg{width:200%}
+.c-R>.temp-bg{left:-100%}
+.temp-bee{position:absolute;width:15cqw;height:15cqw;z-index:2;animation:kFloat 4s ease-in-out infinite}
+.temp-note{position:absolute;left:8cqw;right:8cqw;z-index:3;font:700 1.85cqw/1.45 Nunito,sans-serif;color:#fff8ea;background:rgba(22,14,26,.56);border:.15cqw solid rgba(255,236,200,.25);border-radius:1.6cqw;padding:1.7cqw 2.3cqw}
+.temp-note b{font-family:Fredoka;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:1.7cqw;color:#f7c85a}
+.temp-note code{font:600 1.65cqw ui-monospace,Consolas,monospace;background:rgba(255,255,255,.14);padding:0 .7cqw;border-radius:.8cqw}
+
+/* tono de la zona de texto (contrato §3) */
+.tone-dark{--fg:#fff6e3;--veil:rgba(16,11,34,.38);--accent:#f7c85a;--capc:#f7c85a;--heart:#ffab94;
+  --tsh:0 .1cqw .45cqw rgba(10,6,24,.62),0 0 1.5cqw rgba(10,6,24,.38)}
+.tone-light{--fg:#3b2820;--veil:rgba(255,249,236,.38);--accent:#8a5507;--capc:#b8641c;--heart:#c95a3e;
+  --tsh:0 0 .8cqw rgba(255,250,240,.9),0 0 .25cqw rgba(255,250,240,.7)}
+
+.layer{position:absolute;z-index:10;display:flex;flex-direction:column;gap:2cqw;color:var(--fg);pointer-events:none}
+.j-start{justify-content:flex-start}.j-end{justify-content:flex-end}.j-center{justify-content:center}
+.side-L .layer{align-items:flex-start;text-align:left}
+.side-R .layer{align-items:flex-end;text-align:right}
+.side-S .layer{align-items:center;text-align:center}
+
+.box{position:relative;max-width:100%}
+.box::before{content:"";position:absolute;inset:-3.4cqw -4.6cqw;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,var(--veil),var(--veil) 38%,transparent)}
+.txt{font-family:Nunito,sans-serif;font-weight:700;font-size:3.55cqw;line-height:1.36;letter-spacing:.004em;margin:0;text-shadow:var(--tsh);text-wrap:pretty;hyphens:manual}
+.title{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:9.2cqw;line-height:1.02;letter-spacing:-.01em;margin:0;color:var(--fg);text-shadow:var(--tsh);text-wrap:balance}
+.sub{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:4.1cqw;letter-spacing:.01em;margin:2cqw 0 0;color:var(--accent);text-shadow:var(--tsh)}
+.v-p01-portada .sub::before{content:"";display:block;width:14cqw;height:.22cqw;margin:0 auto 2.2cqw;border-radius:1px;background:currentColor;opacity:.8}
+.big{font-family:Fredoka,sans-serif;font-weight:600;font-size:6.2cqw;line-height:1.14;letter-spacing:-.005em;margin:0;text-shadow:var(--tsh);text-wrap:balance}
+.sign{font-family:'Patrick Hand',cursive;font-size:5.8cqw;margin:2.2cqw 0 0;color:var(--accent);text-shadow:var(--tsh)}
+.heart{color:var(--heart)}
+.date{display:inline-flex;align-items:center;gap:1.5cqw;font-family:'Special Elite','Courier New',monospace;font-weight:400;font-size:2.2cqw;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-shadow:var(--tsh)}
+.date::before{content:"";flex:none;width:4.6cqw;height:.22cqw;border-radius:1px;background:currentColor;opacity:.75}
+.side-S .date::after{content:"";flex:none;width:4.6cqw;height:.22cqw;border-radius:1px;background:currentColor;opacity:.75}
+.side-R .date::before{display:none}
+/* encabezado de caso: Special Elite pequeño, encima de la narración */
+.caso{display:block;max-width:100%;font-family:'Special Elite','Courier New',monospace;font-size:1.95cqw;line-height:1.3;letter-spacing:.13em;color:var(--accent);text-shadow:var(--tsh)}
+.caso b{font-weight:400;text-transform:uppercase;letter-spacing:.2em}
+.caso{margin-bottom:-.6cqw}
+.caso+.date{margin-top:-.5cqw}
+.v-p00-la-flor.side-L .txt,.v-p11-12.side-L .txt{font-size:3.4cqw}
+.v-p03-04.side-R .layer,.v-p05-06.side-L .layer,.v-p07-08.side-L .layer{gap:1.5cqw}
+.v-p03-04.side-R .txt,.v-p05-06.side-L .txt,.v-p07-08.side-L .txt{font-size:3.4cqw;line-height:1.33}
+.v-p03-04.side-R .bubbles,.v-p05-06.side-L .bubbles{gap:1.3cqw}
+.v-p09-10.side-L .txt,.v-p10a-nightwing.side-L .txt,.v-p10b-cada-dia.side-L .txt,.v-p10b2-montanas-nubes.side-L .txt,.v-p12a-tame-paraiso.side-L .txt,.v-p12b-pesca-frailejones.side-L .txt,.v-p19a-nadar-distancia.side-L .txt,.v-p19b-graduacion-familia.side-L .txt{font-size:3.3cqw;line-height:1.33}
+.v-p10a-nightwing.side-R .txt,.v-p10b-cada-dia.side-R .txt,.v-p10b2-montanas-nubes.side-R .txt,.v-p12a-tame-paraiso.side-R .txt,.v-p19a-nadar-distancia.side-R .txt,.v-p19b-graduacion-familia.side-R .txt{font-size:3.3cqw;line-height:1.33}
+.v-p12b-pesca-frailejones.side-R .txt{font-size:3.15cqw;line-height:1.3}
+/* línea de solución (vista 11): versalitas doradas */
+.solucion{position:relative;align-self:flex-start;margin:-.9cqw 0 0;padding:.75cqw 1.5cqw .6cqw;background:#fcf4df;border-radius:.3cqw;transform:rotate(-1.2deg);box-shadow:0 .25cqw .7cqw rgba(60,36,10,.22),0 0 0 .1cqw rgba(140,92,20,.18);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:2.5cqw;line-height:1.1;letter-spacing:.16em;color:#8e5c08}
+/* sellos de caso: tinta vino, goma con faltas de tinta */
+.sello{--stamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.6 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  display:inline-block;flex:none;align-self:flex-start;font-family:'Special Elite','Courier New',monospace;font-size:2.7cqw;line-height:1;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:#7a1f2e;
+  padding:1.15cqw 1.5cqw .95cqw 1.9cqw;border:.36cqw solid currentColor;border-radius:.7cqw;outline:.16cqw solid currentColor;outline-offset:-.85cqw;
+  transform:rotate(-6deg);mix-blend-mode:multiply;text-shadow:none;
+  -webkit-mask-image:var(--stamp);mask-image:var(--stamp);-webkit-mask-size:9cqw;mask-size:9cqw}
+.side-R .sello{align-self:flex-end;margin-right:1.5cqw}
+.sello.sm{margin-bottom:.6cqw;font-size:1.7cqw;letter-spacing:.14em;padding:.85cqw 1.1cqw .7cqw 1.3cqw;border-width:.26cqw;outline-offset:-.6cqw;outline-width:.12cqw;transform:rotate(-3deg);align-self:center}
+/* nota en letra de mano (vista 16) */
+.nota{position:relative;margin:0;max-width:92%;font-family:Caveat,'Patrick Hand',cursive;font-weight:700;font-size:3.9cqw;line-height:1.08;color:#3b2820;text-align:left;
+  background:#fff7d6;padding:1.2cqw 2.2cqw 1.3cqw;border:.18cqw solid rgba(91,58,42,.28);border-radius:.4cqw;transform:rotate(-1.6deg);margin-bottom:.9cqw;
+  box-shadow:0 .5cqw 1.2cqw rgba(40,24,10,.22)}
+.nota::before{content:"";position:absolute;left:50%;top:-1.3cqw;width:9cqw;height:2.4cqw;transform:translateX(-50%) rotate(2deg);background:rgba(245,214,150,.82);border:.12cqw solid rgba(160,120,60,.25)}
+/* cierre (pág. 43) y contraportada */
+.cierre{font-size:3.7cqw;margin:0 0 2.6cqw}
+
+.contra{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:2.6cqw;line-height:1.3}
+.v-p24-contraportada .layer{gap:1.6cqw}
+
+/* ---------- la carta (pág. 20) ---------- */
+.v-p10c-la-carta.side-R .layer{align-items:stretch;text-align:left;gap:1.6cqw}
+.v-p10c-la-carta.side-R .date{align-self:flex-end;margin-right:1cqw}
+.carta{position:relative;pointer-events:auto;cursor:default;touch-action:none;color:#3b2820;font-family:Caveat,'Patrick Hand',cursive;padding:0 1cqw;
+  text-shadow:0 0 .05cqw rgba(59,40,32,.4)}
+.carta p{margin:0}
+.carta-saludo{font-weight:700;font-size:4.4cqw;line-height:1.1;margin-bottom:1cqw!important}
+.carta-cuerpo{font-weight:500;font-size:4.2cqw;line-height:1.3;text-wrap:pretty;text-indent:3cqw}
+.carta-firma{font-weight:700;font-size:4.6cqw;line-height:1.1;text-align:right;margin:1.2cqw 2cqw 0 0!important}
+.clave{border-radius:.3cqw;transition:color .6s ease,text-shadow .6s ease,background-color .6s ease}
+.clave.lit{color:#8e5c08;background-color:rgba(255,214,112,.32);text-shadow:0 0 .9cqw rgba(255,198,72,.95),0 0 .3cqw rgba(255,226,150,.9)}
+.clave.pop{animation:clavePop .62s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes clavePop{0%{background-color:rgba(255,214,112,0)}45%{background-color:rgba(255,206,90,.62)}100%{background-color:rgba(255,214,112,.32)}}
+.carta-sol{margin-top:1.6cqw!important;text-align:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:4.6cqw;line-height:1.1;letter-spacing:.04em;color:#8e5c08;
+  text-shadow:0 0 1.2cqw rgba(255,214,112,.75);opacity:0;transform:translateY(.8cqw) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.3,1)}
+.carta.revelada .carta-sol{opacity:1;transform:none}
+.carta-pie{display:flex;align-items:center;justify-content:space-between;margin-top:1.4cqw}
+.carta-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:.5em;min-height:32px;padding:.35em .9em .3em .7em;border-radius:99px;border:1px solid rgba(122,74,16,.42);background:rgba(255,250,238,.78);color:#6b4310;
+  font-family:'Special Elite','Courier New',monospace;font-size:max(12px,1.85cqw);letter-spacing:.06em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.carta-btn:hover{background:#fff4d6;border-color:#a8690a;color:#4f3112}
+.carta-btn:focus-visible{outline:2px solid #8e5c08;outline-offset:2px}
+.carta-btn svg{width:1.15em;height:1.15em;flex:none}
+.carta.revelada .carta-btn{opacity:.6}
+.carta-inv{display:none}
+.carta-aviso{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lupa{position:absolute;left:0;top:0;z-index:3;width:12cqw;height:12cqw;margin:-6cqw 0 0 -6cqw;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.85);
+  border:.55cqw solid #b8893a;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.4),rgba(255,248,226,.08) 38%,rgba(255,236,190,.14) 100%);
+  box-shadow:inset 0 0 0 .16cqw rgba(255,240,200,.75),0 .35cqw 1cqw rgba(40,22,6,.28);transition:opacity .25s ease,transform .25s ease}
+.lupa::after{content:"";position:absolute;left:83%;top:83%;width:5.6cqw;height:1.3cqw;border-radius:.65cqw;background:linear-gradient(180deg,#7c5320,#4f3112);transform-origin:0 50%;transform:rotate(45deg);box-shadow:0 .2cqw .4cqw rgba(40,22,6,.3)}
+.lupa.on{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){ .carta.lupa-activa{cursor:none} }
+
+/* capitular en la apertura de cada acto */
+.cap .box:first-of-type .txt::first-letter{font-family:'Playfair Display',Georgia,serif;font-weight:900;float:left;font-size:3.05em;line-height:.8;margin:.07em .09em 0 -.02em;color:var(--capc)}
+
+/* globos */
+.bubbles{display:flex;flex-direction:column;gap:2.5cqw;align-items:flex-start;width:100%}
+.side-R .bubbles{align-items:flex-end}
+.side-R .bubbles .say:not(.her){align-self:flex-start}
+.bubbles.row{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;row-gap:4cqw}
+.say,.think{position:relative;font-family:'Patrick Hand',cursive;font-size:4.3cqw;line-height:1.12;color:#3b2820;background:#fffdf7;
+  border:.42cqw solid #5b3a2a;border-radius:4.6cqw;padding:1.1cqw 3.2cqw 1.35cqw;text-shadow:none;max-width:100%;text-align:left;
+  box-shadow:0 .5cqw 0 rgba(59,40,32,.14),0 .9cqw 2.2cqw rgba(18,8,4,.2)}
+.say::after{content:"";position:absolute;left:3.6cqw;bottom:-2.75cqw;width:3.3cqw;height:3.1cqw;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Cpath d='M3 0C5 11 3 19 1 26 10 22 18 13 23 0Z' fill='%23fffdf7'/%3E%3Cpath d='M3 1C5 11 3 19 1 26 10 22 18 13 23 1' fill='none' stroke='%235b3a2a' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.say.her{align-self:flex-end}
+.say.her::after{left:auto;right:3.6cqw;transform:scaleX(-1)}
+.think{border-style:dotted;border-width:.55cqw;border-radius:6cqw;background:#fffef4;font-size:4.1cqw;margin-bottom:3.6cqw}
+.row .think.her{margin-left:auto}
+.think::before,.think::after{content:"";position:absolute;border-radius:50%;background:#fffef4;border:.36cqw solid #5b3a2a}
+.think::before{left:4.4cqw;bottom:-3.3cqw;width:2.5cqw;height:2.2cqw}
+.think::after{left:2.9cqw;bottom:-5.4cqw;width:1.4cqw;height:1.25cqw}
+.think.her{align-self:flex-end}
+.think.her::before{left:auto;right:4.4cqw}
+.think.her::after{left:auto;right:2.9cqw}
+.say.star{font-family:Fredoka,sans-serif;font-weight:700;font-size:4.9cqw;color:#7a1f3d;background:#fff8e4;padding:1.3cqw 3.4cqw 1.5cqw}
+.v-p03-04.side-R .layer{gap:1.5cqw}
+.v-p03-04.side-R .txt{font-size:3.25cqw}
+.v-p03-04.side-R .bubbles{gap:1.8cqw}
+.v-p03-04.side-R .say,.v-p03-04.side-R .think{font-size:3.8cqw}
+.v-p03-04.side-L .bubbles .say:nth-child(2){margin-left:6cqw}
+.v-p03-04.side-L .bubbles .say:nth-child(3){margin-left:12cqw}
+
+/* folios */
+.folio{position:absolute;bottom:2.5cqw;z-index:11;display:flex;align-items:center;gap:1cqw;padding:.6cqw 1.5cqw;margin:-.6cqw -1.5cqw;border-radius:99px;font-family:Fredoka,sans-serif;font-weight:600;font-size:2cqw;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--fg);opacity:.96;text-shadow:var(--tsh);pointer-events:none}
+.tone-dark .folio{background:radial-gradient(closest-side,rgba(16,11,34,.78),rgba(16,11,34,.45) 56%,transparent 96%);text-shadow:0 .12cqw .45cqw rgba(10,6,24,.95),0 0 1.3cqw rgba(10,6,24,.82)}
+.tone-light .folio{background:radial-gradient(closest-side,rgba(255,249,236,.86),rgba(255,249,236,.58) 58%,transparent 96%);text-shadow:0 0 .45cqw rgba(255,252,244,1),0 0 1.3cqw rgba(255,248,232,.95)}
+.folio.L{left:4.6cqw}.folio.R{right:4.6cqw}
+.folio .rule{width:2.4cqw;height:.16cqw;background:currentColor;opacity:.72}
+.folio .memb{font-family:'Special Elite','Courier New',monospace;font-weight:400;font-size:1.5cqw;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+
+@keyframes layerRise{from{opacity:.18;transform:translateY(1.25cqw)}to{opacity:1;transform:translateY(0)}}
+.sheet .layer.is-rising{animation:layerRise 520ms cubic-bezier(.22,.61,.36,1) both}
+
+/* guardas, verso y hoja en blanco */
+.endpaper{background:#f4e1b0}
+.endpaper>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.board-in{position:absolute;inset:0;background-color:var(--cloth);background-image:var(--linen),linear-gradient(135deg,rgba(255,255,255,.05),rgba(0,0,0,.22));background-size:240px 240px,auto}
+.board-in .pd{inset:auto;top:var(--ov);bottom:var(--ov)}
+.board-in .pd.L{left:var(--ov);right:0;box-shadow:-1px 0 2px rgba(0,0,0,.3)}
+.board-in .pd.R{left:0;right:var(--ov);box-shadow:1px 0 2px rgba(0,0,0,.3)}
+.verso .orn{position:absolute;left:50%;top:50%;width:11cqw;height:11cqw;transform:translate(-50%,-50%);opacity:.75}
+
+/* ---------- tapa dura: lino y estampado dorado ---------- */
+.cloth{position:absolute;inset:0;container-type:size;overflow:hidden;background-color:var(--cloth);
+  background-image:var(--linen),radial-gradient(ellipse 85% 70% at 36% 26%,rgba(255,236,200,.1),transparent 70%),linear-gradient(140deg,rgba(255,255,255,.05),rgba(0,0,0,.28));
+  background-size:240px 240px,auto,auto}
+.hinge{position:absolute;top:0;bottom:0;left:0;width:9%;pointer-events:none;display:flex;flex-direction:column;justify-content:space-evenly;padding:9% 0;
+  background:linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.1) 18%,rgba(255,255,255,.05) 44%,rgba(0,0,0,.3) 62%,rgba(255,255,255,.07) 74%,transparent 100%)}
+.hinge .rib{position:relative;height:2%;width:84%;border-radius:0 2px 2px 0;
+  background:linear-gradient(180deg,rgba(255,236,200,.15) 0%,rgba(255,236,200,.04) 28%,rgba(0,0,0,.24) 68%,rgba(0,0,0,.46) 100%);
+  box-shadow:0 .22cqw .35cqw rgba(0,0,0,.42),inset 0 .08cqw 0 rgba(255,236,200,.14)}
+.hinge .rib::after{content:"";position:absolute;left:10%;right:14%;top:50%;height:1px;transform:translateY(-50%);
+  background:linear-gradient(90deg,rgba(245,184,65,.34),rgba(255,236,200,.48) 55%,rgba(245,184,65,.12));opacity:.72}
+.back-ext .hinge{left:auto;right:0;transform:scaleX(-1)}
+.cv-frame{position:absolute;top:4.2%;bottom:4.2%;left:11%;right:4.2%;border:.22cqw solid rgba(0,0,0,.32);border-radius:.8cqw;box-shadow:0 .16cqw 0 rgba(255,236,200,.08),inset 0 .16cqw 0 rgba(255,236,200,.07);pointer-events:none}
+.back-ext .cv-frame{left:4.2%;right:11%}
+.cv-corner{position:absolute;width:6.8cqw;height:6.8cqw;overflow:visible;filter:drop-shadow(0 .14cqw 0 rgba(0,0,0,.62)) drop-shadow(0 -.05cqw 0 rgba(255,232,170,.22))}
+.cv-corner.c-tl{top:.75cqw;left:.75cqw}
+.cv-corner.c-tr{top:.75cqw;right:.75cqw;transform:scaleX(-1)}
+.cv-corner.c-bl{bottom:.75cqw;left:.75cqw;transform:scaleY(-1)}
+.cv-corner.c-br{bottom:.75cqw;right:.75cqw;transform:scale(-1)}
+/* foil: oro sólido estampado en la tela (relieve con sombras, brillo que respira) */
+.foil{color:#e2b85e;text-shadow:0 .16cqw 0 rgba(0,0,0,.62),0 -.07cqw 0 rgba(255,236,184,.38),0 .3cqw .6cqw rgba(0,0,0,.28)}
+.cv-kicker{position:absolute;left:11%;right:4.2%;top:6.4%;margin:0;text-align:center;font-family:'Special Elite','Courier New',monospace;font-size:2.1cqw;letter-spacing:.32em;text-transform:uppercase;animation:foilShine 10s ease-in-out infinite}
+.cv-title{position:absolute;left:11%;right:4.2%;top:10.6%;margin:0;text-align:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:8.3cqw;line-height:.98;letter-spacing:-.005em;
+  animation:foilShine 10s ease-in-out infinite}
+.cv-orn{position:absolute;left:50%;width:36cqw;height:3.6cqw;transform:translateX(-50%);overflow:visible}
+.cover-ext .cv-orn{top:28.6%;margin-left:3.4cqw}
+.cv-sub{position:absolute;left:11%;right:4.2%;top:32.4%;margin:0;text-align:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:3.3cqw;letter-spacing:.02em;
+  animation:foilShine 10s ease-in-out infinite}
+@keyframes foilShine{0%,100%{color:#d9ad52}50%{color:#f3d48a}}
+.recess{position:absolute;left:calc(50% + 3.4cqw);transform:translateX(-50%);padding:1.5cqw;border-radius:.6cqw;background:rgba(0,0,0,.16);
+  box-shadow:inset 0 .35cqw .9cqw rgba(0,0,0,.55),inset 0 -.12cqw .25cqw rgba(255,236,200,.1),0 .14cqw 0 rgba(255,236,200,.06)}
+.cover-ext .recess{top:39.5%}
+.plate{position:relative;padding:.5cqw;background:linear-gradient(135deg,#8f5f17,#e9c46a 22%,#fff2b8 38%,#c99536 55%,#f1d27a 76%,#8f5f17);box-shadow:0 .25cqw .6cqw rgba(0,0,0,.5)}
+.plate-in{position:relative;overflow:hidden;background:#20263f;box-shadow:inset 0 0 1.2cqw rgba(0,0,0,.35)}
+.cover-ext .plate-in{width:52cqw;height:41.6cqw}
+.plate-in .art{inset:0}
+.plate-in::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 1.4cqw rgba(30,15,5,.4);pointer-events:none}
+.cv-foot{position:absolute;left:calc(50% + 3.4cqw);transform:translateX(-50%);bottom:6.4%;width:14cqw;height:4cqw;overflow:visible}
+.back-ext .recess{top:12%;left:calc(50% - 3.4cqw)}
+.back-ext .plate-in{width:52cqw;height:39.5cqw}
+.back-ext .cv-sub{top:66%;left:4.2%;right:11%;font-size:4.4cqw}
+.back-ext .cv-orn{top:73%;margin-left:-3.4cqw}
+.back-ext .cv-kicker{top:79.5%;left:4.2%;right:11%;font-size:1.9cqw;letter-spacing:.24em}
+.back-ext .cv-foot{left:calc(50% - 3.4cqw)}
+
+/* ---------- animaciones de las escenas (contrato §6) ---------- */
+.a-float,.a-sway,.a-twinkle,.a-flap,.a-drift,.a-glow,.a-bob{transform-box:fill-box;transform-origin:center}
+.a-sway{transform-origin:50% 100%}
+.a-float{animation:kFloat 4s ease-in-out infinite}
+.a-sway{animation:kSway 5s ease-in-out infinite}
+.a-twinkle{animation:kTwinkle 3s ease-in-out infinite}
+.a-flap{animation:kFlap .25s ease-in-out infinite alternate}
+.a-drift{animation:kDrift 40s ease-in-out infinite alternate}
+.a-glow{animation:kGlow 3s ease-in-out infinite}
+.a-bob{animation:kBob 6s ease-in-out infinite}
+@keyframes kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes kSway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes kTwinkle{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes kFlap{from{transform:scaleY(1)}to{transform:scaleY(.55)}}
+@keyframes kDrift{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+@keyframes kGlow{0%,100%{opacity:.72;transform:scale(.97)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes kBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(1.6deg)}70%{transform:translateY(2px) rotate(-1.6deg)}}
+
+/* ---------- interfaz ---------- */
+.preload *,.preload *::before,.preload *::after{transition:none!important}
+.ui{transition:opacity .6s ease}
+body.idle .ui.fade{opacity:0;pointer-events:none}
+body.idle .ribbon{opacity:.5}
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.brand{font:600 12.5px/1 Fredoka,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fbefd6;background:rgba(24,14,8,.72);border:1px solid rgba(255,228,180,.22);border-radius:99px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:9px;white-space:nowrap;min-width:0;backdrop-filter:blur(6px)}
+.brand svg{width:22px;height:22px;flex:none}
+.tools{display:flex;gap:10px;align-items:center}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,228,180,.36);background:rgba(24,14,8,.68);color:#fff5e0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.ibtn:hover{background:rgba(64,42,24,.82);border-color:rgba(255,220,160,.65);transform:translateY(-1px)}
+.ibtn.is-muted{color:#e6cfa8;border-color:rgba(255,228,180,.24);background:rgba(24,14,8,.58)}
+.ibtn svg{width:18px;height:18px}
+.pill{height:40px;padding:0 18px 0 14px;border-radius:99px;border:0;display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#3a2408;font:600 14px Fredoka,sans-serif;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f9d47a,#e3a93f);box-shadow:0 2px 0 rgba(90,50,10,.45),inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(0,0,0,.3);transition:transform .2s,filter .2s}
+.pill:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.pill svg{width:17px;height:17px}
+button:focus-visible,.rb-dot:focus-visible,.rb-chispa:focus-visible{outline:2px solid #f7c85a;outline-offset:3px}
+.nav{position:fixed;top:50%;z-index:30;width:54px;height:54px;margin-top:-47px;border-radius:50%;border:1px solid rgba(255,228,180,.34);background:rgba(24,14,8,.62);color:#fff5e0;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);backdrop-filter:blur(6px);transition:opacity .6s,background .2s,transform .25s}
+.nav:hover{background:rgba(64,42,24,.82);transform:scale(1.06)}
+.nav svg{width:22px;height:22px}
+.nav.prev{left:max(18px,env(safe-area-inset-left))}.nav.next{right:max(18px,env(safe-area-inset-right))}
+.nav:disabled{opacity:0!important;pointer-events:none}
+.mode-page .nav{top:auto;margin:0;bottom:calc(22px + env(safe-area-inset-bottom));width:46px;height:46px}
+.mode-page .nav.prev{left:14px}.mode-page .nav.next{right:14px}
+
+.ribbon{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,66vw);z-index:30}
+.mode-page .ribbon{width:calc(100vw - 150px);bottom:calc(40px + env(safe-area-inset-bottom))}
+.rb-label{position:absolute;left:-40px;right:-40px;bottom:34px;text-align:center;font:600 13px/1.35 Fredoka,sans-serif;letter-spacing:.07em;color:#fff5e0;text-shadow:0 1px 8px rgba(8,4,1,.9),0 0 3px rgba(8,4,1,.75)}
+.rb-label .act{display:block;font-weight:600;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#ffd470;margin-bottom:3px}
+.rb-label .tip{display:block;font-size:11.5px;color:#f6e2be;opacity:.94;letter-spacing:.03em}
+.rb-track{position:relative;height:8px}
+.rb-track::before{content:"";position:absolute;left:0;right:0;top:3.5px;height:1px;background:rgba(255,232,196,.38)}
+.rb-fill{position:absolute;left:0;top:0;height:8px;width:0;background:linear-gradient(180deg,#fbe09a,#e7ae45 50%,#b97a22);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%);transition:width .9s var(--ease-page);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.rb-dot{position:absolute;top:4px;width:22px;height:22px;margin:-11px 0 0 -11px;border:0;background:none;padding:0;cursor:pointer}
+.rb-dot::before{content:"";position:absolute;left:8px;top:8px;width:6px;height:6px;border-radius:50%;background:rgba(255,232,196,.62);transition:transform .2s,background .3s}
+.rb-dot.done::before{background:rgba(92,56,14,.8)}
+.rb-dot:hover::before{transform:scale(1.6);background:#f7c85a}
+.rb-chispa{position:absolute;left:0;top:-30px;width:32px;height:32px;margin-left:-16px;pointer-events:auto;cursor:pointer;border-radius:50%;filter:drop-shadow(0 0 7px rgba(255,212,120,.65));transition:filter .2s}
+.rb-chispa:hover{filter:drop-shadow(0 0 11px rgba(255,226,138,.95))}
+.rb-chispa svg{width:100%;height:100%;display:block;transition:transform .3s}
+.rb-chispa.back svg{transform:scaleX(-1)}
+.chispa-spark{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fffef2 0%,#fbd160 55%,rgba(245,184,65,0) 100%);
+  animation:sparkBurst .68s cubic-bezier(.16,.84,.44,1) forwards}
+.chispa-spark.star{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%)}
+@keyframes sparkBurst{
+  0%{transform:translate(0,0) scale(.4) rotate(0deg);opacity:1}
+  65%{opacity:1}
+  100%{transform:translate(var(--sx),var(--sy)) scale(var(--sc,1)) rotate(var(--sr,90deg));opacity:0}
+}
+
+.openhint{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:8px 18px;border-radius:99px;background:rgba(24,14,8,.74);border:1px solid rgba(255,228,180,.24);bottom:calc(96px + env(safe-area-inset-bottom));z-index:25;text-align:center;font:600 14px Fredoka,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff1d4;pointer-events:none;transition:opacity .6s;animation:breathe 2.8s ease-in-out infinite}
+.openhint.gone{opacity:0;animation:none}
+.mode-page .openhint{bottom:calc(112px + env(safe-area-inset-bottom))}
+@keyframes breathe{0%,100%{opacity:.78}50%{opacity:1}}
+
+/* botón flotante de dedicatoria (página 41) */
+.ded-fab{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;height:36px;padding:0 15px 0 12px;border-radius:99px;border:1px solid rgba(255,224,162,.55);background:rgba(30,18,10,.82);color:#fff3d9;font:600 13px/1 Fredoka,sans-serif;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.42);backdrop-filter:blur(8px);transition:opacity .45s,transform .2s,background .2s,border-color .2s}
+.ded-fab:hover{background:rgba(58,36,20,.92);border-color:#f7c85a;transform:translateX(-50%) translateY(-1px)}
+.ded-fab[hidden]{display:none}
+.ded-fab svg{width:15px;height:15px;color:#f7c85a}
+.mode-page .ded-fab{bottom:calc(108px + env(safe-area-inset-bottom))}
+
+/* confirmación discreta */
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-8px);z-index:45;padding:9px 18px;border-radius:99px;border:1px solid rgba(255,224,162,.45);background:rgba(28,17,10,.9);color:#fff4dc;font:600 13px Fredoka,sans-serif;letter-spacing:.03em;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+dialog{border:0;padding:0;border-radius:18px;max-width:min(440px,calc(100vw - 32px));background:#fbf5e9;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(16,9,5,.64);backdrop-filter:blur(2px)}
+.dlg{padding:26px 26px 22px;font:600 15px/1.5 Nunito,sans-serif}
+.dlg h2{font:700 21px/1.2 Fredoka,sans-serif;margin:0 0 6px}
+.dlg p{margin:0 0 14px;color:#6a5444;font-weight:600}
+.dlg ol{margin:0 0 18px;padding-left:22px}
+.dlg li{margin:6px 0}
+.dlg li b{font-weight:800}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .ghost{height:40px;padding:0 16px;border-radius:99px;border:1px solid #dccbb0;background:transparent;color:var(--ink);font:600 14px Fredoka,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.dlg .ghost:hover{background:rgba(91,58,42,.07);border-color:#c6ad88}
+
+/* editor de dedicatoria */
+.ded-field{width:100%;min-height:112px;padding:12px 14px;border-radius:12px;border:1.5px solid #d9c5a4;background:#fffdf7;color:var(--ink);font:600 15px/1.5 Nunito,sans-serif;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.ded-field:focus{outline:none;border-color:#d9962b;box-shadow:0 0 0 3px rgba(245,184,65,.22)}
+.ded-meta{display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px;font-size:12.5px;color:#785f4b}
+
+/* índice lateral (pergamino y oro) */
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100dvh;width:min(400px,92vw);max-width:none;border-radius:20px 0 0 20px;border:1px solid rgba(217,150,43,.45);
+  background:linear-gradient(180deg,#fcf7eb 0%,#f5ead3 100%);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.55)}
+dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s cubic-bezier(.22,.61,.36,1)}
+@keyframes drawerIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.drw-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 14px;border-bottom:1px solid rgba(168,105,10,.18)}
+.drw-title{margin:0;font:700 21px/1.15 Fredoka,sans-serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.drw-title svg{width:20px;height:20px;color:#b87612}
+.drw-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(91,58,42,.22);background:rgba(255,250,240,.7);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.drw-close:hover{background:#f0dfc0}
+.drw-close svg{width:18px;height:18px}
+.drw-list{flex:1;overflow-y:auto;padding:12px 16px 20px;display:flex;flex-direction:column;gap:4px}
+.drw-act{margin:12px 6px 4px;font:700 11px/1.2 Fredoka,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9b610a;display:flex;align-items:center;gap:8px}
+.drw-act::after{content:"";flex:1;height:1px;background:rgba(168,105,10,.22)}
+.drw-item{width:100%;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--ink);display:flex;align-items:center;gap:11px;cursor:pointer;transition:background .18s,border-color .18s,transform .15s}
+.drw-item:hover{background:rgba(245,184,65,.14);border-color:rgba(217,150,43,.28)}
+.drw-item.active{background:rgba(245,184,65,.24);border-color:#c98216}
+.drw-pg{flex:none;min-width:54px;padding:3px 7px;border-radius:99px;background:rgba(91,58,42,.08);font:700 11.5px/1.2 Fredoka,sans-serif;letter-spacing:.03em;text-align:center;color:#734b2f}
+.drw-item.active .drw-pg{background:#d9962b;color:#fffaf0}
+.drw-info{flex:1;min-width:0}
+.drw-name{display:block;font:700 14px/1.25 Nunito,sans-serif;color:var(--ink)}
+.drw-sub{display:block;font:600 11.5px/1.25 Nunito,sans-serif;color:#7d624c;margin-top:1px}
+.drw-foot{padding:12px 18px 16px;border-top:1px solid rgba(168,105,10,.18);background:rgba(255,250,240,.55);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drw-dedbtn{width:100%;height:38px;border-radius:99px;border:1px solid rgba(168,105,10,.35);background:linear-gradient(180deg,#fff9ea,#f6e5bc);color:#4f3112;font:600 13.5px Fredoka,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:filter .2s,transform .15s}
+.drw-dedbtn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.drw-dedbtn svg{width:15px;height:15px;color:#b87612}
+
+@media (max-width:600px){
+  .top{padding:10px 12px 0;gap:8px}
+  .brand{font-size:12px;letter-spacing:.01em;text-transform:none;gap:6px;padding:5px 11px 5px 6px}
+  .brand svg{width:19px;height:19px}
+  .tools{gap:6px}
+  .ibtn{width:36px;height:36px}
+  .ibtn svg{width:16px;height:16px}
+  .pill{height:36px;padding:0 12px 0 10px;font-size:12.5px;gap:5px}
+  .pill svg{width:15px;height:15px}
+  .pdf-long{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .a-float,.a-sway,.a-twinkle,.a-flap,.a-drift,.a-glow,.a-bob,.temp-bee,.cv-title,.cv-sub,.cv-kicker,.clave.pop,.openhint,.chispa-spark,.sheet .layer.is-rising,dialog.drawer[open]{animation:none!important}
+  .book,.bshadow,.rb-fill,.ded-fab,.toast,.clave,.carta-sol,.lupa{transition:none!important}
+  .desk-motes{display:none!important}
+}
+
+/* ---------- impresión: 44 hojas de 21 × 21 cm ---------- */
+#print{display:none}
+/* la carta impresa: letras clave en miel oscura con punteado sutil, y la solución
+   invertida 180° al pie, como en los libros de acertijos */
+#print .carta .clave{color:#8a5507;text-decoration:underline dotted #c08a2a;text-decoration-thickness:.07em;text-underline-offset:.2em;background:none;text-shadow:none}
+#print .carta-pie{justify-content:flex-end;margin-top:2.4cqw}
+#print .carta-inv{display:block;margin:0;transform:rotate(180deg);font-family:'Special Elite','Courier New',monospace;font-size:1.5cqw;letter-spacing:.08em;color:#6a5444;text-shadow:none}
+@page{size:21cm 21cm;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff!important}
+  body>*:not(#print):not(.defs){display:none!important}
+  #print{display:block}
+  .psheet{position:relative;width:21cm;height:21cm;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid}
+  .psheet:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+  .grain,.gutter,.temp-note,.temp-bee,.desk-motes,.ded-fab,.toast{display:none!important}
+  #print rect[filter="url(#k-paper)"]{display:none!important}
+  #print .carta-btn,#print .carta-sol,#print .lupa,#print .carta-aviso{display:none!important}
+  #print [filter="url(#k-gouache)"],#print [filter="url(#k-gouache-lite)"],#print [filter="url(#k-fig)"],#print [filter="url(#k-pencil)"]{filter:none!important}
+}
+
+/* ---------- El enigma de las Comas de Miel ---------- */
+.coma-miel {
+  color: #d97706 !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  display: inline-block;
+  padding: 0 0.08em;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, text-shadow 0.25s ease;
+  text-shadow: 0 0 1px #f59e0b, 0 0 5px rgba(245, 158, 11, 0.5);
+  position: relative;
+}
+.coma-miel:hover, .coma-miel.activa {
+  color: #b45309 !important;
+  transform: scale(1.4) translateY(-1px);
+  text-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(245, 158, 11, 0.85);
+}
+.coma-miel::after {
+  content: attr(data-palabra);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #3b2820;
+  color: #ffd269;
+  font-family: Caveat, 'Patrick Hand', cursive;
+  font-size: 0.9em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 100;
+}
+.coma-miel:hover::after, .coma-miel.activa::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.nota-pista-final {
+  margin-top: 1.8cqw;
+  padding: 0.8cqw 1.2cqw;
+  background: rgba(245, 230, 200, 0.45);
+  border: 1px dashed #d4a359;
+  border-radius: 8px;
+  font-size: 2cqw;
+  line-height: 1.35;
+  color: #4a3319;
+  font-family: 'Patrick Hand', Caveat, cursive, sans-serif;
+  text-align: center;
+}
+.nota-pista-final .lupa-emoji {
+  display: inline-block;
+  margin-right: 4px;
+}
+@media print {
+  .coma-miel {
+    color: #c07010 !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+  }
+  .coma-miel::after {
+    display: none !important;
+  }
+  .nota-pista-final {
+    border-color: #b08040 !important;
+    background: transparent !important;
+  }
+}
+
+</style>
+
+<!-- Arte: el kit y una escena por vista. Si un archivo falta, el libro sigue igual. -->
+<script>window.ESCENAS = window.ESCENAS || {};</script>
+<script src="arte/kit.js" onerror="void 0"></script>
+<script src="arte/brazo.js" onerror="void 0"></script>
+<script src="arte/escenas/p01-portada.js" onerror="void 0"></script>
+<script src="arte/escenas/p02-dedicatoria.js" onerror="void 0"></script>
+<script src="arte/escenas/p00-la-flor.js" onerror="void 0"></script>
+<script src="arte/escenas/p03-04.js" onerror="void 0"></script>
+<script src="arte/escenas/p05-06.js" onerror="void 0"></script>
+<script src="arte/escenas/p07-08.js" onerror="void 0"></script>
+<script src="arte/escenas/p09-10.js" onerror="void 0"></script>
+<script src="arte/escenas/p10a-nightwing.js" onerror="void 0"></script>
+<script src="arte/escenas/p10b-cada-dia.js" onerror="void 0"></script>
+<script src="arte/escenas/p10b2-montanas-nubes.js" onerror="void 0"></script>
+<script src="arte/escenas/p10c-la-carta.js" onerror="void 0"></script>
+<script src="arte/escenas/p11-12.js" onerror="void 0"></script>
+<script src="arte/escenas/p12a-tame-paraiso.js" onerror="void 0"></script>
+<script src="arte/escenas/p13-14.js" onerror="void 0"></script>
+<script src="arte/escenas/p15-16.js" onerror="void 0"></script>
+<script src="arte/escenas/p12b-pesca-frailejones.js" onerror="void 0"></script>
+<script src="arte/escenas/p17-18.js" onerror="void 0"></script>
+<script src="arte/escenas/p19-20.js" onerror="void 0"></script>
+<script src="arte/escenas/p19a-nadar-distancia.js" onerror="void 0"></script>
+<script src="arte/escenas/p19b-graduacion-familia.js" onerror="void 0"></script>
+<script src="arte/escenas/p20b-travesia.js" onerror="void 0"></script>
+<script src="arte/escenas/p21-22.js" onerror="void 0"></script>
+<script src="arte/escenas/p23-te-amo.js" onerror="void 0"></script>
+<script src="arte/escenas/p24-contraportada.js" onerror="void 0"></script>
+</head>
+<body class="preload">
+
+<div class="table" aria-hidden="true"></div>
+<div class="desk-motes" id="deskMotes" aria-hidden="true"></div>
+
+<svg class="defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="m-glow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#f5b841" stop-opacity="0"/></radialGradient>
+    <linearGradient id="m-foil" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0" stop-color="#8f5f17"/><stop offset=".22" stop-color="#e8c25e"/><stop offset=".4" stop-color="#fff0b0"/>
+      <stop offset=".58" stop-color="#d4a03c"/><stop offset=".8" stop-color="#f3d77f"/><stop offset="1" stop-color="#9c6b1e"/>
+    </linearGradient>
+    <!-- Chispa -->
+    <symbol id="m-bee" viewBox="0 0 120 120">
+      <circle cx="60" cy="62" r="56" fill="url(#m-glow)"/>
+      <ellipse cx="44" cy="40" rx="17" ry="22" fill="#c9f2e6" opacity=".85" transform="rotate(-25 44 40)"/>
+      <ellipse cx="74" cy="38" rx="17" ry="22" fill="#c9f2e6" opacity=".85" transform="rotate(25 74 38)"/>
+      <ellipse cx="60" cy="68" rx="30" ry="26" fill="#f5b841"/>
+      <path d="M46 46 q-4 22 0 44 M60 42 q-3 26 0 52" stroke="#5b3a1e" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+      <circle cx="74" cy="64" r="4.2" fill="#3b2820"/><circle cx="75.4" cy="62.6" r="1.4" fill="#fff"/>
+      <ellipse cx="80" cy="72" rx="4" ry="2.6" fill="#f29b9b" opacity=".8"/>
+      <path d="M68 74 q5 4 10 0" stroke="#3b2820" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M72 44 q4 -12 12 -14" stroke="#3b2820" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="85" cy="29" r="3.4" fill="#3b2820"/>
+    </symbol>
+    <!-- girasol de dos tonos (guardas) -->
+    <g id="m-sf">
+      <g fill="#e39f27">
+        <ellipse rx="7.5" ry="17" cy="-21"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(30)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(60)"/>
+        <ellipse rx="7.5" ry="17" cy="-21" transform="rotate(90)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(120)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(150)"/>
+        <ellipse rx="7.5" ry="17" cy="-21" transform="rotate(180)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(210)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(240)"/>
+        <ellipse rx="7.5" ry="17" cy="-21" transform="rotate(270)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(300)"/><ellipse rx="7.5" ry="17" cy="-21" transform="rotate(330)"/>
+      </g>
+      <g fill="#f6c84a">
+        <ellipse rx="5.5" ry="13" cy="-17" transform="rotate(15)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(45)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(75)"/>
+        <ellipse rx="5.5" ry="13" cy="-17" transform="rotate(105)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(135)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(165)"/>
+        <ellipse rx="5.5" ry="13" cy="-17" transform="rotate(195)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(225)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(255)"/>
+        <ellipse rx="5.5" ry="13" cy="-17" transform="rotate(285)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(315)"/><ellipse rx="5.5" ry="13" cy="-17" transform="rotate(345)"/>
+      </g>
+      <circle r="12" fill="#6b4226"/>
+      <circle r="12" fill="none" stroke="#a5683a" stroke-width="2" stroke-dasharray="1.4 3" stroke-linecap="round"/>
+      <circle r="5" fill="#8a5630"/>
+    </g>
+    <!-- girasol de un tinta (adornos dorados) -->
+    <g id="m-sf-flat">
+      <ellipse rx="5.5" ry="12" cy="-16"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(30)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(60)"/>
+      <ellipse rx="5.5" ry="12" cy="-16" transform="rotate(90)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(120)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(150)"/>
+      <ellipse rx="5.5" ry="12" cy="-16" transform="rotate(180)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(210)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(240)"/>
+      <ellipse rx="5.5" ry="12" cy="-16" transform="rotate(270)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(300)"/><ellipse rx="5.5" ry="12" cy="-16" transform="rotate(330)"/>
+      <circle r="7.5"/>
+    </g>
+    <!-- abejita de las guardas -->
+    <g id="m-pb">
+      <path d="M-64 18 q16 -20 32 -10 t30 -10" fill="none" stroke="#b9772e" stroke-width="1.8" stroke-dasharray="1.5 6" stroke-linecap="round"/>
+      <ellipse cx="-4" cy="-10" rx="7.5" ry="11" fill="#fffaf0" stroke="#b9772e" stroke-width="1.4" transform="rotate(-24 -4 -10)"/>
+      <ellipse cx="7" cy="-10" rx="7.5" ry="11" fill="#fffaf0" stroke="#b9772e" stroke-width="1.4" transform="rotate(24 7 -10)"/>
+      <ellipse rx="14" ry="10" fill="#efaa33"/>
+      <path d="M-5 -9.4 q-2.4 9.4 0 18.8 M3 -9.8 q-2.4 9.8 0 19.6" stroke="#6b4226" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <circle cx="9" cy="-1.5" r="1.8" fill="#3b2820"/>
+      <path d="M-14 1 l-5 1.5" stroke="#6b4226" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <!-- olitas -->
+    <g id="m-ola" fill="none" stroke="#2f8f9a" stroke-width="3.2" stroke-linecap="round">
+      <path d="M-34 0 q8.5 -8 17 0 t17 0 t17 0 t17 0"/>
+      <path d="M-22 11 q8.5 -8 17 0 t17 0 t17 0" opacity=".6"/>
+    </g>
+    <pattern id="m-guarda" width="250" height="250" patternUnits="userSpaceOnUse" patternTransform="rotate(-7) scale(.82)">
+      <use href="#m-sf" transform="translate(62 64)"/>
+      <use href="#m-pb" transform="translate(186 54) rotate(-8)"/>
+      <use href="#m-ola" transform="translate(172 150)"/>
+      <use href="#m-sf" transform="translate(196 214) scale(.52)"/>
+      <use href="#m-pb" transform="translate(84 192) rotate(14) scale(-.72 .72)"/>
+      <use href="#m-ola" transform="translate(52 136) scale(.62)"/>
+      <g fill="#d9962b"><circle cx="124" cy="104" r="2.6"/><circle cx="134" cy="232" r="2.2"/><circle cx="236" cy="124" r="2.4"/><circle cx="18" cy="168" r="2.2"/><circle cx="118" cy="16" r="2.6"/><circle cx="16" cy="18" r="1.8"/></g>
+    </pattern>
+  </defs>
+</svg>
+
+<main id="app">
+  <div id="stage">
+    <div id="book" class="book" role="region" aria-roledescription="libro" aria-label="El caso de los tres holas" tabindex="-1">
+      <div class="bshadow"></div>
+      <div class="block L"></div><div class="block R"></div>
+      <div class="cast L"></div><div class="cast R"></div>
+    </div>
+  </div>
+  <p id="openhint" class="openhint">Toca el libro para abrirlo</p>
+  <button class="ded-fab ui fade" id="dedbtn" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>Editar dedicatoria</span>
+  </button>
+
+  <header class="top ui fade">
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#m-bee"/></svg>El caso de los tres holas</div>
+    <div class="tools">
+      <button class="ibtn" id="indexbtn" type="button" aria-label="Índice del libro" title="Índice (I)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+      </button>
+      <button class="ibtn" id="soundbtn" type="button" aria-label="Silenciar sonido" aria-pressed="true" title="Sonido (S)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path class="snd-on" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/><path class="snd-off" d="M22 9l-6 6M16 9l6 6" style="display:none"/></svg>
+      </button>
+      <button class="ibtn" id="fs" type="button" aria-label="Pantalla completa" title="Pantalla completa (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fs-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" style="display:none"/></svg>
+      </button>
+      <button class="pill" id="pdfbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span><span class="pdf-long">Descargar </span>PDF</span></button>
+    </div>
+  </header>
+
+  <button class="nav prev ui fade" id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav next ui fade" id="next" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+
+  <nav class="ribbon ui" aria-label="Progreso del libro">
+    <div class="rb-label" id="label" aria-live="polite"></div>
+    <div class="rb-track" id="track">
+      <div class="rb-fill" id="fill"></div>
+      <div id="dots"></div>
+      <div class="rb-chispa" id="chispa" role="button" tabindex="0" aria-label="Chispa mágica" title="Toca a Chispa"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#m-bee"/></svg></div>
+    </div>
+  </nav>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="print" aria-hidden="true"></div>
+
+<dialog id="pdfdlg" aria-labelledby="pdft">
+  <form method="dialog" class="dlg">
+    <h2 id="pdft">Guardar el libro en PDF</h2>
+    <p>Se abre la ventana de impresión con las 44 páginas, cada una de 21 × 21 cm.</p>
+    <ol>
+      <li>En <b>Destino</b>, elige <b>Guardar como PDF</b>.</li>
+      <li>En <b>Más opciones</b>, pon <b>Márgenes: Ninguno</b>.</li>
+      <li>Activa <b>Gráficos de fondo</b>.</li>
+      <li>Deja la escala al <b>100 %</b> y pulsa <b>Guardar</b>.</li>
+    </ol>
+    <div class="row">
+      <button class="ghost" value="cancel">Cancelar</button>
+      <button class="pill" value="ok" id="doprint">Abrir impresión</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="indexdlg" class="drawer" aria-labelledby="indext">
+  <div class="drw-head">
+    <h2 class="drw-title" id="indext">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Índice del libro
+    </h2>
+    <button class="drw-close" id="indexclose" type="button" aria-label="Cerrar índice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drw-list" id="indexlist"></div>
+  <div class="drw-foot">
+    <button class="drw-dedbtn" id="indexded" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Personalizar dedicatoria (pág. 43)
+    </button>
+  </div>
+</dialog>
+
+<dialog id="deddlg" aria-labelledby="dedt">
+  <form method="dialog" class="dlg" id="dedform">
+    <h2 id="dedt">Dedicatoria personal · pág. 43</h2>
+    <p>Escribe unas palabras para Mar de Miel debajo de <i>«Te amo ♡»</i>. También aparecerán en el PDF de impresión.</p>
+    <textarea class="ded-field" id="dedinput" rows="4" maxlength="220" placeholder="Por ejemplo: Gracias por este primer año lleno de luz, hogar y girasoles."></textarea>
+    <div class="ded-meta">
+      <span>Se guarda en este dispositivo</span>
+      <span id="dedcount">0 / 220</span>
+    </div>
+    <div class="row">
+      <button class="ghost" type="button" id="dedclear">Limpiar</button>
+      <button class="ghost" value="cancel">Cancelar</button>
+      <button class="pill" value="ok" id="dedsave">Guardar dedicatoria</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* =====================================================================
+   EL LIBRO
+   Cada "vista" es lo que se ve abierto: una página sola o una doble.
+   img    → id de la escena: arte/escenas/<img>.js, o una imagen en la
+            carpeta ilustraciones con ese nombre (.jpg, .png, .jpeg o .webp),
+            que tiene prioridad sobre la escena
+   bg     → color provisional mientras no hay ilustración
+   magia  → qué hay que dibujar (sale en el aviso provisional)
+   pos    → referencia histórica; el lugar del texto lo fija ZONAS (contrato §3)
+   ===================================================================== */
+const N = {top:'top', bottom:'bottom', center:'center'};
+
+/* =====================================================================
+   LA CARTA (pág. 18). Para poner la carta original basta con cambiar
+   esta constante: el saludo, el cuerpo (un solo párrafo) y la firma.
+   El motor marca solo la primera letra que sigue a cada coma; juntas
+   deben formar QUIERESSERMINOVIA (si no, avisa en la consola).
+   ===================================================================== */
+const CARTA = { saludo:'Mar de Miel:', cuerpo:'Hay cosas que me cuesta decir en voz alta, quizá porque temo que el viento se las lleve, un viento que ya me robó dos holas. Por eso te escribo, igual que quien deja una pista para su detective favorita, esperando que la sigas. Desde aquel día, reconozco tu risa entre mil, entiendo mejor el mundo y ya no sé estar lejos de ti. Tú eres lista, sé que lo eres, sabes leer lo que nadie dice, entre líneas, renglones y silencios. Así que lee otra vez, mi detective, investiga, no te apures, observa, vuelve al principio, ilumina cada pausa, ahí te espera mi pregunta.', firma:'Alejandro' };
+const CARTA_CLAVE = 'QUIERESSERMINOVIA';
+const CARTA_SOLUCION = '¿QUIERES SER MI NOVIA?';
+
+function cartaHtml(){
+  const letras = [];
+  const cuerpo = escapeHtml(CARTA.cuerpo).replace(/,\s*(\p{L})/gu, (m, ch) => {
+    letras.push(ch);
+    return m.slice(0, m.length - ch.length) + `<span class="clave">${ch}</span>`;
+  });
+  const leido = letras.join('').normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+  if (leido !== CARTA_CLAVE) console.warn(`La carta no forma "${CARTA_CLAVE}". Letras después de cada coma: "${leido}" (${letras.length})`);
+  return `<span class="date">6 de diciembre de 2025</span>
+    <div class="carta" lang="es">
+      <p class="carta-saludo">${escapeHtml(CARTA.saludo)}</p>
+      <p class="carta-cuerpo">${cuerpo}</p>
+      <p class="carta-firma">${escapeHtml(CARTA.firma)}</p>
+      <p class="carta-sol" aria-hidden="true">${CARTA_SOLUCION}</p>
+      <div class="carta-pie">
+        <button class="carta-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Revelar el mensaje</button>
+        <p class="carta-inv">Solución: ${CARTA_SOLUCION}</p>
+      </div>
+      <span class="carta-aviso" aria-live="polite"></span>
+    </div>`;
+}
+
+/* clave de la dedicatoria guardada (antes de BOOK: p23Html la lee al construir el libro) */
+const DED_KEY = 'nuestra-historia-dedicatoria';
+const caso = (k, t) => `<span class="caso"><b>${k}</b> · ${t}</span>`;
+
+const BOOK = [
+  { type:'single', img:'p01-portada', bg:'linear-gradient(160deg,#1b1f3b 0%,#3e2f5b 30%,#f7c631 62%,#0fa3b1 100%)',
+    magia:'Los tres farolitos del horizonte como tres puntos de una pista unidos por un hilo dorado; Chispa vuela adelante con una lupa diminuta.',
+    page:{ pos:N.top, html:`<div class="box"><p class="title">El caso de los tres holas</p><p class="sub">Un misterio que nunca quiero cerrar</p></div>` } },
+
+  { type:'single', img:'p02-dedicatoria', bg:'linear-gradient(170deg,#fffaf0 0%,#fbe7a8 100%)',
+    magia:'Chispa duerme en el girasol abrazada a una lupa como si fuera un peluche.',
+    page:{ pos:N.center, html:`<div class="box"><p class="txt">Para Mar de Miel,<br>mi detective favorita,<br>la chispa que lo encendió todo.</p></div><span class="date">6 · 12 · 2025 → 6 · 12 · 2026</span>` } },
+
+  { type:'spread', img:'p00-la-flor', bg:'linear-gradient(120deg,#171b36 0%,#2b244d 52%,#5c4768 100%)',
+    magia:'Entre las flores lavanda, el brote cerrado del futuro girasol tiene la forma de un sobre sellado.',
+    L:{ pos:N.top, html:`${caso('Prólogo', 'Antes del caso')}<div class="box"><p class="txt">Toda historia de misterio empieza antes del primer mensaje<span class="coma-miel" data-palabra="Quiero">,</span> quiero confesarte que la nuestra comenzó hace años, cuando te vi desde lejos.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Entre todas las flores, tú brillabas distinto. Yo todavía no lo sabía, pero ya eras mi flor.</p></div>` } },
+
+  { type:'spread', img:'p03-04', bg:'linear-gradient(110deg,#1b1f3b,#3e2f5b 60%,#5a4a8a)',
+    magia:'La ráfaga de viento lleva un antifaz de ladrón y se escapa con dos farolitos; ella mira el celular con una ceja levantada y el pajarito-testigo le habla al oído.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 1', 'Los mensajes desaparecidos')}<span class="date">6 de octubre de 2025</span><div class="box"><p class="txt">Una noche envié tres holas por el viento. Pero el viento, ladrón de guante blanco, se robó los dos primeros.</p></div>
+        <div class="bubbles"><span class="say">Hola</span><span class="say">Holaa</span><span class="say her">¿Un mensaje que no carga?</span></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Pero nuestro amigo Luis te dio la primera pista. Rojo de pena, confesé:</p></div>
+        <div class="bubbles"><span class="say">Solo te vi por Luis y quise conocerte</span></div>
+        <div class="box"><p class="txt">Así rompió el hielo nuestra historia, y del tercer farolito nació Chispa.</p></div>` } },
+
+  { type:'spread', img:'p05-06', bg:'linear-gradient(110deg,#3e2f5b,#4b3f9e 50%,#1b1f3b)',
+    magia:'Chispa le sopla "Valentina" a escondidas detrás de una lupa; el sobre del murciélago cartero lleva un sello de cera en forma de coma.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 2', 'El enigma del segundo nombre')}<div class="box"><p class="txt">Empezamos a hablar y quise jugar al detective: hice una búsqueda tan exhaustiva que ya sabía tu nombre completo y hasta tu número de documento.</p></div>
+        <div class="bubbles"><span class="say">¿Cuál es tu segundo nombre?</span><span class="say her">Adivina</span><span class="say">…¿Valentina?</span></div>
+        <div class="bubbles row" style="margin-top:auto"><span class="think">Voy a impresionarla</span><span class="think">Se debió asustar… ¿va a pensar que soy un acosador?</span></div>` },
+    R:{ pos:N.top, html:`<div class="box"><p class="txt">Pensé que te habías asustado al saber tu nombre sin que me lo dijeras… pero te saqué una risa, y me contaste tu plan: una cueva, de noche, llena de murciélagos.</p></div>
+        <div class="bubbles"><span class="say">Vamos, y de paso te conozco un poquito</span></div>` } },
+
+  { type:'spread', img:'p07-08', bg:'linear-gradient(110deg,#4a1f5a,#8a4fa0 50%,#2c2a5a)',
+    magia:'El mismo viento ladrón asoma por la ventana y no puede pasar: lo detiene el hilo de miel que Chispa cose entre sus meñiques.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 3', 'Identidades secretas')}<span class="date">Antes de la cueva</span><div class="box"><p class="txt">Antes de la cueva, entre una pizzería y una fiesta a la que me autoinvité, nacieron nuestras identidades secretas:</p></div><div class="bubbles"><span class="say star">Super Basura y Brujita ♡</span></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Esa noche me quedé contigo por primera vez. Y desde entonces, ningún viento ha podido separarnos.</p></div>` } },
+
+  { type:'spread', img:'p09-10', bg:'linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)',
+    magia:'Murciélagos sonrientes los llevan volando desde la cueva hacia la luna; a la derecha la noche se vuelve amanecer dorado.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 4', 'La cueva de los murciélagos')}<div class="box"><p class="txt">Por fin llegó la noche de la cueva. De la roca brotó un río de murciélagos sonrientes, cómplices de nuestra primera gran aventura.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Nos llevaron de la mano hacia una luna gigante<span class="coma-miel" data-palabra="caminar">,</span> caminar entre las sombras jamás dio miedo si tu mano sostenía la mía.</p></div>` } },
+
+  { type:'spread', img:'p10a-nightwing', bg:'linear-gradient(110deg,#141736 0%,#2e2459 55%,#4b386e 100%)',
+    magia:'Noche clásica de Halloween entre calabazas encendidas (incluida la de la cara asustada de él): Alejandro de Nightwing y Mar de Miel de Starfire caminan bajo la luna con Chispa.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 5', 'La noche de Halloween')}<span class="date">31 de octubre de 2025</span><div class="box"><p class="txt">Cuando llegó el verdadero Halloween cambiamos de capa: tú brillabas como Starfire y yo te escoltaba como Nightwing.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Ni el susto más grande me hizo soltarte: hasta la calabaza se reía de este héroe tan asustadizo.</p></div>` } },
+
+  { type:'spread', img:'p10b-cada-dia', bg:'linear-gradient(115deg,#f3dec3 0%,#fbe7a8 52%,#9ad1d4 100%)',
+    magia:'Escenas cotidianas enlazadas por pétalos y brochas de luz: entrenando en el gym, pintándose el cabello frente al espejo y yendo juntos al teatro mientras despierta un brote de girasol.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 6', 'Pistas de cada día')}<span class="date">Noviembre de 2025</span><div class="box"><p class="txt">Cada día contigo dejó una pista nueva: sudamos en el gimnasio con Chispa y nos pintamos el cabello entre risas frente al espejo.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Entre funciones de teatro y tardes eternas, la vida se volvió aventura<span class="coma-miel" data-palabra="siempre">,</span> siempre sintiendo que un brote de girasol despertaba en silencio.</p></div>` } },
+
+  { type:'spread', img:'p10b2-montanas-nubes', bg:'linear-gradient(115deg,#dceef7 0%,#98c9b0 45%,#3d4b7a 78%,#1c2246 100%)',
+    magia:'Subiendo muchas montañas y parques entre nubes con sendero de pistas doradas; en la otra página, una mesa en las nubes llena de sushi.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 7', 'Parques entre nubes y sushi')}<div class="box"><p class="txt">Entre aventura y aventura subimos muchas montañas<span class="coma-miel" data-palabra="a tu lado">,</span> a tu lado descubrí parques escondidos entre las nubes donde el mundo parecía detenerse.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Al bajar de cada cumbre celebrábamos comiendo mucho sushi, sumando pistas de que lo nuestro iba en serio.</p></div>` } },
+
+  { type:'spread', img:'p10c-la-carta', bg:'linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)',
+    magia:'Izquierda: en la boca de la cueva él escribe a la luz de Chispa. Derecha: amanecer dorado y una hoja de papel claro donde va la carta; Chispa, con gorrita de cazador, pone la lupa sobre una coma.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 8', 'La pista final')}<div class="box"><p class="txt">Con tantas pruebas reunidas, una noche escribí en secreto mi pista final, bajo la luz tibia de Chispa: un acertijo escondido entre comas.</p></div>` },
+    R:{ pos:N.top, html:cartaHtml() } },
+
+  { type:'spread', img:'p11-12', bg:'linear-gradient(170deg,#f5b841,#f7c631 45%,#3a6b35)',
+    magia:'La carta abierta en la mano de ella; los girasoles giran como el público de una novela de detectives; Chispa se vuelve la Abeja Grande.',
+    L:{ pos:N.top, html:`${caso('Caso resuelto', 'El campo de girasoles')}<span class="date">6 de diciembre de 2025</span><div class="box"><p class="txt">En un campo de girasoles leíste mi carta despacio, como lees tus novelas, y encontraste la pregunta escondida entre las comas.</p></div><p class="solucion">¿QUIERES SER MI NOVIA?</p>` },
+    R:{ pos:N.bottom, html:`<span class="sello">Caso resuelto</span><div class="box"><p class="txt">Caso resuelto. Dijiste que sí, y todos los girasoles se voltearon a escucharte.</p></div>` } },
+
+  { type:'spread', img:'p12a-tame-paraiso', bg:'linear-gradient(115deg,#fbd88b 0%,#8ecae6 42%,#243258 68%,#161c38 100%)',
+    magia:'Tame, Arauca al atardecer dorado sobre ríos y vistas infinitas con sus abuelitos amados; tres casitas abrazadas (abuelita, mamá y bisabuela) y la cabaña «Nuestro Paraíso» iluminada bajo fuegos dorados de 31 de diciembre.',
+    L:{ pos:N.top, html:`${caso('Expediente n.º 1', 'Nuestro Paraíso')}<span class="date">31 de diciembre de 2025 · Tame, Arauca</span><div class="box"><p class="txt">Las pistas nos guiaron a Tame, Arauca, tierra de ríos claros donde creciste y conocí a tus abuelitos, que te iluminan el alma.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">En «Nuestro Paraíso», tres casitas abrazadas —abuelita, mamá y bisabuela—, recibimos nuestro primer fin de año juntos<span class="coma-miel" data-palabra="siempre">,</span> siempre agradecido por la familia hermosa que me abrió sus brazos.</p></div>` } },
+
+  { type:'spread', img:'p13-14', bg:'linear-gradient(110deg,#8ecae6,#7bb661 55%,#d97b43)',
+    magia:'La Abeja Grande deja una estela de puntitos dorados como la ruta de un mapa de detective; ella apunta con el vaso de jugo de cactus.',
+    L:{ pos:N.top, html:`${caso('Expediente n.º 2', 'Cielos, montañas y desiertos')}<div class="box"><p class="txt">Con el caso resuelto seguimos la pista del mundo: cielos que no caben en una foto,</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">montañas, caminos nuevos y desiertos donde hasta los cactus tienen jugo.</p></div>` } },
+
+  { type:'spread', img:'p15-16', bg:'linear-gradient(110deg,#c2532c,#d97b43 50%,#f5b841)',
+    magia:'El teatro, la mesa y la carrera sobre nubes unidos por un hilo rojo de tablero de corcho que termina en el candado "Storia D\'Amore".',
+    L:{ pos:N.top, html:`${caso('Expediente n.º 3', 'Las pruebas')}<div class="box"><p class="txt">Cada salida sumó una prueba de lo felices que éramos: comida rica, teatro, deporte…</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">…y un candado que lo confiesa todo.</p></div>` } },
+
+  { type:'spread', img:'p12b-pesca-frailejones', bg:'linear-gradient(120deg,#cfeaf4 0%,#98c97b 46%,#355a3b 74%,#223528 100%)',
+    magia:'El birrete de Alejandro despega como faro hacia su hogar juntos; en Pesca, Boyacá, un picaflor luminoso comparte las empanadas del Picaflor sobre el campo verde donde creció y nacen millones de frailejones en niebla dorada.',
+    L:{ pos:N.top, html:`${caso('Expediente n.º 4', 'Mis raíces en Pesca')}<span class="date">Pesca, Boyacá</span><div class="box"><p class="txt">Al graduarme de la universidad, mi birrete voló alto y elegimos construir nuestro hogar. Luego te llevé a conocer Pesca, mi pueblo natal.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Probaste las empanadas del Picaflor, caminaste el campo donde crecí y este corazón fue<span class="coma-miel" data-palabra="tuyo">,</span> tuyo un poquito más al ver nacer millones de frailejones entre la niebla.</p></div>` } },
+
+  { type:'spread', img:'p17-18', bg:'linear-gradient(110deg,#c98a4a,#e9c99a 50%,#8c5a3c)',
+    magia:'Chispa, sentada en el sillón, anota en una libretita con signos de interrogación; tres rasguños finos en el brazo del sillón, del lado de ella.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 9', 'El misterio del sillón')}<div class="box"><p class="txt">De tantas pistas nació algo todavía más bonito: nuestro propio hogar<span class="coma-miel" data-palabra="¿quieres">,</span> ¿quieres creer que entre risas y cajas supimos que cualquier espacio sería perfecto?</p></div>` },
+    R:{ pos:N.top, html:`<div class="box"><p class="txt">Subimos un sillón por la escalera. El único misterio que nunca hemos resuelto:</p></div>
+        <div class="bubbles" style="margin-top:auto"><span class="say">¡A la de tres!</span><span class="say her">¿Tu tres o mi tres?</span></div>` } },
+
+  { type:'spread', img:'p19-20', bg:'linear-gradient(110deg,#f3dec3,#e27d60 50%,#1b1f3b)',
+    magia:'La libreta de detective de él descansa abierta en la mesita de noche, junto a la luna, con la frase escrita.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 10', 'Chef y suchef')}<div class="box"><p class="txt">En esa cocina hicimos pizza y sushi, con harina hasta en las pestañas.</p></div><div class="bubbles"><span class="say star">Somos chef y suchef</span></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Y cada noche, en mi libreta de detective queda anotado:</p></div><p class="nota">Y me duermo con su mirada y me despierto con su sonrisa.</p>` } },
+
+  { type:'spread', img:'p19a-nadar-distancia', bg:'linear-gradient(115deg,#0d1b36 0%,#103b5c 48%,#132a4a 78%,#2c476b 100%)',
+    magia:'Estilo Life of Pi: océano bioluminiscente nocturno donde Mar de Miel durante dos lunas le enseña a flotar y nadar sin miedo; la barquita en aguas oscuras unida al faro dorado del hogar y el farol disipando la nube del dengue hasta volver el sol.',
+    L:{ pos:N.top, html:`${caso('Expediente n.º 5', 'Dos lunas y un faro')}<div class="box"><p class="txt">Como en una fábula del océano, durante dos lunas aprendí a nadar contigo; y cuando el trabajo me alejaba una semana, tu faro de miel guiaba mi barca.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Incluso cuando el dengue cubrió con su nube a tus hermanitos, nuestro farol de amor disipó la tormenta<span class="coma-miel" data-palabra="ser">,</span> ser tu compañero en los días grises me enseñó que juntos nada nos detiene.</p></div>` } },
+
+  { type:'spread', img:'p19b-graduacion-familia', bg:'linear-gradient(115deg,#ffe2b0 0%,#f7c67e 45%,#f5a962 78%,#d97b43 100%)',
+    magia:'Atardecer dorado festivo: graduación universitaria de Mar de Miel rodeada por el círculo luminoso de abuelitos, papás y sus tres hermanitos celebrando juntos como una constelación familiar.',
+    L:{ pos:N.top, html:`${caso('Expediente n.º 6', 'La constelación familiar')}<div class="box"><p class="txt">Luego llegó tu gran día: con toga, birrete y una sonrisa inmensa, te graduaste brillando más que nunca.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Rodeados de toda tu familia celebramos que nuestra historia es también una constelación de abrazos que siempre nos sostiene.</p></div>` } },
+
+  { type:'spread', img:'p20b-travesia', bg:'linear-gradient(115deg,#1b1f3b 0%,#2e2a5c 58%,#0fa3b1 100%)',
+    magia:'Constelaciones hechas de las pistas del año: farolito, murciélago, sombrero de bruja, una coma dorada, girasol, sillón y casita; una pequeña en forma de tren nocturno.',
+    L:{ pos:N.top, html:`<span class="caso"><b>La travesía de estrellas</b></span><div class="box"><p class="txt">Al cumplirse el primer año, nuestra casa soltó pétalos al cielo y tendió un puente hasta las estrellas.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">La Abeja Grande voló entre constelaciones hechas de nuestras pistas<span class="coma-miel" data-palabra="mi novia">,</span> mi novia amada viajaba conmigo rumbo a un mar color turquesa.</p></div>` } },
+
+  { type:'spread', img:'p21-22', bg:'linear-gradient(180deg,#ff9f68 0%,#f5b841 30%,#0fa3b1 62%,#0b6f7c 100%)',
+    magia:'En la arena, sus huellas dibujan un signo de interrogación que la espuma convierte en corazón; el sendero dorado de Chispa es el último hilo de la pista.',
+    L:{ pos:N.top, html:`${caso('Caso abierto', 'San Andrés')}<span class="date">6 de diciembre de 2026</span><div class="box"><p class="txt">Un año después de aquel campo, los girasoles nos trajeron hasta el mar. Todas las pistas conducían aquí.</p></div>` },
+    R:{ pos:N.bottom, html:`<span class="sello">Caso abierto</span><div class="box"><p class="big" style="font-size:5.4cqw">Aquí, donde el Mar y la Miel se <span style="white-space:nowrap">encuentran<span class="coma-miel" data-palabra="por siempre?">,</span></span> por siempre tú y yo frente al horizonte.</p></div>` } },
+
+  { type:'single', img:'p23-te-amo', bg:'linear-gradient(170deg,#fffaf0 0%,#bdeef7 100%)',
+    magia:'Junto a Chispa dormida en el girasol flota una lupa pequeña, cerrada, que descansa.',
+    page:{ pos:N.center, html:p23Html() } },
+
+  { type:'single', img:'p24-contraportada', bg:'linear-gradient(170deg,#0fa3b1 0%,#f7c631 100%)',
+    magia:'Junto a la caracola, tres marcas finas en la arena y las tres chispitas que son los tres holas.',
+    page:{ pos:N.bottom, html:`<div class="box"><p class="txt contra">Dos holas se perdieron en el viento. El tercero llegó. Esta es la historia de una detective y del caso que nunca quiero cerrar.</p></div><span class="sello sm">Caso abierto · desde el 6 · 10 · 2025</span>` } },
+];
+
+/* Página 43: unas palabras tuyas para ella, debajo del "Te amo".
+   Devuelve '' si prefieres dejarla solo con el "Te amo" y tu firma. */
+function dedicatoria(){
+  // TODO(human)
+  return '';
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function savedDedicatoria(){
+  try { return (localStorage.getItem(DED_KEY) || '').trim(); } catch (e) { return ''; }
+}
+function dedicatoriaHtml(){
+  const custom = savedDedicatoria();
+  if (custom) return `<p class="txt ded-personal" style="margin-top:2cqw">${escapeHtml(custom).replace(/\n/g, '<br>')}</p>`;
+  return dedicatoria();
+}
+function p23Html(){
+  return `<div class="box" style="text-align:center"><p class="txt cierre">Hay misterios que se resuelven una sola vez.<br>Tú eres el que quiero resolver todos los días de mi vida.</p><p class="title" style="font-size:11cqw">Te amo ♡</p>${dedicatoriaHtml()}<p class="sign">Alejandro</p><div class="nota-pista-final"><span class="lupa-emoji">🔍</span> <i><b>Caso abierto para la detective:</b> Hay una última pista que Chispa guardó en este libro. Si sigues las comas doradas de miel y lees lo que nace de cada una, descubrirás mi pregunta para siempre.</i></div></div>`;
+}
+
+/* =====================================================================
+   ZONAS DE TEXTO (contrato §3), en unidades de la escena:
+   [x0, y0, x1, y1, tono, alineación vertical]. Dobles: 2000 × 1000.
+   ===================================================================== */
+const ZONAS = {
+  'p01-portada':             { S:[120,  60,  880, 380, 'oscuro', 'center'] },
+  'p02-dedicatoria':         { S:[200, 330,  800, 680, 'claro',  'center'] },
+  'p00-la-flor':             { L:[ 60,  50,  620, 320, 'oscuro', 'start'], R:[1380, 680, 1940, 925, 'oscuro', 'end'] },
+  'p03-04':                  { L:[ 60,  50,  620, 760, 'oscuro', 'start'], R:[1360, 420, 1940, 925, 'oscuro', 'end'] },
+  'p05-06':                  { L:[ 60,  50,  620, 925, 'oscuro', 'start'], R:[1380,  50, 1940, 410, 'oscuro', 'start'] },
+  'p07-08':                  { L:[ 60,  50,  620, 480, 'oscuro', 'start'], R:[1380, 640, 1940, 925, 'oscuro', 'end'] },
+  'p09-10':                  { L:[ 60,  50,  620, 350, 'oscuro', 'start'], R:[1380, 680, 1940, 925, 'claro',  'end'] },
+  'p10a-nightwing':          { L:[ 60,  50,  620, 420, 'oscuro', 'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
+  'p10b-cada-dia':           { L:[ 60,  50,  620, 380, 'claro',  'start'], R:[1380, 660, 1940, 925, 'claro',  'end'] },
+  'p10b2-montanas-nubes':    { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
+  'p10c-la-carta':           { L:[ 60,  50,  620, 340, 'oscuro', 'start'], R:[1110,  80, 1930, 925, 'claro',  'start'] },
+  'p11-12':                  { L:[ 60,  50,  620, 420, 'claro',  'start'], R:[1380, 680, 1940, 925, 'claro',  'end'] },
+  'p12a-tame-paraiso':       { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
+  'p13-14':                  { L:[ 60,  50,  620, 300, 'claro',  'start'], R:[1380, 750, 1940, 925, 'claro',  'end'] },
+  'p15-16':                  { L:[ 60,  50,  620, 300, 'claro',  'start'], R:[1380, 750, 1940, 925, 'claro',  'end'] },
+  'p12b-pesca-frailejones':  { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
+  'p17-18':                  { L:[ 60,  50,  620, 360, 'claro',  'start'], R:[1380,  50, 1940, 925, 'claro',  'start'] },
+  'p19-20':                  { L:[ 60,  50,  620, 420, 'claro',  'start'], R:[1380, 680, 1940, 925, 'claro',  'end'] },
+  'p19a-nadar-distancia':    { L:[ 60,  50,  620, 390, 'oscuro', 'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
+  'p19b-graduacion-familia': { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 660, 1940, 925, 'claro',  'end'] },
+  'p20b-travesia':           { L:[ 60,  50,  620, 380, 'oscuro', 'start'], R:[1380, 640, 1940, 925, 'oscuro', 'end'] },
+  'p21-22':                  { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 700, 1940, 925, 'claro',  'end'] },
+  'p23-te-amo':              { S:[200, 220,  800, 780, 'claro',  'center'] },
+  'p24-contraportada':       { S:[200, 780,  800, 950, 'claro',  'center'] },
+};
+
+const CAPITULARES = new Set([
+  'p00-la-flor',
+  'p03-04',
+  'p10c-la-carta',
+  'p11-12',
+  'p12b-pesca-frailejones',
+  'p17-18',
+  'p20b-travesia',
+  'p21-22'
+]);
+
+const ACTOS = [
+  [ 2,  2, 'Prólogo · Antes del caso'],
+  [ 3,  9, 'Acto I · El caso de los mensajes desaparecidos'],
+  [10, 14, 'Acto II · La pista final'],
+  [15, 19, 'Acto III · Expedientes de la casa'],
+  [20, 21, 'Acto IV · Caso abierto']
+];
+
+/* ===================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const VIEW_BY_ID = {}; BOOK.forEach((v, i) => { VIEW_BY_ID[v.img] = v; v.index = i; });
+
+/* páginas impresas 1–44 → vista y hoja */
+const PAGES = [];
+PAGES[1] = {v:0, side:'S'}; PAGES[2] = {v:1, side:'S'};
+for (let p = 3; p <= 42; p++) PAGES[p] = {v: 2 + Math.floor((p - 3) / 2), side: p % 2 ? 'L' : 'R'};
+PAGES[43] = {v:22, side:'S', folio:'L'}; PAGES[44] = {v:23, side:'S'};
+
+/* ---------- kit compartido: sus <defs> se inyectan una sola vez ---------- */
+(function injectKit(){
+  const K = window.KIT;
+  if (!K || typeof K.defs !== 'string' || !K.defs.trim() || document.getElementById('kit-defs')) return;
+  const first = K.defs.match(/\bid=["']([^"']+)["']/);
+  if (first && document.getElementById(first[1])) return;          // ya estaba en la página
+  let s = K.defs.trim();
+  if (!/^<svg[\s>]/i.test(s)) s = '<svg xmlns="http://www.w3.org/2000/svg">' + (/<defs[\s>]/i.test(s) ? s : '<defs>' + s + '</defs>') + '</svg>';
+  const t = document.createElement('template'); t.innerHTML = s;
+  const svg = t.content.querySelector('svg'); if (!svg) return;
+  svg.id = 'kit-defs'; svg.setAttribute('class', 'defs'); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+  svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  document.body.prepend(svg);
+})();
+
+/* ---------- escenas SVG: cada copia lleva sus ids renombrados ---------- */
+let instancia = 0;
+function escena(id, crop){
+  const src = (window.ESCENAS || {})[id];
+  if (typeof src !== 'string' || src.indexOf('<svg') < 0) return null;
+  const n = ++instancia, ids = new Set();
+  src.replace(/\sid=(["'])([^"']+)\1/g, (m, q, a) => ids.add(a));
+  let s = src;
+  if (ids.size){
+    const sfx = a => a + '__' + n;
+    s = s.replace(/(\sid=)(["'])([^"']+)\2/g, (m, a, q, b) => ids.has(b) ? a + q + sfx(b) + q : m)
+         .replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g, (m, q, b) => ids.has(b) ? 'url(#' + sfx(b) + ')' : m)
+         .replace(/(href=)(["'])#([^"']+)\2/g, (m, a, q, b) => ids.has(b) ? a + q + '#' + sfx(b) + q : m);
+  }
+  const t = document.createElement('template'); t.innerHTML = s.trim();
+  const svg = t.content.querySelector('svg'); if (!svg) return null;
+  svg.querySelectorAll('script,foreignObject').forEach(x => x.remove());
+  let vb = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (vb.length !== 4 || vb.some(isNaN)) vb = [0, 0, VIEW_BY_ID[id] && VIEW_BY_ID[id].type === 'spread' ? 2000 : 1000, 1000];
+  const [x, y, w, h] = vb;
+  if (crop === 'L') svg.setAttribute('viewBox', `${x} ${y} ${w/2} ${h}`);
+  else if (crop === 'R') svg.setAttribute('viewBox', `${x + w/2} ${y} ${w/2} ${h}`);
+  else if (Array.isArray(crop)) svg.setAttribute('viewBox', `${x + w*crop[0]} ${y + h*crop[1]} ${w*crop[2]} ${h*crop[3]}`);
+  else svg.setAttribute('viewBox', vb.join(' '));
+  svg.removeAttribute('width'); svg.removeAttribute('height');
+  if (!svg.getAttribute('preserveAspectRatio')) svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.setAttribute('class', 'scene'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+  return svg;
+}
+
+/* ---------- ilustraciones en imagen: tienen prioridad sobre la escena ---------- */
+const IMG = {}, EXTS = ['jpg', 'png', 'jpeg', 'webp'], slots = new Set();
+function probe(id){
+  const ok = []; let left = EXTS.length;
+  EXTS.forEach((ext, i) => {
+    const im = new Image();
+    im.onload = () => { ok[i] = true; done(); };
+    im.onerror = () => { ok[i] = false; done(); };
+    im.src = `ilustraciones/${id}.${ext}`;
+  });
+  function done(){
+    if (--left) return;
+    const i = ok.indexOf(true);
+    if (i >= 0){ IMG[id] = `ilustraciones/${id}.${EXTS[i]}`; slots.forEach(w => { if (w.dataset.id === id) fillArt(w); }); }
+  }
+}
+
+/* crop: 'L' | 'R' | 'S' | 'pf' (lámina de la tapa) | 'pb' (lámina de la contratapa) */
+function art(id, crop){
+  const w = el('div', 'art'); w.dataset.id = id; w.dataset.crop = crop;
+  slots.add(w); fillArt(w); return w;
+}
+function fillArt(w){
+  const id = w.dataset.id, crop = w.dataset.crop, v = VIEW_BY_ID[id];
+  w.textContent = ''; w.className = 'art c-' + crop;
+  if (IMG[id]){
+    const im = el('img', 'art-img c-' + crop); im.alt = ''; im.decoding = 'async'; im.src = IMG[id];
+    w.append(im); w.classList.add('is-img'); return;
+  }
+  const svg = escena(id, crop === 'pf' ? [0, .2, 1, .8] : crop === 'pb' ? [0, 0, 1, .76] : crop);
+  if (svg){ w.append(svg); w.classList.add('is-scene'); return; }
+  /* provisional: color, Chispa y aviso */
+  w.classList.add('is-temp');
+  const bg = el('div', 'temp-bg'); bg.style.background = v.bg; w.append(bg);
+  if (crop === 'pf' || crop === 'pb'){ addBee(w, 42, 30); return; }
+  if (crop === 'L' || crop === 'S'){
+    if (crop === 'L') addBee(w, 66, 56);
+    else { const z = ZONAS[id].S; addBee(w, 70, z[1] > 500 ? 18 : 60); }
+  }
+  if (crop === 'R' || crop === 'S'){
+    const z = crop === 'S' ? ZONAS[id].S : ZONAS[id].R, nt = el('div', 'temp-note');
+    nt.innerHTML = `<b>Ilustración pendiente</b><br><code>arte/escenas/${id}.js</code> o <code>ilustraciones/${id}.jpg</code><br>${v.magia}`;
+    if (z[3] - z[1] > 700) nt.style.top = '34cqh';
+    else if (z[1] < 400) nt.style.bottom = (crop === 'S' && z[3] > 700 ? 3 : 6) + 'cqh';
+    else nt.style.top = '6cqh';
+    w.append(nt);
+  }
+}
+function addBee(w, x, y){
+  const b = el('div', 'temp-bee', '<svg viewBox="0 0 120 120" width="100%" height="100%"><use href="#m-bee"/></svg>');
+  b.style.left = x + '%'; b.style.top = y + '%'; w.append(b);
+}
+
+/* ---------- una página impresa ---------- */
+function zona(id, side){
+  const r = ZONAS[id][side]; let [x0, y0, x1, y1, tono, al] = r;
+  if (side === 'R'){ x0 -= 1000; x1 -= 1000; }
+  if (!al) al = side === 'R' && y0 > 400 ? 'end' : 'start';
+  return {x:x0/10, y:y0/10, w:(x1-x0)/10, h:(y1-y0)/10, tone: tono === 'oscuro' ? 'dark' : 'light', al};
+}
+function pageSheet(p){
+  const info = PAGES[p], v = BOOK[info.v], id = v.img, side = info.side;
+  const cfg = side === 'S' ? v.page : v[side], z = zona(id, side);
+  const sh = el('div', `sheet side-${side} tone-${z.tone} v-${id}` + (side === 'L' && CAPITULARES.has(id) ? ' cap' : ''));
+  sh.dataset.page = p;
+  sh.append(art(id, side), el('div', 'grain'));
+  const lay = el('div', 'layer j-' + z.al, cfg.html.replace(/♡/g, '<span class="heart">♡</span>'));
+  lay.style.cssText = `left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%`;
+  sh.append(lay);
+  if (p !== 1 && p !== 2 && p !== 44){
+    const fs = info.folio || side, memb = '<span class="memb">Exp. 06·12</span>', num = `<span>${p}</span><i class="rule"></i>`;
+    sh.append(el('div', 'folio ' + fs, fs === 'L' ? num + memb : memb + `<i class="rule"></i><span>${p}</span>`));
+  }
+  return sh;
+}
+function endpaper(){
+  return el('div', 'sheet endpaper', '<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1000" height="1000" fill="#f4e1b0"/><rect width="1000" height="1000" fill="url(#m-guarda)"/></svg><div class="grain"></div>');
+}
+function pastedown(side){ const d = el('div', 'board-in'); const e = endpaper(); e.classList.add('pd', side); d.append(e); return d; }
+function verso(){ return el('div', 'sheet verso', '<svg class="orn" viewBox="-30 -30 60 60" aria-hidden="true"><use href="#m-sf-flat" fill="#e0ae4c"/></svg><div class="grain"></div>'); }
+function blank(){ return el('div', 'sheet', '<div class="grain"></div>'); }
+function clothBack(){ return el('div', 'board-in'); }
+const ORN = `<svg class="cv-orn" viewBox="0 0 360 36" aria-hidden="true"><g fill="url(#m-foil)"><rect x="8" y="17" width="128" height="2" rx="1"/><rect x="224" y="17" width="128" height="2" rx="1"/><circle cx="146" cy="18" r="2.4"/><circle cx="214" cy="18" r="2.4"/></g><use href="#m-sf-flat" transform="translate(180 18) scale(.62)" fill="url(#m-foil)"/></svg>`;
+const FOOT = `<svg class="cv-foot" viewBox="0 0 140 40" aria-hidden="true"><g fill="url(#m-foil)"><path d="M70 6l9 5.2v10.4L70 26.8l-9-5.2V11.2z"/><path d="M46 14l6 3.5v7L46 28l-6-3.5v-7z" opacity=".8"/><path d="M94 14l6 3.5v7L94 28l-6-3.5v-7z" opacity=".8"/></g></svg>`;
+const CORNER_PATH = `<path d="M4 58V14Q4 4 14 4H58" fill="none" stroke="url(#m-foil)" stroke-width="2.4" stroke-linecap="round"/><path d="M10 48V18Q10 10 18 10H48" fill="none" stroke="url(#m-foil)" stroke-width="1.3" stroke-linecap="round" opacity=".82"/><path d="M10 24c4-5 10-7 16-5-5 1-8 5-9 10-1-3-3-4-7-5z" fill="url(#m-foil)" opacity=".9"/><path d="M24 10c-5 4-7 10-5 16 1-5 5-8 10-9-3-1-4-3-5-7z" fill="url(#m-foil)" opacity=".9"/><circle cx="13.5" cy="13.5" r="2.6" fill="url(#m-foil)"/><circle cx="56" cy="4" r="1.8" fill="url(#m-foil)" opacity=".85"/><circle cx="4" cy="56" r="1.8" fill="url(#m-foil)" opacity=".85"/>`;
+const CORNERS = ['c-tl','c-tr','c-bl','c-br'].map(k => `<svg class="cv-corner ${k}" viewBox="0 0 64 64" aria-hidden="true">${CORNER_PATH}</svg>`).join('');
+const HINGE_HTML = `<div class="hinge">${'<span class="rib"></span>'.repeat(5)}</div>`;
+function coverExt(){
+  const c = el('div', 'cloth cover-ext', `${HINGE_HTML}<div class="cv-frame">${CORNERS}</div>
+    <p class="cv-kicker foil">Expediente n.º 06·12</p><h1 class="cv-title foil">El caso de los<br>tres holas</h1>${ORN}<p class="cv-sub foil">Un misterio que nunca quiero cerrar</p>
+    <div class="recess"><div class="plate"><div class="plate-in"></div></div></div>${FOOT}`);
+  c.querySelector('.plate-in').append(art('p01-portada', 'pf'));
+  return c;
+}
+function backExt(){
+  const c = el('div', 'cloth back-ext', `${HINGE_HTML}<div class="cv-frame">${CORNERS}</div>
+    <div class="recess"><div class="plate"><div class="plate-in"></div></div></div>
+    <p class="cv-sub foil">De tres holas a un hogar</p>${ORN}<p class="cv-kicker foil">Caso abierto · desde el 6 · 10 · 2025</p>${FOOT}`);
+  c.querySelector('.plate-in').append(art('p24-contraportada', 'pb'));
+  return c;
+}
+
+/* ---------- las hojas del libro en pantalla ----------
+   Modo libro (pantalla ancha): cada hoja tiene frente (derecha) y dorso (izquierda).
+     0 tapa · 1 guarda · 2 pág.1/verso · 3 pág.2/pág.3 · … · 23 pág.42/pág.43 · 24 contratapa
+     posición = hojas ya pasadas; la vista n del libro está en la posición n + 2.
+   Modo página (celular en vertical): una hoja a la vez, las dobles en dos mitades. */
+function leavesFor(mode){
+  if (mode === 'book'){
+    const L = [{cls:'board cover', F:coverExt, B:() => pastedown('L')},
+               {F:endpaper, B:endpaper},
+               {F:() => pageSheet(1), B:verso}];
+    for (let k = 3; k <= 23; k++) L.push({F:() => pageSheet(2*k - 4), B:() => pageSheet(2*k - 3)});
+    L.push({cls:'board backcover', F:() => pastedown('R'), B:backExt});
+    return L;
+  }
+  const L = [{cls:'cover', F:coverExt, B:clothBack}, {F:endpaper, B:blank}];
+  for (let p = 1; p <= 43; p++) L.push({F:() => pageSheet(p), B:blank});
+  L.push({cls:'backcover', F:backExt, B:clothBack});
+  return L;
+}
+
+const book = $('#book'), app = document.body;
+let mode = null, leaves = [], pos = 0, maxPos = 0, busy = false, queued = 0, autoT = 0, opened = false;
+
+function makeLeaf(spec){
+  const lf = el('div', 'leaf' + (spec.cls ? ' ' + spec.cls : ''));
+  lf.append(el('div', 'face fr'), el('div', 'face bk'));
+  lf._spec = spec; return lf;
+}
+function fillLeaf(lf){
+  if (lf._filled) return; lf._filled = true;
+  const [f, b] = lf.children;
+  f.append(lf._spec.F(), el('div', 'gutter'), el('div', 'shade'));
+  b.append(lf._spec.B(), el('div', 'gutter'), el('div', 'shade'));
+  if (lf.classList.contains('cover')) f.querySelector('.gutter').remove();
+  if (lf.classList.contains('backcover')) b.querySelector('.gutter').remove();
+}
+
+function posOfView(v){
+  if (mode === 'book') return v + 2;
+  if (v === 23) return maxPos;
+  for (let p = 1; p <= 43; p++) if (PAGES[p].v === v) return p + 1;
+}
+function viewOfPos(q){
+  if (mode === 'book') return q >= 2 ? q - 2 : null;
+  if (q < 2) return null;
+  return q === maxPos ? 23 : PAGES[q - 1].v;
+}
+function zIndexOf(i, flipped){
+  const n = leaves.length;
+  if (mode === 'book'){
+    if (i === 0) return flipped ? 1 : 100;
+    if (i === n - 1) return flipped ? 100 : 1;
+    return flipped ? i + 3 : n - i + 3;
+  }
+  return flipped ? 0 : n - i + 1;
+}
+function visible(i){
+  if (mode === 'book') return i === 0 || i === leaves.length - 1 || (i >= pos - 2 && i <= pos + 1);
+  return i >= pos - 1 && i <= pos + 1;
+}
+
+function edges(n, dir){
+  const t = Math.min(11, Math.round(n * .8)); if (!t) return 'none';
+  const a = [];
+  for (let k = 1; k <= t; k++) a.push(`${dir * k * .85}px ${k * .5}px 0 ${k % 2 ? '#f3ead8' : '#d4c4a4'}`);
+  a.push(`${dir * (t + 1)}px ${t * .5 + 1}px 0 #bfae8c`);
+  return a.join(',');
+}
+
+function layout(){
+  leaves.forEach((lf, i) => {
+    const fl = i < pos, anim = lf.classList.contains('anim-f') || lf.classList.contains('anim-b');
+    lf.classList.toggle('flipped', fl);
+    lf.style.zIndex = zIndexOf(i, fl);
+    const vis = anim || visible(i);
+    lf.classList.toggle('off', !vis);
+    if (vis) fillLeaf(lf);
+  });
+  const closedF = mode === 'book' && pos === 0, closedB = mode === 'book' && pos === maxPos;
+  book.classList.toggle('closed-front', closedF);
+  book.classList.toggle('closed-back', closedB);
+  const bl = $('.block.L', book), br = $('.block.R', book);
+  const open = mode === 'book' && pos >= 1 && pos <= maxPos - 1;
+  const nL = Math.min(pos - 1, leaves.length - 2), nR = (leaves.length - 2) - Math.max(pos, 1) + 1;
+  bl.classList.toggle('on', open && nL > 0); br.classList.toggle('on', open && nR > 0);
+  bl.style.boxShadow = edges(nL, -1); br.style.boxShadow = edges(nR, 1);
+  ui();
+}
+
+/* ---------- sonido sintetizado (Web Audio API, cero archivos) ---------- */
+const SOUND_KEY = 'nuestra-historia-sound';
+const SOUND = (() => {
+  let enabled = true;
+  try { enabled = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) {}
+  let ctx = null, noiseBuf = null;
+  function getCtx(){
+    if (!enabled) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function getNoise(c){
+    if (noiseBuf && noiseBuf.sampleRate === c.sampleRate) return noiseBuf;
+    const len = Math.floor(c.sampleRate * 0.28), buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++){
+      const w = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048;
+      ch[i] = (b0 + b1 + b2 + w * 0.12) * 1.4;
+    }
+    return (noiseBuf = buf);
+  }
+  function paper(){
+    try {
+      const c = getCtx(); if (!c) return;
+      const t = c.currentTime, src = c.createBufferSource(); src.buffer = getNoise(c);
+      const filt = c.createBiquadFilter(); filt.type = 'bandpass';
+      filt.frequency.setValueAtTime(1050, t); filt.frequency.exponentialRampToValueAtTime(480, t + 0.22); filt.Q.value = 0.85;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.055, t + 0.028); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.23);
+      src.connect(filt).connect(g).connect(c.destination);
+      src.start(t); src.stop(t + 0.25);
+    } catch (e) {}
+  }
+  function note(c, freq, start, dur, peak){
+    const osc = c.createOscillator(), osc2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain(), lp = c.createBiquadFilter();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, start);
+    osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2, start);
+    g2.gain.value = 0.14; lp.type = 'lowpass'; lp.frequency.setValueAtTime(3200, start);
+    g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(peak, start + 0.018); g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(lp); osc2.connect(g2).connect(lp); lp.connect(g).connect(c.destination);
+    osc.start(start); osc2.start(start); osc.stop(start + dur + 0.03); osc2.stop(start + dur + 0.03);
+  }
+  function chime(kind){
+    try {
+      const c = getCtx(); if (!c) return;
+      const t = c.currentTime;
+      const sets = {
+        open:   [523.25, 659.25, 783.99, 987.77],
+        climax: [587.33, 739.99, 880.00, 1174.66],
+        finale: [523.25, 659.25, 783.99, 1046.50, 1318.51]
+      };
+      (sets[kind] || sets.open).forEach((f, i) => note(c, f, t + i * 0.095, 1.35, 0.038));
+    } catch (e) {}
+  }
+  function sparkle(){
+    try {
+      const c = getCtx(); if (!c) return;
+      const t = c.currentTime;
+      [1046.5, 1318.5, 1568.0, 1975.5, 2093.0].forEach((f, i) => note(c, f, t + i * 0.048, 0.42, 0.03));
+    } catch (e) {}
+  }
+  function setEnabled(v){
+    enabled = !!v;
+    try { localStorage.setItem(SOUND_KEY, enabled ? 'on' : 'off'); } catch (e) {}
+    if (!enabled && ctx && ctx.state === 'running') ctx.suspend().catch(() => {});
+    if (enabled) getCtx();
+  }
+  return { get enabled(){ return enabled; }, setEnabled, paper, chime, sparkle };
+})();
+
+function maybeChime(prevPos, prevView, nextPos){
+  const nextView = viewOfPos(nextPos);
+  if (prevPos === 0 && nextPos === 1) SOUND.chime('open');
+  else if (nextView === 11 && prevView !== 11) SOUND.chime('climax');
+  else if (nextView === 21 && prevView !== 21) SOUND.chime('finale');
+}
+
+function animateActiveLayers(){
+  if (reduced.matches) return;
+  const sheets = [];
+  if (mode === 'book'){
+    if (pos > 0 && leaves[pos - 1]) sheets.push(leaves[pos - 1].querySelector('.face.bk .sheet'));
+    if (leaves[pos]) sheets.push(leaves[pos].querySelector('.face.fr .sheet'));
+  } else if (leaves[pos]){
+    sheets.push(leaves[pos].querySelector('.face.fr .sheet'));
+  }
+  sheets.forEach(sh => {
+    const lay = sh && sh.querySelector('.layer');
+    if (!lay) return;
+    lay.classList.remove('is-rising'); void lay.offsetWidth;
+    lay.classList.add('is-rising');
+    lay.addEventListener('animationend', () => lay.classList.remove('is-rising'), {once:true});
+  });
+}
+
+function flip(dir, fast){
+  const target = pos + dir;
+  if (target < 0 || target > maxPos) return;
+  if (busy){ queued = dir; return; }
+  const prevPos = pos, prevView = viewOfPos(pos);
+  SOUND.paper();
+  if (reduced.matches){ pos = target; layout(); maybeChime(prevPos, prevView, target); book.animate([{opacity:.35}, {opacity:1}], {duration:260}); return; }
+  busy = true;
+  const i = dir > 0 ? pos : pos - 1, lf = leaves[i];
+  const board = mode === 'book' && (i === 0 || i === leaves.length - 1);
+  const dur = board ? 1300 : mode === 'page' ? (fast ? 520 : 720) : (fast ? 620 : 960);
+  book.style.setProperty('--dur', dur + 'ms');
+  pos = target;
+  lf.classList.add(dir > 0 ? 'anim-f' : 'anim-b');
+  layout();
+  maybeChime(prevPos, prevView, target);
+  book.classList.remove('turn-f', 'turn-b'); void book.offsetWidth;
+  book.classList.add(dir > 0 ? 'turn-f' : 'turn-b');
+  setTimeout(() => { if (pos === target) animateActiveLayers(); }, Math.round(dur * 0.44));
+  setTimeout(() => {
+    lf.classList.remove('anim-f', 'anim-b'); book.classList.remove('turn-f', 'turn-b');
+    busy = false; layout();
+    if (queued){ const q = queued; queued = 0; flip(q, true); }
+  }, dur + 40);
+}
+function go(target){
+  target = Math.max(0, Math.min(maxPos, target));
+  clearTimeout(autoT);
+  if (target === pos) return;
+  if (Math.abs(target - pos) === 1) return flip(target - pos);
+  if (busy) return;
+  const prevPos = pos, prevView = viewOfPos(pos);
+  pos = target; layout();
+  SOUND.paper(); maybeChime(prevPos, prevView, target); animateActiveLayers();
+  if (!reduced.matches) book.animate([{opacity:.2, filter:'blur(2px)'}, {opacity:1, filter:'blur(0)'}], {duration:420, easing:'ease-out'});
+}
+function next(){
+  clearTimeout(autoT);
+  if (pos === 0 && !opened){
+    opened = true; flip(1);
+    if (!reduced.matches) autoT = setTimeout(() => { if (pos === 1) flip(1); }, 2700);   // guardas → portadilla
+    return;
+  }
+  flip(1);
+}
+function prev(){ clearTimeout(autoT); flip(-1); }
+
+/* ---------- interfaz ---------- */
+const label = $('#label'), fill = $('#fill'), chispa = $('#chispa'), track = $('#track'), dotsBox = $('#dots'), dedBtn = $('#dedbtn'), toastEl = $('#toast');
+let lastFrac = null, toastT = 0;
+function showToast(msg){
+  toastEl.textContent = msg; toastEl.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2300);
+}
+function pagesOfView(v){
+  if (v === 0) return 'Página 1'; if (v === 1) return 'Página 2';
+  if (v === 22) return 'Página 43'; if (v === 23) return 'Página 44 · contraportada';
+  return `Páginas ${2*v - 1}–${2*v}`;
+}
+function actOf(v){ const a = ACTOS.find(a => v >= a[0] && v <= a[1]); return a ? a[2] : ''; }
+function buildDots(){
+  dotsBox.textContent = '';
+  BOOK.forEach((b, v) => {
+    const d = el('button', 'rb-dot'); d.type = 'button';
+    d.style.left = (posOfView(v) / maxPos * 100) + '%';
+    d.setAttribute('aria-label', 'Ir a ' + pagesOfView(v).toLowerCase()); d.title = pagesOfView(v);
+    d.onclick = e => { e.stopPropagation(); opened = true; go(posOfView(v)); };
+    dotsBox.append(d);
+  });
+}
+function ui(){
+  const v = viewOfPos(pos);
+  let txt, act = '', tip = '';
+  if (pos === 0) txt = 'Tapa';
+  else if (pos === 1) txt = 'Guardas';
+  else {
+    act = actOf(v);
+    if (mode === 'page' && pos < maxPos){
+      const p = pos - 1; txt = `Página ${p} de 44`;
+      if (BOOK[v].type === 'spread') tip = 'Gira el teléfono para ver la doble completa';
+    } else txt = pagesOfView(v) + (v === 23 ? '' : ' de 44');
+  }
+  label.innerHTML = (act ? `<span class="act">${act}</span>` : '') + txt + (tip ? `<span class="tip">${tip}</span>` : '');
+  const f = pos / maxPos;
+  fill.style.width = (f * 100) + '%';
+  [...dotsBox.children].forEach((d, i) => d.classList.toggle('done', posOfView(i) <= pos));
+  const w = track.clientWidth, x = f * w;
+  if (lastFrac !== null && lastFrac !== f && !reduced.matches){
+    const x0 = lastFrac * w, mid = (x0 + x) / 2;
+    chispa.classList.toggle('back', f < lastFrac);
+    chispa.animate([
+      {transform:`translate(${x0}px,0) rotate(0deg)`},
+      {transform:`translate(${mid}px,-${Math.min(34, 12 + Math.abs(x - x0) * .25)}px) rotate(${f > lastFrac ? 10 : -10}deg)`, offset:.5},
+      {transform:`translate(${x}px,0) rotate(0deg)`}
+    ], {duration:950, easing:'cubic-bezier(.45,.05,.25,1)'});
+  }
+  chispa.style.transform = `translate(${x}px,0)`;
+  lastFrac = f;
+  $('#prev').disabled = pos === 0; $('#next').disabled = pos === maxPos;
+  $('#openhint').classList.toggle('gone', pos !== 0);
+  dedBtn.hidden = v !== 22;
+  if (indexDlg.open) syncIndexActive();
+  try {
+    const h = v != null ? '#' + v : pos === 1 ? '#guardas' : ' ';
+    history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h);
+  } catch (e) {}
+}
+
+function burstChispa(){
+  if (reduced.matches) return;
+  for (let i = 0; i < 12; i++){
+    const sp = el('span', 'chispa-spark' + (i % 3 === 0 ? ' star' : ''));
+    const ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
+    const dist = 20 + Math.random() * 24;
+    sp.style.setProperty('--sx', Math.round(Math.cos(ang) * dist) + 'px');
+    sp.style.setProperty('--sy', Math.round(Math.sin(ang) * dist - 6) + 'px');
+    sp.style.setProperty('--sc', (0.7 + Math.random() * 0.65).toFixed(2));
+    sp.style.setProperty('--sr', Math.round(Math.random() * 160 - 80) + 'deg');
+    chispa.append(sp);
+    setTimeout(() => sp.remove(), 720);
+  }
+}
+function triggerChispa(e){
+  if (e) e.stopPropagation();
+  SOUND.sparkle();
+  burstChispa();
+}
+chispa.addEventListener('click', triggerChispa);
+chispa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); triggerChispa(e); } });
+
+/* ---------- motas doradas en la mesa ---------- */
+(function initDeskMotes(){
+  const host = $('#deskMotes'); if (!host) return;
+  const specs = [
+    [14,16,8,18,-22,19,-4,.72],[22,11,6,-14,-16,22,-11,.65],[29,22,10,24,14,25,-7,.68],
+    [18,35,7,16,-24,21,-15,.58],[37,15,6,-18,18,24,-3,.55],[11,56,9,22,-18,23,-9,.62],
+    [83,20,8,-20,-16,22,-13,.56],[88,42,6,-14,20,26,-5,.5],[76,66,9,-22,-14,21,-17,.58],
+    [16,78,7,20,-18,24,-14,.55],[52,10,6,14,16,27,-8,.52],[67,82,7,-16,-20,23,-19,.52]
+  ];
+  specs.forEach(([x,y,sz,dx,dy,dur,del,op]) => {
+    const m = el('span', 'mote');
+    m.style.cssText = `--x:${x}%;--y:${y}%;--sz:${sz}px;--dx:${dx}px;--dy:${dy}px;--dur:${dur}s;--del:${del}s;--op:${op}`;
+    host.append(m);
+  });
+})();
+
+/* ---------- medidas y modo ---------- */
+function measure(){
+  const W = innerWidth, H = innerHeight;
+  const m = (W >= 700 && W / H >= 1.05) || (W / H >= 1.3 && W >= 560) ? 'book' : 'page';
+  let s;
+  if (m === 'book'){ const padX = W < 1000 ? 70 : 120; s = Math.min((W - 2 * padX) / 2, H - 62 - (H < 520 ? 84 : 112)); }
+  else s = Math.min(W - 24, H - 54 - 132);
+  s = Math.max(180, Math.floor(s));
+  document.documentElement.style.setProperty('--s', s + 'px');
+  document.documentElement.style.setProperty('--ov', Math.round(s * .022) + 'px');
+  return m;
+}
+function render(m, keepView){
+  mode = m; app.classList.toggle('mode-book', m === 'book'); app.classList.toggle('mode-page', m === 'page');
+  leaves.forEach(lf => lf.remove());
+  slots.forEach(w => { if (!w.isConnected) slots.delete(w); });
+  leaves = leavesFor(m).map(makeLeaf);
+  leaves.forEach(lf => book.append(lf));
+  maxPos = m === 'book' ? leaves.length : leaves.length - 1;
+  if (keepView === 'cover') pos = 0;
+  else if (keepView === 'guardas') pos = 1;
+  else pos = posOfView(keepView);
+  buildDots(); lastFrac = null; layout();
+}
+function currentKey(){ if (pos === 0) return 'cover'; if (pos === 1) return 'guardas'; return viewOfPos(pos); }
+let rT;
+addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { const m = measure(); if (m !== mode) render(m, currentKey()); else { lastFrac = null; layout(); } }, 140);
+});
+
+/* ---------- impresión: las 44 páginas en orden ---------- */
+function buildPrint(){
+  const pr = $('#print'); pr.textContent = '';
+  for (let p = 1; p <= 44; p++){ const ps = el('div', 'psheet'); ps.append(pageSheet(p)); pr.append(ps); }
+}
+
+/* ---------- índice / marcadores ---------- */
+const indexDlg = $('#indexdlg'), indexList = $('#indexlist');
+const INDEX_ITEMS = [
+  { act:'Pórtico' },
+  { kind:'pos', pos:0, badge:'Tapa', title:'El caso de los tres holas', sub:'Un misterio que nunca quiero cerrar' },
+  { kind:'pos', pos:1, badge:'Guardas', title:'Guardas ilustradas', sub:'Girasoles, abejitas y mar' },
+  { kind:'view', v:0, badge:'Pág. 1', title:'Portadilla', sub:'El caso de los tres holas' },
+  { kind:'view', v:1, badge:'Pág. 2', title:'Dedicatoria', sub:'Para mi detective favorita' },
+  { act:'Prólogo · Antes del caso' },
+  { kind:'view', v:2, badge:'3–4', title:'Antes del caso', sub:'La flor entre todas las flores' },
+  { act:'Acto I · El caso de los mensajes desaparecidos' },
+  { kind:'view', v:3, badge:'5–6', title:'Los mensajes desaparecidos', sub:'Caso n.º 1 · 6 de octubre de 2025' },
+  { kind:'view', v:4, badge:'7–8', title:'El enigma del segundo nombre', sub:'Caso n.º 2 · ¿Valentina?' },
+  { kind:'view', v:5, badge:'9–10', title:'Identidades secretas', sub:'Caso n.º 3 · Super Basura y Brujita ♡' },
+  { kind:'view', v:6, badge:'11–12', title:'La cueva de los murciélagos', sub:'Caso n.º 4 · Primera aventura' },
+  { kind:'view', v:7, badge:'13–14', title:'La noche de Halloween', sub:'Caso n.º 5 · Nightwing y Starfire' },
+  { kind:'view', v:8, badge:'15–16', title:'Pistas de cada día', sub:'Caso n.º 6 · Noviembre de 2025' },
+  { kind:'view', v:9, badge:'17–18', title:'Parques entre nubes y sushi', sub:'Caso n.º 7 · Subiendo montañas' },
+  { act:'Acto II · La pista final' },
+  { kind:'view', v:10, badge:'19–20', title:'La pista final', sub:'Caso n.º 8 · La carta' },
+  { kind:'view', v:11, badge:'21–22', title:'Caso resuelto', sub:'El campo de girasoles · 6 de diciembre de 2025' },
+  { kind:'view', v:12, badge:'23–24', title:'Nuestro Paraíso', sub:'Expediente n.º 1 · Tame, Arauca' },
+  { kind:'view', v:13, badge:'25–26', title:'Cielos, montañas y desiertos', sub:'Expediente n.º 2' },
+  { kind:'view', v:14, badge:'27–28', title:'Las pruebas', sub:'Expediente n.º 3 · Storia D’Amore' },
+  { act:'Acto III · Expedientes de la casa' },
+  { kind:'view', v:15, badge:'29–30', title:'Mis raíces en Pesca', sub:'Expediente n.º 4 · Pesca, Boyacá' },
+  { kind:'view', v:16, badge:'31–32', title:'El misterio del sillón', sub:'Caso n.º 9 · ¿Tu tres o mi tres?' },
+  { kind:'view', v:17, badge:'33–34', title:'Chef y suchef', sub:'Caso n.º 10 · La libreta de detective' },
+  { kind:'view', v:18, badge:'35–36', title:'Dos lunas y un faro', sub:'Expediente n.º 5 · Océano y distancia' },
+  { kind:'view', v:19, badge:'37–38', title:'La constelación familiar', sub:'Expediente n.º 6 · Tu graduación' },
+  { act:'Acto IV · Caso abierto' },
+  { kind:'view', v:20, badge:'39–40', title:'La travesía de estrellas', sub:'Constelaciones de pistas' },
+  { kind:'view', v:21, badge:'41–42', title:'Caso abierto · San Andrés', sub:'6 de diciembre de 2026' },
+  { kind:'view', v:22, badge:'Pág. 43', title:'Te amo ♡', sub:'Un misterio para resolver todos los días' },
+  { kind:'view', v:23, badge:'Pág. 44', title:'Contraportada', sub:'De tres holas a un hogar' }
+];
+function buildIndex(){
+  indexList.textContent = '';
+  INDEX_ITEMS.forEach(item => {
+    if (item.act){ indexList.append(el('div', 'drw-act', item.act)); return; }
+    const b = el('button', 'drw-item'); b.type = 'button';
+    b.dataset.kind = item.kind;
+    b.dataset.val = item.kind === 'pos' ? item.pos : item.v;
+    b.innerHTML = `<span class="drw-pg">${item.badge}</span><span class="drw-info"><span class="drw-name">${item.title}</span><span class="drw-sub">${item.sub}</span></span>`;
+    b.onclick = () => {
+      indexDlg.close();
+      opened = true;
+      go(item.kind === 'pos' ? item.pos : posOfView(item.v));
+    };
+    indexList.append(b);
+  });
+}
+function syncIndexActive(){
+  const curV = viewOfPos(pos);
+  [...indexList.querySelectorAll('.drw-item')].forEach(b => {
+    const val = Number(b.dataset.val);
+    const active = b.dataset.kind === 'pos' ? (pos === val) : (pos >= 2 && curV === val);
+    b.classList.toggle('active', active);
+    if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+function openIndex(){
+  if (!indexList.children.length) buildIndex();
+  syncIndexActive();
+  if (indexDlg.showModal) indexDlg.showModal();
+  const act = indexList.querySelector('.drw-item.active');
+  if (act) act.scrollIntoView({block:'nearest'});
+}
+$('#indexbtn').onclick = openIndex;
+$('#indexclose').onclick = () => indexDlg.close();
+indexDlg.addEventListener('click', e => { if (e.target === indexDlg) indexDlg.close(); });
+
+/* ---------- editor de dedicatoria personal (pág. 43) ---------- */
+const dedDlg = $('#deddlg'), dedInput = $('#dedinput'), dedCount = $('#dedcount');
+function updateDedCount(){ dedCount.textContent = `${dedInput.value.length} / 220`; }
+function openDedModal(){
+  dedInput.value = savedDedicatoria();
+  updateDedCount();
+  if (dedDlg.showModal) dedDlg.showModal();
+  requestAnimationFrame(() => dedInput.focus());
+}
+function applyDedicatoria(val){
+  const clean = (val || '').trim();
+  try {
+    if (clean) localStorage.setItem(DED_KEY, clean);
+    else localStorage.removeItem(DED_KEY);
+  } catch (e) {}
+  BOOK[22].page.html = p23Html();
+  const html = BOOK[22].page.html.replace(/♡/g, '<span class="heart">♡</span>');
+  document.querySelectorAll('.sheet[data-page="43"] .layer').forEach(lay => { lay.innerHTML = html; });
+  buildPrint();
+  showToast(clean ? 'Dedicatoria guardada ♡' : 'Dedicatoria restaurada');
+}
+dedBtn.onclick = openDedModal;
+$('#indexded').onclick = () => { indexDlg.close(); openDedModal(); };
+dedInput.addEventListener('input', updateDedCount);
+$('#dedclear').onclick = () => { dedInput.value = ''; updateDedCount(); dedInput.focus(); };
+$('#dedform').addEventListener('submit', e => {
+  if (e.submitter && e.submitter.value === 'ok') applyDedicatoria(dedInput.value);
+});
+dedDlg.addEventListener('click', e => { if (e.target === dedDlg) dedDlg.close(); });
+
+/* ---------- la carta: lupa y "Revelar el mensaje" (pág. 20) ----------
+   Delegado en el documento porque las hojas se crean al pasar las páginas.
+   Ratón: la lupa sigue al cursor sobre la carta. Toque: la lupa aparece
+   donde se toca y se puede arrastrar. Las letras encendidas se quedan así. */
+const LUPA_R = 0.075;                                      // radio de la lupa, en fracción del ancho de la hoja
+function cartaDe(t){ return t && t.closest ? t.closest('#book .carta') : null; }
+function lupaDe(c){
+  let l = c.querySelector('.lupa');
+  if (!l){ l = el('div', 'lupa'); l.setAttribute('aria-hidden', 'true'); c.append(l); }
+  return l;
+}
+function encender(span, pop){
+  if (span.classList.contains('lit')) return false;
+  span.classList.add('lit');
+  if (pop && !reduced.matches){ span.classList.add('pop'); span.addEventListener('animationend', () => span.classList.remove('pop'), {once:true}); }
+  return true;
+}
+function examinar(c, x, y){
+  const cr = c.getBoundingClientRect(), sheet = c.closest('.sheet');
+  const R = (sheet ? sheet.getBoundingClientRect().width : cr.width) * LUPA_R;
+  const l = lupaDe(c);
+  l.style.transform = '';
+  l.style.left = (x - cr.left) + 'px'; l.style.top = (y - cr.top) + 'px';
+  l.classList.add('on');
+  c.querySelectorAll('.clave').forEach(s => {
+    const r = s.getBoundingClientRect();
+    if (Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) < R) encender(s, true);
+  });
+  if (!c.classList.contains('revelada') && [...c.querySelectorAll('.clave')].every(s => s.classList.contains('lit'))) mostrarSolucion(c);
+}
+function guardarLupa(c, ms){
+  clearTimeout(c._lupaT);
+  c._lupaT = setTimeout(() => { const l = c.querySelector('.lupa'); if (l) l.classList.remove('on'); c.classList.remove('lupa-activa'); }, ms);
+}
+function mostrarSolucion(c){
+  if (c.classList.contains('revelada')) return;
+  c.classList.add('revelada');
+  const av = c.querySelector('.carta-aviso'); if (av) av.textContent = 'Mensaje oculto: ' + CARTA_SOLUCION;
+  SOUND.chime('climax');
+}
+function revelar(c){
+  if (c._revelando) return;
+  const claves = [...c.querySelectorAll('.clave')];
+  if (reduced.matches){ claves.forEach(s => encender(s, false)); mostrarSolucion(c); return; }
+  c._revelando = true;
+  claves.forEach(s => { s.classList.remove('lit'); });
+  claves.forEach((s, i) => setTimeout(() => { encender(s, true); if (i % 3 === 0) SOUND.sparkle(); }, 220 + i * 190));
+  setTimeout(() => { c._revelando = false; mostrarSolucion(c); }, 220 + claves.length * 190 + 260);
+}
+document.addEventListener('pointermove', e => {
+  const c = cartaDe(e.target);
+  if (!c) return;
+  if (e.pointerType === 'mouse'){
+    if (e.target.closest('.carta-btn')){ guardarLupa(c, 0); return; }
+    c.classList.add('lupa-activa'); examinar(c, e.clientX, e.clientY); guardarLupa(c, 1800);
+  } else if (e.buttons){ examinar(c, e.clientX, e.clientY); guardarLupa(c, 1400); }
+}, {passive:true});
+document.addEventListener('pointerdown', e => {
+  const c = cartaDe(e.target);
+  if (!c || e.target.closest('.carta-btn')) return;
+  e.stopPropagation();
+  examinar(c, e.clientX, e.clientY); guardarLupa(c, e.pointerType === 'mouse' ? 1800 : 1400);
+}, true);
+document.addEventListener('pointerout', e => {
+  const c = cartaDe(e.target);
+  if (c && e.pointerType === 'mouse' && !c.contains(e.relatedTarget)) guardarLupa(c, 0);
+});
+/* la carta no pasa la página: ni al tocarla ni al deslizar sobre ella */
+['click', 'touchstart', 'touchend'].forEach(ev => document.addEventListener(ev, e => {
+  const c = cartaDe(e.target);
+  if (!c) return;
+  e.stopPropagation();
+  if (ev === 'click'){ const b = e.target.closest('.carta-btn'); if (b) revelar(c); }
+}, {capture:true, passive:ev !== 'click'}));
+
+/* ---------- arranque ---------- */
+BOOK.forEach(v => probe(v.img));
+buildPrint();
+(function start(){
+  const h = decodeURIComponent((location.hash || '').slice(1));
+  const n = parseInt(h, 10);
+  let key = 'cover';
+  if (h === 'guardas') key = 'guardas';
+  else if (!isNaN(n)) key = Math.max(0, Math.min(BOOK.length - 1, n));
+  if (key !== 'cover') opened = true;
+  render(measure(), key);
+})();
+addEventListener('hashchange', () => {
+  const h = location.hash.slice(1), n = parseInt(h, 10);
+  opened = true;
+  if (h === 'guardas') go(1); else if (!isNaN(n)) go(posOfView(Math.max(0, Math.min(BOOK.length - 1, n))));
+});
+
+/* ---------- controles ---------- */
+$('#prev').onclick = e => { e.stopPropagation(); prev(); };
+$('#next').onclick = e => { e.stopPropagation(); next(); };
+let swiped = false, tx = null, ty = null;
+book.addEventListener('click', e => {
+  if (swiped){ swiped = false; return; }
+  if (pos === 0) return next();
+  if (mode === 'book' && pos === maxPos) return prev();
+  const r = book.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+  (mode === 'book' ? x > .5 : x > .32) ? next() : prev();
+});
+$('#stage').addEventListener('touchstart', e => { swiped = false; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+$('#stage').addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2){ swiped = true; dx < 0 ? next() : prev(); setTimeout(() => swiped = false, 400); }
+  tx = null;
+});
+const dlg = $('#pdfdlg');
+function anyDialogOpen(){ return dlg.open || indexDlg.open || dedDlg.open; }
+addEventListener('keydown', e => {
+  if (anyDialogOpen()) return;
+  const k = e.key, onBody = e.target === document.body || e.target === book;
+  if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && onBody)){ e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); prev(); }
+  else if (k === 'Home'){ e.preventDefault(); go(0); }
+  else if (k === 'End'){ e.preventDefault(); opened = true; go(maxPos); }
+  else if (k === 'Enter' && onBody && pos === 0){ next(); }
+  else if ((k === 'f' || k === 'F') && !e.ctrlKey && !e.metaKey){ toggleFS(); }
+  else if ((k === 's' || k === 'S') && !e.ctrlKey && !e.metaKey){ toggleSound(); }
+  else if ((k === 'i' || k === 'I') && !e.ctrlKey && !e.metaKey){ openIndex(); }
+});
+
+/* sonido */
+const soundBtn = $('#soundbtn');
+function syncSoundBtn(){
+  const on = SOUND.enabled;
+  $('.snd-on', soundBtn).style.display = on ? '' : 'none';
+  $('.snd-off', soundBtn).style.display = on ? 'none' : '';
+  soundBtn.classList.toggle('is-muted', !on);
+  soundBtn.setAttribute('aria-pressed', String(on));
+  soundBtn.setAttribute('aria-label', on ? 'Silenciar sonido' : 'Activar sonido');
+}
+function toggleSound(){ SOUND.setEnabled(!SOUND.enabled); syncSoundBtn(); }
+soundBtn.onclick = toggleSound;
+syncSoundBtn();
+
+/* pantalla completa */
+const fsBtn = $('#fs'), root = document.documentElement;
+function toggleFS(){
+  if (!root.requestFullscreen) return;
+  if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {});
+}
+if (!root.requestFullscreen) fsBtn.hidden = true;
+fsBtn.onclick = toggleFS;
+document.addEventListener('fullscreenchange', () => {
+  const on = !!document.fullscreenElement;
+  $('.fs-on', fsBtn).style.display = on ? 'none' : ''; $('.fs-off', fsBtn).style.display = on ? '' : 'none';
+  fsBtn.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa');
+});
+
+/* PDF */
+$('#pdfbtn').onclick = () => { if (dlg.showModal) dlg.showModal(); else window.print(); };
+dlg.addEventListener('close', () => {
+  if (dlg.returnValue !== 'ok') return;
+  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fonts.then(() => setTimeout(() => window.print(), 80));
+});
+
+/* controles discretos: aparecen al mover el ratón */
+let idleT;
+function wake(){
+  app.classList.remove('idle'); clearTimeout(idleT);
+  idleT = setTimeout(function nap(){ if (document.querySelector('.ui:hover') || anyDialogOpen()) idleT = setTimeout(nap, 1500); else app.classList.add('idle'); }, matchMedia('(hover:none)').matches ? 4200 : 2600);
+}
+['mousemove', 'pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, wake, {passive:true}));
+wake();
+requestAnimationFrame(() => requestAnimationFrame(() => app.classList.remove('preload')));
+</script>
+</body>
+</html>

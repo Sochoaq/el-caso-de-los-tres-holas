@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estilos Animados — Nuestra Historia: Alejandro &amp; Mar de Miel</title>
+  <style>
+    :root {
+      --cream: #FAF4E8;
+      --paper: #FFFDF8;
+      --ink: #3B2820;
+      --muted: #6E584E;
+      --gold: #F5B841;
+      --turquoise: #0FA3B1;
+      --border: #E8DCC8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    header {
+      text-align: center;
+      padding: 24px 20px 32px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFF3D1;
+      color: #8A5A00;
+      border: 1px solid #F3D584;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 26px;
+      margin: 42px 0 16px;
+      padding-left: 14px;
+      border-left: 4px solid var(--gold);
+    }
+    h3 { margin: 0 0 8px; font-size: 20px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .style-card {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(59, 40, 32, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .style-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .style-body { padding: 18px 20px 22px; }
+    .tag {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tag-d { background: #E6F7F8; color: #0B6E78; }
+    .tag-e { background: #FFF3D1; color: #8A5A00; }
+    .tag-f { background: #FCE8F3; color: #9D174D; }
+    .tag-alt { background: #F5EFE6; color: #6E584E; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(59, 40, 32, 0.06);
+      margin-bottom: 24px;
+    }
+    .hero-mockup img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin-top: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+    }
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    code {
+      font-family: Consolas, monospace;
+      background: #F4ECDF;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 14px;
+    }
+    .tip {
+      background: #FFF9E8;
+      border-left: 4px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Nuevos Mockups 100% Animados &middot; Alejandro &amp; Mar de Miel</div>
+      <h1>Nuestra Historia: De tres holas a un hogar</h1>
+      <p class="subtitle">Elige el estilo animado para tu libro impreso en Canva (21 &times; 21 cm)</p>
+    </header>
+
+    <h2>1. Nuevos Estilos Animados (Elige D, E o F)</h2>
+    <div class="grid-3">
+      <div class="style-card">
+        <img src="estilo_D_pixar_3d.jpg" alt="Estilo D - Película Pixar / Disney 3D" />
+        <div class="style-body">
+          <span class="tag tag-d">ESTILO D &middot; PIXAR / DISNEY 3D</span>
+          <h3>Película Animada 3D Mágica</h3>
+          <p>Personajes 3D expresivos tipo <em>Encanto</em> o <em>Luca</em>, ojos brillantes, cabello iluminado por el sol dorado, luciérnagas de miel y abejitas mágicas. Súper cinematográfico y emotivo en papel impreso.</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <img src="estilo_E_pelicula_2d.jpg" alt="Estilo E - Película Animada 2D Moderna" />
+        <div class="style-body">
+          <span class="tag tag-e">ESTILO E &middot; PELÍCULA 2D / CARICATURA</span>
+          <h3>Animación 2D Moderna (Estilo Klaus / Disney 2D)</h3>
+          <p>Trazos dinámicos de caricatura de cine, expresiones muy vivas (ideal para el humor de <em>"me veo como un acosador"</em>, <em>"Super basura y Brujita"</em> y el sillón) con rayos dorados de cuento.</p>
+        </div>
+      </div>
+
+      <div class="style-card">
+        <img src="estilo_F_chibi_tierno.jpg" alt="Estilo F - Chibi Tierno de Cuento" />
+        <div class="style-body">
+          <span class="tag tag-f">ESTILO F &middot; CHIBI TIERNO</span>
+          <h3>Cuento Chibi Mágico y Adorable</h3>
+          <p>Proporciones chibi adorables con ojitos chispeantes, mejillas sonrojadas, girasoles gigantes y abejitas sonrientes. Muy tierno, ligero y encantador para un regalo de aniversario.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>2. Referencia: Cómo Queda Armado en Libro Impreso Canva (21 &times; 21 cm)</h2>
+    <div class="card hero-mockup">
+      <p>Así montamos cualquiera de los estilos D, E o F en Canva: página izquierda limpia con papel crema y tipografía nítida; página derecha con la ilustración animada a sangre completa.</p>
+      <img src="mockup_libro_canva_abierto_1795710571396.jpg" alt="Mockup de libro impreso abierto en Canva 21x21 cm" />
+    </div>
+
+    <h2>3. Guía Técnica para Maquetar e Imprimir en Canva</h2>
+    <div class="card">
+      <div class="tip">
+        <strong>Regla de Oro:</strong> Todas las ilustraciones se generan <strong>sin texto</strong>. Los textos, fechas y globos del boceto los ponemos directamente en Canva para que se impriman vectorizados a <strong>300 DPI</strong> sin borrosidad.
+      </div>
+      <div class="grid-2">
+        <div>
+          <h3>Configuración en Canva</h3>
+          <ul>
+            <li><strong>Tamaño personalizado:</strong> <code>21 &times; 21 cm</code> (o <code>20 &times; 20 cm</code> según tu imprenta/fotolibro).</li>
+            <li><strong>Archivo &rarr; Configuración:</strong> activar <em>Mostrar márgenes</em> y <em>Mostrar sangrado de impresión (3 mm)</em>.</li>
+            <li><strong>Zona segura de lomo:</strong> dejar <code>1.8 – 2.0 cm</code> libres de texto en el borde interior.</li>
+            <li><strong>Extensión ideal:</strong> 24 páginas totales (Portada + Dedicatoria + 16 págs. de historia + cierre San Andrés + Contraportada).</li>
+            <li><strong>Exportación:</strong> <em>PDF para impresión</em> &rarr; Marcas de corte y sangrado + Aplanar PDF + CMYK (si tienes Canva Pro).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tipografías Gratuitas en Canva</h3>
+          <ul>
+            <li><strong>Títulos y fechas:</strong> <code>Playfair Display</code> o <code>Cormorant Garamond</code>.</li>
+            <li><strong>Narración principal:</strong> <code>Lora</code> (13–15 pt, color tinta café <code>#3B2820</code> sobre crema <code>#FAF4E8</code>).</li>
+            <li><strong>Chistes internos y globos:</strong> <code>Caveat</code> o <code>Patrick Hand</code> (para conservar el alma artesanal de tu boceto).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2>4. Módulo 1: Dirección de Arte — "La Chispa de Miel"</h2>
+    <div class="card">
+      <p>El hilo mágico conductor será una pequeña <strong>chispa de luz color miel dorada</strong> (guiño a <strong>Mar de Miel</strong>) que nace del tercer <em>"Holaa"</em> el 6 de octubre de 2025, guía sus aventuras en Halloween y los murciélagos, se multiplica en luciérnagas en el campo de girasoles el 6 de diciembre de 2025, ilumina su hogar y finalmente se funde con el atardecer sobre el mar turquesa de San Andrés el 6 de diciembre de 2026.</p>
+      <div class="palette-row">
+        <span class="swatch"><span class="dot" style="background:#1B1F3B"></span>#1B1F3B Índigo noche</span>
+        <span class="swatch"><span class="dot" style="background:#3E2F5B"></span>#3E2F5B Violeta mágico</span>
+        <span class="swatch"><span class="dot" style="background:#F5B841"></span>#F5B841 Oro miel</span>
+        <span class="swatch"><span class="dot" style="background:#3A6B35"></span>#3A6B35 Verde pino</span>
+        <span class="swatch"><span class="dot" style="background:#FAF4E8"></span>#FAF4E8 Crema papel</span>
+        <span class="swatch"><span class="dot" style="background:#0FA3B1"></span>#0FA3B1 Turquesa San Andrés</span>
+        <span class="swatch"><span class="dot" style="background:#FF9F68"></span>#FF9F68 Atardecer coral</span>
+      </div>
+    </div>
+
+    <h2>5. Módulo 2: Biblia de Personajes</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Alejandro</h3>
+        <ul>
+          <li>Joven de ~22–25 años, piel clara/trigueña clara, rostro ovalado limpio (sin barba).</li>
+          <li>Cabello negro/castaño oscuro corto con flequillo ligeramente despeinado.</li>
+          <li>Ojos oscuros expresivos que se achinan cálidamente al sonreír.</li>
+          <li><strong>Continuidad:</strong> reloj metálico plateado (muñeca izquierda) + manilla negra (muñeca derecha).</li>
+          <li><strong>Vestuario clave:</strong> Nightwing (Halloween), camiseta negra y pantalón beige (6 de dic girasoles), hoodie/camiseta gris (hogar), lino claro (San Andrés).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Mar de Miel (Valentina)</h3>
+        <ul>
+          <li>Joven de ~22–24 años, piel trigueña cálida/canela, cabello negro/oscuro largo y ondulado.</li>
+          <li>Cejas oscuras expresivas, ojos cálidos y sonrisa amplia luminosa.</li>
+          <li><strong>Continuidad obligatoria:</strong> pequeño aro plateado en el lado derecho del labio inferior, pulsera morada trenzada (muñeca derecha), argollas doradas, uñas rojo vino y anillo floral (6 de dic).</li>
+          <li><strong>Vestuario clave:</strong> conjunto lila/plateado (Halloween), vestido negro midi y botas negras (6 de dic), hoodie negro o gafas redondas delgadas (hogar), vestido fluido en San Andrés.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

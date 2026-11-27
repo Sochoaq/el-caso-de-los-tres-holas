@@ -1,0 +1,7 @@
+# Ignorar respaldos viejos y capturas pesadas
+_claude_28p_respaldo/
+_v2_respaldo/
+_capturas/
+.impeccable/
+.DS_Store
+Thumbs.db
