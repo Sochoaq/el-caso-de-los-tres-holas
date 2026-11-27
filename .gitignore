@@ -1,7 +1,7 @@
-# Ignorar respaldos viejos y capturas pesadas
-_claude_28p_respaldo/
-_v2_respaldo/
-_capturas/
-.impeccable/
+# Archivos grandes (mantener PDF en computadora local, no en GitHub)
+Nuestra_Historia_21x21cm.pdf
+
+# Sistema
 .DS_Store
 Thumbs.db
+*.log
