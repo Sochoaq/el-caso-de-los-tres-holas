@@ -114,4 +114,4 @@
 
 ### 🔍 Acertijo secreto de aniversario: «Las Comas de Miel»
 Oculto a lo largo del libro en 10 comas doradas especiales (`.coma-miel`). Reuniendo las palabras que nacen de cada coma dorada, Mar de Miel resuelve el acertijo final:
-> **« Quiero caminar siempre a tu lado, siempre tuyo… ¿quieres ser mi novia por siempre? »**
+> **« Quiero caminar siempre a tu lado, siempre tuyo… ¿quieres ser la mujer de mi vida por siempre? »**
