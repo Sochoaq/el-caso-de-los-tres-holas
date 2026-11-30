@@ -174,6 +174,10 @@ button{font:inherit}
 .v-p09-10.side-L .txt,.v-p10a-nightwing.side-L .txt,.v-p10b-cada-dia.side-L .txt,.v-p10b2-montanas-nubes.side-L .txt,.v-p12a-tame-paraiso.side-L .txt,.v-p12b-pesca-frailejones.side-L .txt,.v-p19a-nadar-distancia.side-L .txt,.v-p19b-graduacion-familia.side-L .txt{font-size:3.3cqw;line-height:1.33}
 .v-p10a-nightwing.side-R .txt,.v-p10b-cada-dia.side-R .txt,.v-p10b2-montanas-nubes.side-R .txt,.v-p12a-tame-paraiso.side-R .txt,.v-p19a-nadar-distancia.side-R .txt,.v-p19b-graduacion-familia.side-R .txt{font-size:3.3cqw;line-height:1.33}
 .v-p12b-pesca-frailejones.side-R .txt{font-size:3.15cqw;line-height:1.3}
+.v-p13-14.side-L .txt,.v-p13-14.side-R .txt{font-size:3.15cqw;line-height:1.3}
+.v-p15-16.side-L .layer{gap:1.4cqw}
+.v-p15-16.side-R .layer{gap:1.25cqw}
+.v-p15-16.side-L .txt,.v-p15-16.side-R .txt{font-size:3.0cqw;line-height:1.28}
 /* línea de solución (vista 11): versalitas doradas */
 .solucion{position:relative;align-self:flex-start;margin:-.9cqw 0 0;padding:.75cqw 1.5cqw .6cqw;background:#fcf4df;border-radius:.3cqw;transform:rotate(-1.2deg);box-shadow:0 .25cqw .7cqw rgba(60,36,10,.22),0 0 0 .1cqw rgba(140,92,20,.18);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:2.5cqw;line-height:1.1;letter-spacing:.16em;color:#8e5c08}
 /* sellos de caso: tinta vino, goma con faltas de tinta */
@@ -473,7 +477,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
   .desk-motes{display:none!important}
 }
 
-/* ---------- impresión: 44 hojas de 21 × 21 cm ---------- */
+/* ---------- impresión: 48 hojas de 21 × 21 cm ---------- */
 #print{display:none}
 /* la carta impresa: letras clave en miel oscura con punteado sutil, y la solución
    invertida 180° al pie, como en los libros de acertijos */
@@ -504,6 +508,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
   color: #d97706 !important;
   font-weight: 700 !important;
   cursor: pointer;
+  pointer-events: auto;
   display: inline-block;
   padding: 0 0.08em;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, text-shadow 0.25s ease;
@@ -727,7 +732,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
 <dialog id="pdfdlg" aria-labelledby="pdft">
   <form method="dialog" class="dlg">
     <h2 id="pdft">Guardar el libro en PDF</h2>
-    <p>Se abre la ventana de impresión con las 44 páginas, cada una de 21 × 21 cm.</p>
+    <p>Se abre la ventana de impresión con las 48 páginas (portada, guardas de flores, historia y contratapa), cada una de 21 × 21 cm.</p>
     <ol>
       <li>En <b>Destino</b>, elige <b>Guardar como PDF</b>.</li>
       <li>En <b>Más opciones</b>, pon <b>Márgenes: Ninguno</b>.</li>
@@ -845,7 +850,7 @@ const BOOK = [
 
   { type:'spread', img:'p00-la-flor', bg:'linear-gradient(120deg,#171b36 0%,#2b244d 52%,#5c4768 100%)',
     magia:'Entre las flores lavanda, el brote cerrado del futuro girasol tiene la forma de un sobre sellado.',
-    L:{ pos:N.top, html:`${caso('Prólogo', 'Antes del caso')}<div class="box"><p class="txt">Toda historia de misterio empieza antes del primer mensaje<span class="coma-miel" data-palabra="Quiero">,</span> quiero confesarte que la nuestra comenzó hace años, cuando te vi desde lejos.</p></div>` },
+    L:{ pos:N.top, html:`${caso('Prólogo', 'Antes del caso')}<div class="box"><p class="txt">Toda historia de misterio empieza antes del primer <span style="white-space:nowrap">mensaje<span class="coma-miel" data-palabra="Quiero">,</span></span> quiero confesarte que la nuestra comenzó hace años, cuando te vi desde lejos.</p></div>` },
     R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Entre todas las flores, tú brillabas distinto. Yo todavía no lo sabía, pero ya eras mi flor.</p></div>` } },
 
   { type:'spread', img:'p03-04', bg:'linear-gradient(110deg,#1b1f3b,#3e2f5b 60%,#5a4a8a)',
@@ -872,7 +877,7 @@ const BOOK = [
   { type:'spread', img:'p09-10', bg:'linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)',
     magia:'Murciélagos sonrientes los llevan volando desde la cueva hacia la luna; a la derecha la noche se vuelve amanecer dorado.',
     L:{ pos:N.top, html:`${caso('Caso n.º 4', 'La cueva de los murciélagos')}<div class="box"><p class="txt">Por fin llegó la noche de la cueva. De la roca brotó un río de murciélagos sonrientes, cómplices de nuestra primera gran aventura.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Nos llevaron de la mano hacia una luna gigante<span class="coma-miel" data-palabra="caminar">,</span> caminar entre las sombras jamás dio miedo si tu mano sostenía la mía.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Nos llevaron de la mano hacia una luna <span style="white-space:nowrap">gigante<span class="coma-miel" data-palabra="caminar">,</span></span> caminar entre las sombras jamás dio miedo si tu mano sostenía la mía.</p></div>` } },
 
   { type:'spread', img:'p10a-nightwing', bg:'linear-gradient(110deg,#141736 0%,#2e2459 55%,#4b386e 100%)',
     magia:'Noche clásica de Halloween entre calabazas encendidas (incluida la de la cara asustada de él): Alejandro de Nightwing y Mar de Miel de Starfire caminan bajo la luna con Chispa.',
@@ -882,11 +887,11 @@ const BOOK = [
   { type:'spread', img:'p10b-cada-dia', bg:'linear-gradient(115deg,#f3dec3 0%,#fbe7a8 52%,#9ad1d4 100%)',
     magia:'Escenas cotidianas enlazadas por pétalos y brochas de luz: entrenando en el gym, pintándose el cabello frente al espejo y yendo juntos al teatro mientras despierta un brote de girasol.',
     L:{ pos:N.top, html:`${caso('Caso n.º 6', 'Pistas de cada día')}<span class="date">Noviembre de 2025</span><div class="box"><p class="txt">Cada día contigo dejó una pista nueva: sudamos en el gimnasio con Chispa y nos pintamos el cabello entre risas frente al espejo.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Entre funciones de teatro y tardes eternas, la vida se volvió aventura<span class="coma-miel" data-palabra="siempre">,</span> siempre sintiendo que un brote de girasol despertaba en silencio.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Entre funciones de teatro y tardes eternas, la vida se volvió <span style="white-space:nowrap">aventura<span class="coma-miel" data-palabra="siempre">,</span></span> siempre sintiendo que un brote de girasol despertaba en silencio.</p></div>` } },
 
   { type:'spread', img:'p10b2-montanas-nubes', bg:'linear-gradient(115deg,#dceef7 0%,#98c9b0 45%,#3d4b7a 78%,#1c2246 100%)',
     magia:'Subiendo muchas montañas y parques entre nubes con sendero de pistas doradas; en la otra página, una mesa en las nubes llena de sushi.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 7', 'Parques entre nubes y sushi')}<div class="box"><p class="txt">Entre aventura y aventura subimos muchas montañas<span class="coma-miel" data-palabra="a tu lado">,</span> a tu lado descubrí parques escondidos entre las nubes donde el mundo parecía detenerse.</p></div>` },
+    L:{ pos:N.top, html:`${caso('Caso n.º 7', 'Parques entre nubes y sushi')}<div class="box"><p class="txt">Entre aventura y aventura subimos muchas <span style="white-space:nowrap">montañas<span class="coma-miel" data-palabra="a tu lado">,</span></span> a tu lado descubrí parques escondidos entre las nubes donde el mundo parecía detenerse.</p></div>` },
     R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Al bajar de cada cumbre celebrábamos comiendo mucho sushi, sumando pistas de que lo nuestro iba en serio.</p></div>` } },
 
   { type:'spread', img:'p10c-la-carta', bg:'linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)',
@@ -902,26 +907,26 @@ const BOOK = [
   { type:'spread', img:'p12a-tame-paraiso', bg:'linear-gradient(115deg,#fbd88b 0%,#8ecae6 42%,#243258 68%,#161c38 100%)',
     magia:'Tame, Arauca al atardecer dorado sobre ríos y vistas infinitas con sus abuelitos amados; tres casitas abrazadas (abuelita, mamá y bisabuela) y la cabaña «Nuestro Paraíso» iluminada bajo fuegos dorados de 31 de diciembre.',
     L:{ pos:N.top, html:`${caso('Caso n.º 9', 'Nuestro Paraíso')}<span class="date">31 de diciembre de 2025 · Tame, Arauca</span><div class="box"><p class="txt">Las pistas nos guiaron a Tame, Arauca, tierra de ríos claros donde creciste y conocí a tus abuelitos, que te iluminan el alma.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">En «Nuestro Paraíso», entre tres casitas abrazadas, te llené todo de globos y flores para volver a pedirte que fueras mi novia<span class="coma-miel" data-palabra="siempre">,</span> siempre agradecido por la familia hermosa que me abrió sus brazos.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">En «Nuestro Paraíso», entre tres casitas abrazadas, te llené todo de globos y flores para volver a pedirte que fueras mi <span style="white-space:nowrap">novia<span class="coma-miel" data-palabra="siempre">,</span></span> siempre agradecido por la familia hermosa que me abrió sus brazos.</p></div>` } },
 
   { type:'spread', img:'p13-14', bg:'linear-gradient(110deg,#8ecae6,#7bb661 55%,#d97b43)',
     magia:'La Abeja Grande vuela sobre el laberinto rojo de La Tatacoa hacia la noche estrellada; abajo, la carpa del campamento con ellos dos acostados en la arena y el láser verde señalando constelaciones en el cielo.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 10', 'El desierto de La Tatacoa')}<span class="date">Desierto de La Tatacoa</span><div class="box"><p class="txt">Nuestra primera vez acampando juntos nos llevó al laberinto rojo de La Tatacoa: probaste el fruto dulce del cactus que tanto te encantó y brindamos con agua fresca en medio del calor.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Y al caer la noche, acostados sobre la arena, un láser verde nos dibujaba las constelaciones diciéndonos cuál era cuál… aunque para mí, la estrella más hermosa del universo estaba acostada a mi lado.</p></div>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 10', 'El desierto de La Tatacoa')}<div class="box"><p class="txt">Nuestra primera vez acampando juntos nos llevó al laberinto rojo de La Tatacoa: probaste el fruto dulce del cactus y brindamos con agua fresca en medio del calor.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Al caer la noche, acostados sobre la arena, un láser verde nos señalaba las constelaciones diciendo cuál era cuál… aunque para mí, la estrella más hermosa estaba a mi lado.</p></div>` } },
 
   { type:'spread', img:'p15-16', bg:'linear-gradient(110deg,#c2532c,#d97b43 50%,#f5b841)',
     magia:'El teatro, la mesa y la carrera sobre nubes unidos por un hilo rojo de tablero de corcho que termina en el candado "Storia D\'Amore".',
-    L:{ pos:N.top, html:`${caso('Caso n.º 11', "La ruta de los teatros y Storia D'Amore")}<div class="box"><p class="txt">Nuestras salidas fueron una ruta mágica de cine, museos y mucho teatro: en la primera obra de acrobacias dijimos que llevábamos «dos semanas» —¡cuando apenas iban cinco días!—; nos reímos con «Ni mierda pal perro», nos conmovió Kaguya y vimos acróbatas en La Santamaría colgarse de la luna.</p></div>` },
-    R:{ pos:N.bottom, html:`<span class="date">6 de junio de 2026 · Storia D'Amore</span><div class="box"><p class="txt">Hasta que el 6 de junio cumplimos el sueño de llevarte a Storia D'Amore: allí te regalé el candado en forma de corazón y volví a pedirte que fueras mi novia, cerrando nuestro amor para siempre.</p></div>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 11', "La ruta de los teatros y Storia D'Amore")}<div class="box"><p class="txt">Nuestras salidas fueron una ruta de museos, cine y teatro: en la primera obra dijimos llevar «dos semanas» —¡cuando iban cinco días!—; reímos con «Ni mierda pal perro», nos conmovió <i>El cuento de la princesa Kaguya</i> y vimos acróbatas colgarse de la luna en La Santamaría.</p></div>` },
+    R:{ pos:N.bottom, html:`<span class="date">6 de junio de 2026 · Storia D'Amore</span><div class="box"><p class="txt">El 6 de junio cumplimos el sueño de llevarte a Storia D'Amore: te regalé el candado de corazón y volví a pedirte que fueras mi novia, sellando nuestro amor para siempre.</p></div>` } },
 
   { type:'spread', img:'p12b-pesca-frailejones', bg:'linear-gradient(120deg,#cfeaf4 0%,#98c97b 46%,#355a3b 74%,#223528 100%)',
     magia:'El birrete de Alejandro despega como faro hacia su hogar juntos; en Pesca, Boyacá, un picaflor luminoso comparte las empanadas del Picaflor sobre el campo verde donde creció y nacen millones de frailejones en niebla dorada.',
     L:{ pos:N.top, html:`${caso('Caso n.º 12', 'Mis raíces en Pesca')}<span class="date">Pesca, Boyacá</span><div class="box"><p class="txt">Al graduarme de la universidad, mi birrete voló alto y elegimos construir nuestro hogar. Luego te llevé a conocer Pesca, mi pueblo natal.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Probaste las empanadas del Picaflor, caminaste el campo donde crecí y este corazón fue<span class="coma-miel" data-palabra="tuyo">,</span> tuyo un poquito más al ver nacer millones de frailejones entre la niebla.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Probaste las empanadas del Picaflor, caminaste el campo donde crecí y este corazón <span style="white-space:nowrap">fue<span class="coma-miel" data-palabra="tuyo">,</span></span> tuyo un poquito más al ver nacer millones de frailejones entre la niebla.</p></div>` } },
 
   { type:'spread', img:'p17-18', bg:'linear-gradient(110deg,#c98a4a,#e9c99a 50%,#8c5a3c)',
     magia:'Chispa, sentada en el sillón, anota en una libretita con signos de interrogación; tres rasguños finos en el brazo del sillón, del lado de ella.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 13', 'El misterio del sillón')}<div class="box"><p class="txt">De tantas pistas nació algo todavía más bonito: nuestro propio hogar<span class="coma-miel" data-palabra="¿quieres">,</span> ¿quieres creer que entre risas y cajas supimos que cualquier espacio sería perfecto?</p></div>` },
+    L:{ pos:N.top, html:`${caso('Caso n.º 13', 'El misterio del sillón')}<div class="box"><p class="txt">De tantas pistas nació algo todavía más bonito: nuestro propio <span style="white-space:nowrap">hogar<span class="coma-miel" data-palabra="¿quieres">,</span></span> ¿quieres creer que entre risas y cajas supimos que cualquier espacio sería perfecto?</p></div>` },
     R:{ pos:N.top, html:`<div class="box"><p class="txt">Subimos un sillón por la escalera. El único misterio que nunca hemos resuelto:</p></div>
         <div class="bubbles" style="margin-top:auto"><span class="say">¡A la de tres!</span><span class="say her">¿Tu tres o mi tres?</span></div>` } },
 
@@ -933,7 +938,7 @@ const BOOK = [
   { type:'spread', img:'p19a-nadar-distancia', bg:'linear-gradient(115deg,#0d1b36 0%,#103b5c 48%,#132a4a 78%,#2c476b 100%)',
     magia:'Estilo Life of Pi: océano bioluminiscente nocturno donde Mar de Miel durante dos lunas le enseña a flotar y nadar sin miedo; la barquita en aguas oscuras unida al faro dorado del hogar y el farol disipando la nube del dengue hasta volver el sol.',
     L:{ pos:N.top, html:`${caso('Caso n.º 15', 'Dos lunas y un faro')}<div class="box"><p class="txt">Como en una fábula del océano, durante dos lunas aprendí a nadar contigo; y cuando el trabajo me alejaba una semana, tu faro de miel guiaba mi barca.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Incluso cuando el dengue cubrió con su nube a tus hermanitos, nuestro farol de amor disipó la tormenta<span class="coma-miel" data-palabra="ser">,</span> ser tu compañero en los días grises me enseñó que juntos nada nos detiene.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Incluso cuando el dengue cubrió con su nube a tus hermanitos, nuestro farol de amor disipó la <span style="white-space:nowrap">tormenta<span class="coma-miel" data-palabra="ser">,</span></span> ser tu compañero en los días grises me enseñó que juntos nada nos detiene.</p></div>` } },
 
   { type:'spread', img:'p19b-graduacion-familia', bg:'linear-gradient(115deg,#ffe2b0 0%,#f7c67e 45%,#f5a962 78%,#d97b43 100%)',
     magia:'Atardecer dorado festivo: graduación universitaria de Mar de Miel rodeada por el círculo luminoso de abuelitos, papás y sus tres hermanitos celebrando juntos como una constelación familiar.',
@@ -943,7 +948,7 @@ const BOOK = [
   { type:'spread', img:'p20b-travesia', bg:'linear-gradient(115deg,#1b1f3b 0%,#2e2a5c 58%,#0fa3b1 100%)',
     magia:'Constelaciones hechas de las pistas del año: farolito, murciélago, sombrero de bruja, una coma dorada, girasol, sillón y casita; una pequeña en forma de tren nocturno.',
     L:{ pos:N.top, html:`${caso('Caso n.º 17', 'La travesía de estrellas')}<div class="box"><p class="txt">Al cumplirse el primer año, nuestra casa soltó pétalos al cielo y tendió un puente hasta las estrellas.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">La Abeja Grande voló entre constelaciones hechas de nuestras pistas<span class="coma-miel" data-palabra="la mujer de mi vida">,</span> la mujer de mi vida viajaba conmigo rumbo a un mar color turquesa.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">La Abeja Grande voló entre constelaciones hechas de nuestras <span style="white-space:nowrap">pistas<span class="coma-miel" data-palabra="la mujer de mi vida">,</span></span> la mujer de mi vida viajaba conmigo rumbo a un mar color turquesa.</p></div>` } },
 
   { type:'spread', img:'p21-22', bg:'linear-gradient(180deg,#ff9f68 0%,#f5b841 30%,#0fa3b1 62%,#0b6f7c 100%)',
     magia:'En la arena, sus huellas dibujan un signo de interrogación que la espuma convierte en corazón; el sendero dorado de Chispa es el último hilo de la pista.',
@@ -998,8 +1003,8 @@ const ZONAS = {
   'p10c-la-carta':           { L:[ 60,  50,  620, 340, 'oscuro', 'start'], R:[1110,  80, 1930, 925, 'claro',  'start'] },
   'p11-12':                  { L:[ 60,  50,  620, 420, 'claro',  'start'], R:[1380, 680, 1940, 925, 'claro',  'end'] },
   'p12a-tame-paraiso':       { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
-  'p13-14':                  { L:[ 60,  50,  620, 300, 'claro',  'start'], R:[1380, 750, 1940, 925, 'claro',  'end'] },
-  'p15-16':                  { L:[ 60,  50,  620, 340, 'claro',  'start'], R:[1340, 720, 1870, 925, 'claro',  'end'] },
+  'p13-14':                  { L:[ 60,  46,  660, 310, 'claro',  'start'], R:[1350, 640, 1940, 925, 'claro',  'end'] },
+  'p15-16':                  { L:[ 95,  50,  755, 345, 'claro',  'start'], R:[1320, 680, 1895, 925, 'claro',  'end'] },
   'p12b-pesca-frailejones':  { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 660, 1940, 925, 'oscuro', 'end'] },
   'p17-18':                  { L:[ 60,  50,  620, 360, 'claro',  'start'], R:[1380,  50, 1940, 925, 'claro',  'start'] },
   'p19-20':                  { L:[ 60,  50,  620, 420, 'claro',  'start'], R:[1380, 680, 1940, 925, 'claro',  'end'] },
@@ -1555,7 +1560,7 @@ addEventListener('resize', () => {
   rT = setTimeout(() => { const m = measure(); if (m !== mode) render(m, currentKey()); else { lastFrac = null; layout(); } }, 140);
 });
 
-/* ---------- impresión: las 44 páginas en orden ---------- */
+/* ---------- impresión: las 48 páginas en orden ---------- */
 function buildPrint(){
   const pr = $('#print'); pr.textContent = '';
   // 1. Tapa exterior (Portada delantera con título dorado y placa)
@@ -1580,7 +1585,7 @@ const INDEX_ITEMS = [
   { kind:'view', v:1, badge:'Pág. 2', title:'Dedicatoria', sub:'Para mi detective favorita' },
   { act:'Prólogo · Antes del caso' },
   { kind:'view', v:2, badge:'3–4', title:'Antes del caso', sub:'La flor entre todas las flores' },
-  { act:'Acto I · El caso de los mensajes desaparecidos' },
+  { act:'Acto I · Los mensajes desaparecidos' },
   { kind:'view', v:3, badge:'5–6', title:'Los mensajes desaparecidos', sub:'Caso n.º 1 · 6 de octubre de 2025' },
   { kind:'view', v:4, badge:'7–8', title:'El enigma del segundo nombre', sub:'Caso n.º 2 · ¿Valentina?' },
   { kind:'view', v:5, badge:'9–10', title:'Identidades secretas', sub:'Caso n.º 3 · Super Basura y Brujita ♡' },
@@ -1588,20 +1593,20 @@ const INDEX_ITEMS = [
   { kind:'view', v:7, badge:'13–14', title:'La noche de Halloween', sub:'Caso n.º 5 · Nightwing y Starfire' },
   { kind:'view', v:8, badge:'15–16', title:'Pistas de cada día', sub:'Caso n.º 6 · Noviembre de 2025' },
   { kind:'view', v:9, badge:'17–18', title:'Parques entre nubes y sushi', sub:'Caso n.º 7 · Subiendo montañas' },
-  { act:'Acto II · La pista final' },
+  { act:'Acto II · La pista final y el sí' },
   { kind:'view', v:10, badge:'19–20', title:'La pista final', sub:'Caso n.º 8 · La carta' },
   { kind:'view', v:11, badge:'21–22', title:'Caso resuelto', sub:'El campo de girasoles · 6 de diciembre de 2025' },
-  { kind:'view', v:12, badge:'23–24', title:'Nuestro Paraíso', sub:'Expediente n.º 1 · Tame, Arauca' },
-  { kind:'view', v:13, badge:'25–26', title:'Cielos, montañas y desiertos', sub:'Expediente n.º 2' },
-  { kind:'view', v:14, badge:'27–28', title:'Las pruebas', sub:'Expediente n.º 3 · Storia D’Amore' },
-  { act:'Acto III · Expedientes de la casa' },
-  { kind:'view', v:15, badge:'29–30', title:'Mis raíces en Pesca', sub:'Expediente n.º 4 · Pesca, Boyacá' },
-  { kind:'view', v:16, badge:'31–32', title:'El misterio del sillón', sub:'Caso n.º 9 · ¿Tu tres o mi tres?' },
-  { kind:'view', v:17, badge:'33–34', title:'Chef y suchef', sub:'Caso n.º 10 · La libreta de detective' },
-  { kind:'view', v:18, badge:'35–36', title:'Dos lunas y un faro', sub:'Expediente n.º 5 · Océano y distancia' },
-  { kind:'view', v:19, badge:'37–38', title:'La constelación familiar', sub:'Expediente n.º 6 · Tu graduación' },
+  { act:'Acto III · Construyendo nuestro hogar' },
+  { kind:'view', v:12, badge:'23–24', title:'Nuestro Paraíso', sub:'Caso n.º 9 · Tame, Arauca' },
+  { kind:'view', v:13, badge:'25–26', title:'El desierto de La Tatacoa', sub:'Caso n.º 10 · Estrellas y campamento' },
+  { kind:'view', v:14, badge:'27–28', title:"La ruta de los teatros y Storia D'Amore", sub:'Caso n.º 11 · 6 de junio de 2026' },
+  { kind:'view', v:15, badge:'29–30', title:'Mis raíces en Pesca', sub:'Caso n.º 12 · Pesca, Boyacá' },
+  { kind:'view', v:16, badge:'31–32', title:'El misterio del sillón', sub:'Caso n.º 13 · ¿Tu tres o mi tres?' },
+  { kind:'view', v:17, badge:'33–34', title:'Chef y suchef', sub:'Caso n.º 14 · La libreta de detective' },
+  { kind:'view', v:18, badge:'35–36', title:'Dos lunas y un faro', sub:'Caso n.º 15 · Océano y distancia' },
+  { kind:'view', v:19, badge:'37–38', title:'La constelación familiar', sub:'Caso n.º 16 · Tu graduación' },
   { act:'Acto IV · Caso abierto' },
-  { kind:'view', v:20, badge:'39–40', title:'La travesía de estrellas', sub:'Constelaciones de pistas' },
+  { kind:'view', v:20, badge:'39–40', title:'La travesía de estrellas', sub:'Caso n.º 17 · Constelaciones de pistas' },
   { kind:'view', v:21, badge:'41–42', title:'Caso abierto · San Andrés', sub:'6 de diciembre de 2026' },
   { kind:'view', v:22, badge:'Pág. 43', title:'Te amo ♡', sub:'Un misterio para resolver todos los días' },
   { kind:'view', v:23, badge:'Pág. 44', title:'Contraportada', sub:'De tres holas a un hogar' }
@@ -1770,6 +1775,8 @@ $('#prev').onclick = e => { e.stopPropagation(); prev(); };
 $('#next').onclick = e => { e.stopPropagation(); next(); };
 let swiped = false, tx = null, ty = null;
 book.addEventListener('click', e => {
+  const cm = e.target.closest && e.target.closest('.coma-miel');
+  if (cm){ e.stopPropagation(); cm.classList.toggle('activa'); SOUND.sparkle(); return; }
   if (swiped){ swiped = false; return; }
   if (pos === 0) return next();
   if (mode === 'book' && pos === maxPos) return prev();
