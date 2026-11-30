@@ -229,9 +229,9 @@
     <circle cx="1724" cy="232" r="5" fill="#f7c631" stroke="#5b3a2a" stroke-width="2"/>
   </g>
 
-  <!-- Tres niñitos pequeñitos (hermanitos sanos, contentos y a salvo bajo el arcoíris tibio) -->
-  <g id="s19a-three-siblings" filter="url(#k-fig)">
-    <g transform="translate(1788 475)">
+  <!-- Dos niñitos pequeñitos (sus hermanitos sanos, contentos y a salvo saludando desde la orilla) -->
+  <g id="s19a-two-siblings" filter="url(#k-fig)">
+    <g transform="translate(1812 476)">
       <path d="M-8 14 L8 14 L12 42 L-12 42Z" fill="#4e598c" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M-4 42 L-4 58 M4 42 L4 58" stroke="#5b3a2a" stroke-width="3" stroke-linecap="round"/>
       <path d="M-8 20 L-18 6 M8 20 L16 30" stroke="#e5b899" stroke-width="3.2" stroke-linecap="round"/>
@@ -240,17 +240,7 @@
       <circle cx="-3.5" cy="4" r="1.4" fill="#2b1d16"/><circle cx="3.5" cy="4" r="1.4" fill="#2b1d16"/>
       <path d="M-3 8 Q0 11 3 8" fill="none" stroke="#5b3a2a" stroke-width="1.6" stroke-linecap="round"/>
     </g>
-    <g transform="translate(1826 485)">
-      <path d="M-4 14 C-18 2 -20 22 -5 24 M4 14 C18 2 20 22 5 24" fill="#e8fbff" stroke="#8bc8d6" stroke-width="1.5" opacity=".88"/>
-      <path d="M-7 12 L7 12 L13 38 L-13 38Z" fill="#fffdf6" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M-4 38 L-5 52 M4 38 L5 52" stroke="#5b3a2a" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M-6 18 L-16 8 M6 18 L16 8" stroke="#dfba9d" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="0" cy="3" r="9.5" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2.2"/>
-      <path d="M-9 1 C-9 -8 9 -8 9 1 C9 5 6 4 0 4 C-6 4 -9 5 -9 1Z" fill="#1a1518"/>
-      <circle cx="-3" cy="3" r="1.3" fill="#2b1d16"/><circle cx="3" cy="3" r="1.3" fill="#2b1d16"/>
-      <path d="M-2.5 7 Q0 9.5 2.5 7" fill="none" stroke="#5b3a2a" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(1864 480)">
+    <g transform="translate(1854 478)">
       <path d="M-8 14 L8 14 L9 38 L-9 38Z" fill="#a83b3b" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M-4 38 L-4 54 M4 38 L4 54" stroke="#5b3a2a" stroke-width="3" stroke-linecap="round"/>
       <path d="M-8 20 L-16 30 M8 20 L18 6" stroke="#f0c8a8" stroke-width="3.2" stroke-linecap="round"/>

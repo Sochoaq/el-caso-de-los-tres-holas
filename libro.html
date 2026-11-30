@@ -487,6 +487,11 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
   #print{display:block}
   .psheet{position:relative;width:21cm;height:21cm;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid}
   .psheet:last-child{break-after:auto;page-break-after:auto}
+  #print .print-cover .cloth, #print .print-back .cloth { position:absolute; inset:0; width:100%; height:100%; }
+  #print .print-endpaper .sheet { position:absolute; inset:0; width:100%; height:100%; }
+  #print .cloth { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+  #print .endpaper { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
   .grain,.gutter,.temp-note,.temp-bee,.desk-motes,.ded-fab,.toast{display:none!important}
   #print rect[filter="url(#k-paper)"]{display:none!important}
@@ -1553,7 +1558,16 @@ addEventListener('resize', () => {
 /* ---------- impresión: las 44 páginas en orden ---------- */
 function buildPrint(){
   const pr = $('#print'); pr.textContent = '';
+  // 1. Tapa exterior (Portada delantera con título dorado y placa)
+  const psCover = el('div', 'psheet print-cover'); psCover.append(coverExt()); pr.append(psCover);
+  // 2. Guardas delanteras (Patrón de flores de girasol y abejitas)
+  const psGuardasF = el('div', 'psheet print-endpaper'); psGuardasF.append(endpaper()); pr.append(psGuardasF);
+  // 3. Páginas interiores 1 a 44
   for (let p = 1; p <= 44; p++){ const ps = el('div', 'psheet'); ps.append(pageSheet(p)); pr.append(ps); }
+  // 4. Guardas traseras (Patrón de flores de girasol y abejitas)
+  const psGuardasB = el('div', 'psheet print-endpaper'); psGuardasB.append(endpaper()); pr.append(psGuardasB);
+  // 5. Contratapa exterior (Contracubierta trasera)
+  const psBack = el('div', 'psheet print-back'); psBack.append(backExt()); pr.append(psBack);
 }
 
 /* ---------- índice / marcadores ---------- */
