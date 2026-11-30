@@ -453,6 +453,22 @@
   pMar2 += purpleBand(162, 286, -24);
   pMar2 += hand(152, 298, 145, MAR, .94, true, true, false);
   cabin += '<g transform="translate(1386 368) scale(.34)">' + pMar2 + '</g>';
+  
+  // Globos y flores festivas en el porche ("te llené de globos y flores para pedirte que fueras mi novia en Tame")
+  var globos = '<g id="s12a-globos-propuesta" transform="translate(1376 332)">';
+  globos += '<path d="M0 65 Q-8 35 -14 0 M0 65 Q6 32 10 -8 M0 65 Q-2 30 2 -18 M0 65 Q12 36 22 5 M0 65 Q-14 38 -25 10" stroke="#f4e1b0" stroke-width="1.2" fill="none" opacity=".85"/>';
+  globos += '<ellipse cx="-14" cy="0" rx="9.5" ry="12" fill="#ff4d6d" stroke="#5b3a2a" stroke-width="1.6"/>';
+  globos += '<ellipse cx="10" cy="-8" rx="10" ry="12.5" fill="#ffd166" stroke="#5b3a2a" stroke-width="1.6"/>';
+  globos += '<ellipse cx="2" cy="-18" rx="9" ry="11.5" fill="#f72585" stroke="#5b3a2a" stroke-width="1.6"/>';
+  globos += '<ellipse cx="22" cy="5" rx="8.5" ry="11" fill="#4cc9f0" stroke="#5b3a2a" stroke-width="1.6"/>';
+  globos += '<ellipse cx="-25" cy="10" rx="9" ry="11.5" fill="#ffb703" stroke="#5b3a2a" stroke-width="1.6"/>';
+  globos += '<ellipse cx="-17" cy="-3" rx="2.5" ry="4" fill="#fff" opacity=".6"/>';
+  globos += '<ellipse cx="7" cy="-11" rx="2.5" ry="4" fill="#fff" opacity=".6"/>';
+  globos += '<ellipse cx="-1" cy="-21" rx="2" ry="3.5" fill="#fff" opacity=".6"/>';
+  globos += '<polygon points="-1,64 1,64 0,66" fill="#e27d60"/>';
+  globos += '</g>';
+  cabin += globos;
+
   o += '<g filter="url(#k-fig)">' + cabin + '</g>';
 
   o += '<path d="M1200 420 Q1265 444 1326 406 M1326 380 Q1461 416 1598 380 M1598 406 Q1655 444 1720 420" fill="none" stroke="#5b3a2a" stroke-width="2"/>';
