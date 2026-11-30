@@ -17,6 +17,11 @@
     <stop offset=".65" stop-color="#ff9f68" stop-opacity=".32"/>
     <stop offset="1" stop-color="#ff9f68" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="s19a-honey-glow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/>
+    <stop offset=".45" stop-color="#f5b841" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#d9962b" stop-opacity="0"/>
+  </radialGradient>
   <radialGradient id="s19a-moon-glow" cx=".5" cy=".5" r=".5">
     <stop offset="0" stop-color="#fffbe6" stop-opacity=".92"/>
     <stop offset=".35" stop-color="#cceeff" stop-opacity=".42"/>

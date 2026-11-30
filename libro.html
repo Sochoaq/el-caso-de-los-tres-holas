@@ -543,6 +543,9 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+/* en páginas derechas el globito se abre hacia dentro para no salirse del borde */
+.side-R .coma-miel::after { left: auto; right: 0; transform: translateY(4px); }
+.side-R .coma-miel:hover::after, .side-R .coma-miel.activa::after { transform: translateY(0); }
 .nota-pista-final {
   margin-top: 1.8cqw;
   padding: 0.8cqw 1.2cqw;
@@ -846,7 +849,7 @@ const BOOK = [
 
   { type:'single', img:'p02-dedicatoria', bg:'linear-gradient(170deg,#fffaf0 0%,#fbe7a8 100%)',
     magia:'Chispa duerme en el girasol abrazada a una lupa como si fuera un peluche.',
-    page:{ pos:N.center, html:`<div class="box"><p class="txt">Para Mar de Miel,<br>mi detective favorita,<br>la chispa que lo encendió todo.</p></div><span class="date">6 · 12 · 2025 → 6 · 12 · 2026</span>` } },
+    page:{ pos:N.center, html:`<div class="box"><p class="txt">Para Mar de Miel,<br>mi detective favorita,<br>la chispa que lo encendió todo.</p></div><span class="date">6 · 12 · 2025 — 6 · 12 · 2026</span>` } },
 
   { type:'spread', img:'p00-la-flor', bg:'linear-gradient(120deg,#171b36 0%,#2b244d 52%,#5c4768 100%)',
     magia:'Entre las flores lavanda, el brote cerrado del futuro girasol tiene la forma de un sobre sellado.',
@@ -871,17 +874,17 @@ const BOOK = [
 
   { type:'spread', img:'p07-08', bg:'linear-gradient(110deg,#4a1f5a,#8a4fa0 50%,#2c2a5a)',
     magia:'El mismo viento ladrón asoma por la ventana y no puede pasar: lo detiene el hilo de miel que Chispa cose entre sus meñiques.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 3', 'Identidades secretas')}<span class="date">Antes de la cueva</span><div class="box"><p class="txt">Antes de la cueva, entre una pizzería y una fiesta a la que me autoinvité, nacieron nuestras identidades secretas:</p></div><div class="bubbles"><span class="say star">Super Basura y Brujita ♡</span></div>` },
+    L:{ pos:N.top, html:`${caso('Caso n.º 3', 'Identidades secretas')}<span class="date">Octubre de 2025</span><div class="box"><p class="txt">Antes de la cueva, entre una pizzería y una fiesta a la que me autoinvité, nacieron nuestras identidades secretas:</p></div><div class="bubbles"><span class="say star">Super Basura y Brujita ♡</span></div>` },
     R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Esa noche me quedé contigo por primera vez. Y desde entonces, ningún viento ha podido separarnos.</p></div>` } },
 
   { type:'spread', img:'p09-10', bg:'linear-gradient(100deg,#1b1f3b 0%,#3e2f5b 55%,#f5b841 100%)',
     magia:'Murciélagos sonrientes los llevan volando desde la cueva hacia la luna; a la derecha la noche se vuelve amanecer dorado.',
     L:{ pos:N.top, html:`${caso('Caso n.º 4', 'La cueva de los murciélagos')}<div class="box"><p class="txt">Por fin llegó la noche de la cueva. De la roca brotó un río de murciélagos sonrientes, cómplices de nuestra primera gran aventura.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Nos llevaron de la mano hacia una luna <span style="white-space:nowrap">gigante<span class="coma-miel" data-palabra="caminar">,</span></span> caminar entre las sombras jamás dio miedo si tu mano sostenía la mía.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Nos llevaron de la mano hacia una luna <span style="white-space:nowrap">gigante<span class="coma-miel" data-palabra="caminar">,</span></span> caminar entre las sombras jamás me dio miedo si tu mano sostenía la mía.</p></div>` } },
 
   { type:'spread', img:'p10a-nightwing', bg:'linear-gradient(110deg,#141736 0%,#2e2459 55%,#4b386e 100%)',
     magia:'Noche clásica de Halloween entre calabazas encendidas (incluida la de la cara asustada de él): Alejandro de Nightwing y Mar de Miel de Starfire caminan bajo la luna con Chispa.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 5', 'La noche de Halloween')}<span class="date">31 de octubre de 2025</span><div class="box"><p class="txt">Cuando llegó el verdadero Halloween cambiamos de capa: tú brillabas como Starfire y yo te escoltaba como Nightwing.</p></div>` },
+    L:{ pos:N.top, html:`${caso('Caso n.º 5', 'La noche de Halloween')}<span class="date">31 de octubre de 2025</span><div class="box"><p class="txt">Cuando llegó el verdadero Halloween, cambiamos de capa: tú brillabas como Starfire y yo te escoltaba como Nightwing.</p></div>` },
     R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Ni el susto más grande me hizo soltarte: hasta la calabaza se reía de este héroe tan asustadizo.</p></div>` } },
 
   { type:'spread', img:'p10b-cada-dia', bg:'linear-gradient(115deg,#f3dec3 0%,#fbe7a8 52%,#9ad1d4 100%)',
@@ -902,12 +905,12 @@ const BOOK = [
   { type:'spread', img:'p11-12', bg:'linear-gradient(170deg,#f5b841,#f7c631 45%,#3a6b35)',
     magia:'La carta abierta en la mano de ella; los girasoles giran como el público de una novela de detectives; Chispa se vuelve la Abeja Grande.',
     L:{ pos:N.top, html:`${caso('Caso resuelto', 'El campo de girasoles')}<span class="date">6 de diciembre de 2025</span><div class="box"><p class="txt">En un campo de girasoles leíste mi carta despacio, como lees tus novelas, y encontraste la pregunta escondida entre las comas.</p></div><p class="solucion">¿QUIERES SER MI NOVIA?</p>` },
-    R:{ pos:N.bottom, html:`<span class="sello">Caso resuelto</span><div class="box"><p class="txt">Caso resuelto. Dijiste que sí, y todos los girasoles se voltearon a escucharte.</p></div>` } },
+    R:{ pos:N.bottom, html:`<span class="sello">Caso resuelto</span><div class="box"><p class="txt">Dijiste que sí, y todos los girasoles se voltearon a escucharte.</p></div>` } },
 
   { type:'spread', img:'p12a-tame-paraiso', bg:'linear-gradient(115deg,#fbd88b 0%,#8ecae6 42%,#243258 68%,#161c38 100%)',
     magia:'Tame, Arauca al atardecer dorado sobre ríos y vistas infinitas con sus abuelitos amados; tres casitas abrazadas (abuelita, mamá y bisabuela) y la cabaña «Nuestro Paraíso» iluminada bajo fuegos dorados de 31 de diciembre.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 9', 'Nuestro Paraíso')}<span class="date">31 de diciembre de 2025 · Tame, Arauca</span><div class="box"><p class="txt">Las pistas nos guiaron a Tame, Arauca, tierra de ríos claros donde creciste y conocí a tus abuelitos, que te iluminan el alma.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">En «Nuestro Paraíso», entre tres casitas abrazadas, te llené todo de globos y flores para volver a pedirte que fueras mi <span style="white-space:nowrap">novia<span class="coma-miel" data-palabra="siempre">,</span></span> siempre agradecido por la familia hermosa que me abrió sus brazos.</p></div>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 9', 'Nuestro Paraíso')}<span class="date">31 de diciembre de 2025</span><div class="box"><p class="txt">Las pistas nos guiaron a Tame, Arauca, tierra de ríos claros donde creciste y donde conocí a tus abuelitos, que te iluminan el alma.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">En «Nuestro Paraíso», entre tres casitas abrazadas, lo llené todo de globos y flores para volver a pedirte que fueras mi <span style="white-space:nowrap">novia<span class="coma-miel" data-palabra="siempre">,</span></span> siempre agradecido por la familia hermosa que me abrió sus brazos.</p></div>` } },
 
   { type:'spread', img:'p13-14', bg:'linear-gradient(110deg,#8ecae6,#7bb661 55%,#d97b43)',
     magia:'La Abeja Grande vuela sobre el laberinto rojo de La Tatacoa hacia la noche estrellada; abajo, la carpa del campamento con ellos dos acostados en la arena y el láser verde señalando constelaciones en el cielo.',
@@ -916,13 +919,13 @@ const BOOK = [
 
   { type:'spread', img:'p15-16', bg:'linear-gradient(110deg,#c2532c,#d97b43 50%,#f5b841)',
     magia:'El teatro, la mesa y la carrera sobre nubes unidos por un hilo rojo de tablero de corcho que termina en el candado "Storia D\'Amore".',
-    L:{ pos:N.top, html:`${caso('Caso n.º 11', "La ruta de los teatros y Storia D'Amore")}<div class="box"><p class="txt">Nuestras salidas fueron una ruta de museos, cine y teatro: en la primera obra dijimos llevar «dos semanas» —¡cuando iban cinco días!—; reímos con «Ni mierda pal perro», nos conmovió <i>El cuento de la princesa Kaguya</i> y vimos acróbatas colgarse de la luna en La Santamaría.</p></div>` },
-    R:{ pos:N.bottom, html:`<span class="date">6 de junio de 2026 · Storia D'Amore</span><div class="box"><p class="txt">El 6 de junio cumplimos el sueño de llevarte a Storia D'Amore: te regalé el candado de corazón y volví a pedirte que fueras mi novia, sellando nuestro amor para siempre.</p></div>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 11', "La ruta de los teatros y Storia D'Amore")}<div class="box"><p class="txt">Nuestras salidas fueron una ruta de museos, cine y teatro: en la primera obra dijimos llevar «dos semanas» —¡cuando iban cinco días!—; reímos con <i>Ni mierda pal perro</i>, nos conmovió <i>El cuento de la princesa Kaguya</i> y vimos acróbatas colgarse de la luna en La Santamaría.</p></div>` },
+    R:{ pos:N.bottom, html:`<span class="date">6 de junio de 2026 · Storia D'Amore</span><div class="box"><p class="txt">El 6 de junio cumplí el sueño de llevarte a Storia D'Amore: te regalé el candado de corazón y volví a pedirte que fueras mi novia, sellando nuestro amor para siempre.</p></div>` } },
 
   { type:'spread', img:'p12b-pesca-frailejones', bg:'linear-gradient(120deg,#cfeaf4 0%,#98c97b 46%,#355a3b 74%,#223528 100%)',
     magia:'El birrete de Alejandro despega como faro hacia su hogar juntos; en Pesca, Boyacá, un picaflor luminoso comparte las empanadas del Picaflor sobre el campo verde donde creció y nacen millones de frailejones en niebla dorada.',
     L:{ pos:N.top, html:`${caso('Caso n.º 12', 'Mis raíces en Pesca')}<span class="date">Pesca, Boyacá</span><div class="box"><p class="txt">Al graduarme de la universidad, mi birrete voló alto y elegimos construir nuestro hogar. Luego te llevé a conocer Pesca, mi pueblo natal.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Probaste las empanadas del Picaflor, caminaste el campo donde crecí y este corazón <span style="white-space:nowrap">fue<span class="coma-miel" data-palabra="tuyo">,</span></span> tuyo un poquito más al ver nacer millones de frailejones entre la niebla.</p></div>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Probaste las empanadas del Picaflor, caminaste el campo donde crecí y este <span style="white-space:nowrap">corazón<span class="coma-miel" data-palabra="tuyo">,</span></span> tuyo un poquito más, vio nacer millones de frailejones entre la niebla.</p></div>` } },
 
   { type:'spread', img:'p17-18', bg:'linear-gradient(110deg,#c98a4a,#e9c99a 50%,#8c5a3c)',
     magia:'Chispa, sentada en el sillón, anota en una libretita con signos de interrogación; tres rasguños finos en el brazo del sillón, del lado de ella.',
@@ -933,7 +936,7 @@ const BOOK = [
   { type:'spread', img:'p19-20', bg:'linear-gradient(110deg,#f3dec3,#e27d60 50%,#1b1f3b)',
     magia:'La libreta de detective de él descansa abierta en la mesita de noche, junto a la luna, con la frase escrita.',
     L:{ pos:N.top, html:`${caso('Caso n.º 14', 'Chef y suchef')}<div class="box"><p class="txt">En esa cocina hicimos pizza y sushi, con harina hasta en las pestañas.</p></div><div class="bubbles"><span class="say star">Somos chef y suchef</span></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Y cada noche, en mi libreta de detective queda anotado:</p></div><p class="nota">Y me duermo con su mirada y me despierto con su sonrisa.</p>` } },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Cada noche, en mi libreta de detective queda anotado:</p></div><p class="nota">Y me duermo con su mirada y me despierto con su sonrisa.</p>` } },
 
   { type:'spread', img:'p19a-nadar-distancia', bg:'linear-gradient(115deg,#0d1b36 0%,#103b5c 48%,#132a4a 78%,#2c476b 100%)',
     magia:'Estilo Life of Pi: océano bioluminiscente nocturno donde Mar de Miel durante dos lunas le enseña a flotar y nadar sin miedo; la barquita en aguas oscuras unida al faro dorado del hogar y el farol disipando la nube del dengue hasta volver el sol.',
@@ -942,8 +945,8 @@ const BOOK = [
 
   { type:'spread', img:'p19b-graduacion-familia', bg:'linear-gradient(115deg,#ffe2b0 0%,#f7c67e 45%,#f5a962 78%,#d97b43 100%)',
     magia:'Atardecer dorado festivo: graduación universitaria de Mar de Miel rodeada por el círculo luminoso de abuelitos, papás y sus tres hermanitos celebrando juntos como una constelación familiar.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 16', 'La constelación familiar')}<div class="box"><p class="txt">Luego llegó tu gran día: con toga, birrete y una sonrisa inmensa, te graduaste brillando más que nunca.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Rodeados de toda tu familia celebramos que nuestra historia es también una constelación de abrazos que siempre nos sostiene.</p></div>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 16', 'La constelación familiar')}<div class="box"><p class="txt">Luego llegó tu gran día: con birrete, diploma y una sonrisa inmensa, te graduaste brillando más que nunca.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Rodeados de toda tu familia, celebramos que nuestra historia es también una constelación de abrazos que siempre nos sostiene.</p></div>` } },
 
   { type:'spread', img:'p20b-travesia', bg:'linear-gradient(115deg,#1b1f3b 0%,#2e2a5c 58%,#0fa3b1 100%)',
     magia:'Constelaciones hechas de las pistas del año: farolito, murciélago, sombrero de bruja, una coma dorada, girasol, sillón y casita; una pequeña en forma de tren nocturno.',
@@ -982,7 +985,7 @@ function dedicatoriaHtml(){
   return dedicatoria();
 }
 function p23Html(){
-  return `<div class="box" style="text-align:center"><p class="txt cierre">Hay misterios que se resuelven una sola vez.<br>Tú eres el que quiero resolver todos los días de mi vida.</p><p class="title" style="font-size:11cqw">Te amo ♡</p>${dedicatoriaHtml()}<p class="sign">Alejandro</p><div class="nota-pista-final"><i>Aquí yace un mensaje oculto: sigue el oro al final del arcoíris.</i></div></div>`;
+  return `<div class="box" style="text-align:center"><p class="txt cierre">Hay misterios que se resuelven una sola vez.<br>Tú eres el misterio que quiero resolver todos los días de mi vida.</p><p class="title" style="font-size:11cqw">Te amo ♡</p>${dedicatoriaHtml()}<p class="sign">Alejandro</p><div class="nota-pista-final"><i>Aquí yace un mensaje oculto: sigue el oro al final del arcoíris.</i></div></div>`;
 }
 
 /* =====================================================================
