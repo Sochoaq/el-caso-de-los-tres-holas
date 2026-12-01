@@ -121,9 +121,9 @@
       '<stop offset=".48" stop-color="#e9c8b4"/><stop offset=".64" stop-color="#5d5b8e"/>' +
       '<stop offset=".82" stop-color="#222d5a"/><stop offset="1" stop-color="#121836"/>' +
     '</linearGradient>' +
-    '<linearGradient id="s12a-skytop" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#c8e3ef" stop-opacity=".55"/><stop offset=".5" stop-color="#fde6b4" stop-opacity=".18"/><stop offset="1" stop-color="#ffbb78" stop-opacity=".28"/>' +
-    '</linearGradient>' +
+    '<radialGradient id="s12a-skytop" cx=".38" cy=".22" r=".62">' +
+      '<stop offset="0" stop-color="#c8e3ef" stop-opacity=".52"/><stop offset=".55" stop-color="#fde6b4" stop-opacity=".22"/><stop offset="1" stop-color="#fde6b4" stop-opacity="0"/>' +
+    '</radialGradient>' +
     '<radialGradient id="s12a-sun" cx=".5" cy=".5" r=".5">' +
       '<stop offset="0" stop-color="#fffdf2" stop-opacity=".98"/><stop offset=".28" stop-color="#ffe7a3" stop-opacity=".75"/>' +
       '<stop offset=".68" stop-color="#ffc978" stop-opacity=".28"/><stop offset="1" stop-color="#ffaa5c" stop-opacity="0"/>' +
@@ -132,9 +132,9 @@
       '<stop offset="0" stop-color="#8cc468"/><stop offset=".38" stop-color="#6ca354"/>' +
       '<stop offset=".54" stop-color="#355a56"/><stop offset=".7" stop-color="#1a2949"/><stop offset="1" stop-color="#101836"/>' +
     '</linearGradient>' +
-    '<linearGradient id="s12a-nightbank" x1="0" y1="0" x2="1" y2=".2">' +
-      '<stop offset="0" stop-color="#1c2d4e" stop-opacity="0"/><stop offset=".28" stop-color="#162244" stop-opacity=".86"/>' +
-      '<stop offset=".58" stop-color="#111a38" stop-opacity=".96"/><stop offset="1" stop-color="#0d142c" stop-opacity="1"/>' +
+    '<linearGradient id="s12a-nightbank" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#18274a" stop-opacity="0"/><stop offset=".26" stop-color="#142042" stop-opacity=".86"/>' +
+      '<stop offset=".62" stop-color="#101836" stop-opacity=".96"/><stop offset="1" stop-color="#0e1530" stop-opacity="1"/>' +
     '</linearGradient>' +
     '<linearGradient id="s12a-river" x1="0" y1="0" x2="1" y2="0">' +
       '<stop offset="0" stop-color="#ffd983"/><stop offset=".32" stop-color="#f7be68"/>' +
@@ -163,7 +163,7 @@
   /* =========================== 1. CIELO Y COLINAS LEJANAS (k-gouache) =========================== */
   o += '<g filter="url(#k-gouache)">';
   o += '<rect x="-30" y="-30" width="2060" height="1060" fill="url(#s12a-sky)"/>';
-  o += '<rect x="-30" y="-30" width="1100" height="520" fill="url(#s12a-skytop)"/>';
+  o += '<ellipse cx="460" cy="180" rx="760" ry="380" fill="url(#s12a-skytop)"/>';
   o += '<circle cx="770" cy="260" r="380" fill="url(#s12a-sun)"/>';
   o += '<circle cx="770" cy="260" r="64" fill="#fffbe6" opacity=".88"/>';
   o += '<path d="M-30 434 Q180 376 390 408 Q600 436 830 392 Q1060 354 1320 398 Q1580 436 1830 382 Q1960 366 2030 380 L2030 560 L-30 560Z" fill="url(#s12a-hill1)" opacity=".88"/>';
@@ -281,43 +281,11 @@
   });
   o += '<g filter="url(#k-fig)">' + houses + '</g>';
 
-  /* =========================== 5. ABUELITOS (ref_abuelitos_tame.jpg) + MAR & ALE EN JARDÍN (x 510-935) =========================== */
+  /* =========================== 5. ABUELITOS (ref_abuelitos_tame.jpg) + MAR & ALE EN JARDÍN (x 490-920) =========================== */
   var fam = '';
-  fam += '<ellipse cx="722" cy="892" rx="205" ry="22" fill="#467335" opacity=".32"/>';
+  fam += '<ellipse cx="705" cy="892" rx="212" ry="22" fill="#467335" opacity=".32"/>';
 
-  // --- ABUELITO (cabello corto gris/plata natural, gafas oscuras rectangulares, camisa blanca limpia manga larga, pantalón café) ---
-  var abuelito = '';
-  abuelito += P(tube([[102, 336], [96, 420], [92, 492]], 40, 32), '#5b3f2e');
-  abuelito += P(tube([[138, 336], [144, 420], [148, 492]], 40, 32), '#5b3f2e');
-  abuelito += P('M72 486 L108 486 L110 508 L64 508 C58 500 64 488 72 486Z', '#2d2320');
-  abuelito += P('M132 486 L168 486 C176 488 180 500 174 508 L130 508Z', '#2d2320');
-  abuelito += P(tube([[82, 224], [54, 276], [42, 316]], 30, 22), '#faf7f2');
-  abuelito += hand(40, 324, 108, ABU, 1.02, false);
-  abuelito += P('M108 176 L132 176 L134 214 Q120 222 106 214Z', ABU.skin);
-  abuelito += P('M80 206 C100 196 140 196 160 206 C170 222 170 290 164 340 C138 348 102 348 76 340 C70 290 70 222 80 206Z', '#fcfaf5');
-  abuelito += '<path d="M120 210 L120 338 M102 204 L120 220 L138 204" fill="none" stroke="#c8bfb4" stroke-width="2" stroke-linecap="round"/>';
-  abuelito += P('M78 332 L162 332 L162 346 L78 346Z', '#3a261b');
-  abuelito += '<rect x="113" y="332" width="14" height="14" rx="2" fill="#c9ccd1" stroke="' + INK + '" stroke-width="1.4"/>';
-  // orejas y cabeza con volumen suave + cabello gris natural peinado de lado
-  abuelito += '<circle cx="64" cy="134" r="9" fill="' + ABU.skin + '" stroke="' + INK + '" stroke-width="2.4"/>';
-  abuelito += '<circle cx="176" cy="134" r="9" fill="' + ABU.skin + '" stroke="' + INK + '" stroke-width="2.4"/>';
-  abuelito += P('M66 126 C64 160 86 188 122 190 C156 188 176 160 174 126 C172 92 152 72 120 72 C88 72 68 92 66 126Z', ABU.skin);
-  abuelito += '<ellipse cx="86" cy="148" rx="11" ry="6" fill="#e8948a" opacity=".32"/><ellipse cx="156" cy="148" rx="11" ry="6" fill="#e8948a" opacity=".32"/>';
-  abuelito += P('M62 122 C56 80 80 48 122 48 C164 48 184 82 178 122 C174 102 162 90 146 84 C128 80 112 86 100 84 C84 88 70 100 62 122Z', '#7c818a');
-  abuelito += '<path d="M80 76 C98 58 142 58 162 76 C144 68 126 66 108 68 C94 70 86 73 80 76Z" fill="#b4b9c2" opacity=".75"/>';
-  abuelito += '<path d="M84 114 Q98 109 112 114 M134 114 Q148 109 160 114" fill="none" stroke="#50545c" stroke-width="3.4" stroke-linecap="round"/>';
-  abuelito += '<ellipse cx="99" cy="129" rx="6.5" ry="7.2" fill="#2b1d16"/><ellipse cx="146" cy="129" rx="6.5" ry="7.2" fill="#2b1d16"/>';
-  abuelito += '<circle cx="101" cy="126" r="2.3" fill="#fff"/><circle cx="148" cy="126" r="2.3" fill="#fff"/>';
-  // gafas oscuras rectangulares fieles a ref_abuelitos_tame.jpg
-  abuelito += '<rect x="78" y="117" width="41" height="24" rx="5" fill="#252832" fill-opacity=".36" stroke="#22242b" stroke-width="3.2"/>';
-  abuelito += '<rect x="127" y="117" width="41" height="24" rx="5" fill="#252832" fill-opacity=".36" stroke="#22242b" stroke-width="3.2"/>';
-  abuelito += '<path d="M119 127 L127 127 M66 125 L78 124 M168 124 L176 125" fill="none" stroke="#22242b" stroke-width="3"/>';
-  abuelito += '<path d="M121 142 q2 5 0 8 M106 161 Q122 172 139 161" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
-  abuelito += P(tube([[158, 224], [180, 276], [198, 314]], 29, 21), '#faf7f2');
-  abuelito += hand(204, 320, 42, ABU, 1.0, true);
-  fam += '<g transform="translate(502 586) scale(.56)">' + abuelito + '</g>';
-
-  // --- ABUELITA (cabello recogido atrás, gafas suaves rosadas, areticos dorados, blusa blanca calada con olanes) ---
+  // --- ABUELITA (a la izq., cabello recogido atrás, gafas suaves rosadas, areticos dorados, blusa blanca calada) ---
   var abuelita = '';
   abuelita += P('M94 52 C92 26 144 26 142 52 C142 70 94 70 94 52Z', '#221c1e');
   abuelita += P('M64 126 C62 82 88 54 120 54 C152 54 176 82 174 126Z', '#2a2224');
@@ -325,8 +293,8 @@
   abuelita += P(tube([[138, 344], [142, 424], [144, 492]], 40, 32), '#f8f5ef');
   abuelita += P('M76 488 L110 488 L112 508 L68 508 C64 500 68 490 76 488Z', '#d8c5ad');
   abuelita += P('M130 488 L164 488 C172 490 176 500 170 508 L128 508Z', '#d8c5ad');
-  abuelita += P(tube([[82, 226], [56, 274], [32, 308]], 34, 24), '#fcfaf5');
-  abuelita += hand(24, 314, 152, ABU, .98, false);
+  abuelita += P(tube([[82, 226], [56, 274], [36, 308]], 34, 24), '#fcfaf5');
+  abuelita += hand(28, 314, 152, ABU, .98, false);
   abuelita += P('M108 176 L132 176 L134 214 Q120 222 106 214Z', ABU.skin);
   abuelita += P('M78 210 C98 200 142 200 162 210 C176 236 176 306 168 352 C140 360 100 360 72 352 C64 306 64 236 78 210Z', '#ffffff');
   abuelita += '<path d="M100 206 L120 236 L140 206" fill="none" stroke="#d9cfc4" stroke-width="2.2" stroke-linecap="round"/>';
@@ -344,47 +312,81 @@
   abuelita += '<rect x="125" y="118" width="36" height="23" rx="8" fill="#fff" fill-opacity=".16" stroke="#b95a62" stroke-width="2.8"/>';
   abuelita += '<path d="M117 128 L125 128" fill="none" stroke="#b95a62" stroke-width="2.6"/>';
   abuelita += '<path d="M107 159 Q120 170 135 159" fill="none" stroke="#8a4448" stroke-width="2.4" stroke-linecap="round"/>';
-  abuelita += P(tube([[158, 226], [184, 272], [212, 298]], 34, 24), '#fcfaf5');
-  abuelita += hand(218, 302, 16, ABU, .98, true);
-  fam += '<g transform="translate(596 604) scale(.53)">' + abuelita + '</g>';
+  abuelita += P(tube([[158, 226], [186, 260], [218, 268]], 32, 22), '#fcfaf5');
+  fam += '<g transform="translate(496 604) scale(.53)">' + abuelita + '</g>';
 
-  // --- MAR DE MIEL en el jardín (Opción A fiel, mirando a la izq.) ---
+  // --- ABUELITO (junto a Mar de Miel para darle ese abrazo cálido que tanto ama) ---
+  var abuelito = '';
+  abuelito += P(tube([[102, 336], [96, 420], [92, 492]], 40, 32), '#5b3f2e');
+  abuelito += P(tube([[138, 336], [144, 420], [148, 492]], 40, 32), '#5b3f2e');
+  abuelito += P('M72 486 L108 486 L110 508 L64 508 C58 500 64 488 72 486Z', '#2d2320');
+  abuelito += P('M132 486 L168 486 C176 488 180 500 174 508 L130 508Z', '#2d2320');
+  abuelito += P(tube([[82, 224], [58, 272], [48, 310]], 30, 22), '#faf7f2');
+  abuelito += hand(44, 318, 108, ABU, 1.02, false);
+  // manga izquierda de abuelo extendiéndose tras los hombros de Mar para el abrazo
+  abuelito += P(tube([[154, 218], [212, 218], [268, 224]], 30, 22), '#faf7f2');
+  abuelito += P('M108 176 L132 176 L134 214 Q120 222 106 214Z', ABU.skin);
+  abuelito += P('M80 206 C100 196 140 196 160 206 C170 222 170 290 164 340 C138 348 102 348 76 340 C70 290 70 222 80 206Z', '#fcfaf5');
+  abuelito += '<path d="M120 210 L120 338 M102 204 L120 220 L138 204" fill="none" stroke="#c8bfb4" stroke-width="2" stroke-linecap="round"/>';
+  abuelito += P('M78 332 L162 332 L162 346 L78 346Z', '#3a261b');
+  abuelito += '<rect x="113" y="332" width="14" height="14" rx="2" fill="#c9ccd1" stroke="' + INK + '" stroke-width="1.4"/>';
+  abuelito += '<circle cx="64" cy="134" r="9" fill="' + ABU.skin + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  abuelito += '<circle cx="176" cy="134" r="9" fill="' + ABU.skin + '" stroke="' + INK + '" stroke-width="2.4"/>';
+  abuelito += P('M66 126 C64 160 86 188 122 190 C156 188 176 160 174 126 C172 92 152 72 120 72 C88 72 68 92 66 126Z', ABU.skin);
+  abuelito += '<ellipse cx="86" cy="148" rx="11" ry="6" fill="#e8948a" opacity=".32"/><ellipse cx="156" cy="148" rx="11" ry="6" fill="#e8948a" opacity=".32"/>';
+  abuelito += P('M62 122 C56 80 80 48 122 48 C164 48 184 82 178 122 C174 102 162 90 146 84 C128 80 112 86 100 84 C84 88 70 100 62 122Z', '#7c818a');
+  abuelito += '<path d="M80 76 C98 58 142 58 162 76 C144 68 126 66 108 68 C94 70 86 73 80 76Z" fill="#b4b9c2" opacity=".75"/>';
+  abuelito += '<path d="M84 114 Q98 109 112 114 M134 114 Q148 109 160 114" fill="none" stroke="#50545c" stroke-width="3.4" stroke-linecap="round"/>';
+  abuelito += '<ellipse cx="99" cy="129" rx="6.5" ry="7.2" fill="#2b1d16"/><ellipse cx="146" cy="129" rx="6.5" ry="7.2" fill="#2b1d16"/>';
+  abuelito += '<circle cx="101" cy="126" r="2.3" fill="#fff"/><circle cx="148" cy="126" r="2.3" fill="#fff"/>';
+  abuelito += '<rect x="78" y="117" width="41" height="24" rx="5" fill="#252832" fill-opacity=".36" stroke="#22242b" stroke-width="3.2"/>';
+  abuelito += '<rect x="127" y="117" width="41" height="24" rx="5" fill="#252832" fill-opacity=".36" stroke="#22242b" stroke-width="3.2"/>';
+  abuelito += '<path d="M119 127 L127 127 M66 125 L78 124 M168 124 L176 125" fill="none" stroke="#22242b" stroke-width="3"/>';
+  abuelito += '<path d="M121 142 q2 5 0 8 M106 161 Q122 172 139 161" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>';
+  fam += '<g transform="translate(588 586) scale(.56)">' + abuelito + '</g>';
+
+  // --- MAR DE MIEL en el jardín (inclinada con ternura en el abrazo de su abuelo) ---
   var marJ = '';
   marJ += '<use href="#k-mar-hair-back" x="0" y="0" width="240" height="480"/>';
   marJ += P(tube([[102, 344], [98, 422], [96, 492]], 28, 22), MAR.skin);
   marJ += P(tube([[138, 344], [142, 422], [144, 492]], 28, 22), MAR.skin);
   marJ += P('M78 460 L114 460 L114 508 L70 508 C64 498 68 486 78 482Z', '#231c22');
   marJ += P('M128 460 L164 460 C172 486 176 498 170 508 L126 508Z', '#231c22');
-  marJ += P(tube([[84, 222], [44, 268], [8, 286]], 24, 19), MAR.skin);
-  marJ += blackBand(18, 282, -26);
-  marJ += hand(0, 288, 174, MAR, 1.0, false, true, true);
   marJ += P('M108 176 L132 176 L134 214 Q120 222 106 214Z', MAR.skin);
   marJ += P('M84 210 C104 202 136 202 156 210 C166 250 170 318 166 364 C138 374 102 374 74 364 C70 318 74 250 84 210Z', '#231c22');
-  marJ += '<use href="#k-mar-head-34i-sonrisa" x="0" y="0" width="240" height="280"/>';
-  marJ += P(tube([[156, 224], [186, 274], [218, 294]], 24, 19), MAR.skin);
-  marJ += purpleBand(208, 290, 26);
-  marJ += hand(224, 296, 12, MAR, 1.0, true, true, false);
-  fam += '<g transform="translate(698 600) scale(.54)">' + marJ + '</g>';
+  marJ += '<g transform="rotate(-4 120 192)"><use href="#k-mar-head-34i-sonrisa" x="0" y="0" width="240" height="280"/></g>';
+  // Brazo derecho de Mar rodeando con cariño el pecho de su abuelito
+  marJ += P(tube([[84, 222], [44, 244], [6, 232]], 24, 19), MAR.skin);
+  marJ += blackBand(18, 236, -14);
+  marJ += hand(-2, 230, 192, MAR, 1.0, false, true, true);
+  // Brazo izquierdo de Mar extendido hacia Alejandro
+  marJ += P(tube([[156, 224], [186, 272], [216, 290]], 24, 19), MAR.skin);
+  marJ += purpleBand(206, 286, 24);
+  marJ += hand(222, 292, 12, MAR, 1.0, true, true, false);
+  fam += '<g transform="translate(668 600) scale(.54)">' + marJ + '</g>';
+  // Mano cariñosa del abuelo reposando visible sobre el hombro exterior de Mar en señal de abrazo
+  fam += '<g transform="translate(744 714) scale(.56)">' +
+    hand(10, 4, 16, ABU, 1.04, false) +
+    '</g>';
 
-  // --- ALEJANDRO en el jardín (camiseta negra con mangas cortas, pantalón beige, reloj izq., manilla negra der.) ---
+  // --- ALEJANDRO en el jardín (sonriendo cálido al lado de Mar) ---
   var aleJ = '';
   aleJ += P(tube([[100, 336], [96, 420], [94, 492]], 40, 32), 'url(#k-pants-ale)');
   aleJ += P(tube([[140, 336], [144, 420], [146, 492]], 40, 32), 'url(#k-pants-ale)');
   aleJ += P('M72 486 L108 486 L110 508 L64 508 C58 500 64 488 72 486Z', '#fbf7ef');
   aleJ += P('M132 486 L168 486 C176 488 180 500 174 508 L130 508Z', '#fbf7ef');
-  aleJ += P(tube([[84, 222], [54, 268], [28, 286]], 27, 21), ALE.skin);
+  aleJ += P(tube([[84, 222], [54, 268], [30, 286]], 27, 21), ALE.skin);
   aleJ += blackBand(38, 282, -32);
-  aleJ += hand(20, 288, 174, ALE, 1.02, false);
+  aleJ += hand(22, 288, 174, ALE, 1.02, false);
   aleJ += P('M108 176 L132 176 L134 214 Q120 222 106 214Z', ALE.skin);
   aleJ += P('M80 206 C100 196 140 196 160 206 C170 222 168 290 162 340 C138 348 102 348 78 340 C72 290 70 222 80 206Z', 'url(#k-shirt-ale)');
-  // mangas cortas de la camiseta negra
   aleJ += P('M84 206 L60 232 L78 248 L92 224Z', 'url(#k-shirt-ale)');
   aleJ += P('M156 206 L182 232 L166 248 L150 224Z', 'url(#k-shirt-ale)');
   aleJ += '<g transform="translate(240 0) scale(-1 1)"><use href="#k-ale-head-34-feliz" x="0" y="0" width="240" height="280"/></g>';
   aleJ += P(tube([[166, 232], [194, 248], [212, 206]], 27, 21), ALE.skin);
   aleJ += watch(204, 220, -24);
   aleJ += hand(216, 198, -68, ALE, 1.02, true);
-  fam += '<g transform="translate(794 584) scale(.56)">' + aleJ + '</g>';
+  fam += '<g transform="translate(768 584) scale(.56)">' + aleJ + '</g>';
 
   o += '<g filter="url(#k-fig)">' + fam + '</g>';
 
@@ -454,20 +456,41 @@
   pMar2 += hand(152, 298, 145, MAR, .94, true, true, false);
   cabin += '<g transform="translate(1386 368) scale(.34)">' + pMar2 + '</g>';
   
-  // Globos y flores festivas en el porche ("te llené de globos y flores para pedirte que fueras mi novia en Tame")
-  var globos = '<g id="s12a-globos-propuesta" transform="translate(1376 332)">';
-  globos += '<path d="M0 65 Q-8 35 -14 0 M0 65 Q6 32 10 -8 M0 65 Q-2 30 2 -18 M0 65 Q12 36 22 5 M0 65 Q-14 38 -25 10" stroke="#f4e1b0" stroke-width="1.2" fill="none" opacity=".85"/>';
-  globos += '<ellipse cx="-14" cy="0" rx="9.5" ry="12" fill="#ff4d6d" stroke="#5b3a2a" stroke-width="1.6"/>';
-  globos += '<ellipse cx="10" cy="-8" rx="10" ry="12.5" fill="#ffd166" stroke="#5b3a2a" stroke-width="1.6"/>';
-  globos += '<ellipse cx="2" cy="-18" rx="9" ry="11.5" fill="#f72585" stroke="#5b3a2a" stroke-width="1.6"/>';
-  globos += '<ellipse cx="22" cy="5" rx="8.5" ry="11" fill="#4cc9f0" stroke="#5b3a2a" stroke-width="1.6"/>';
-  globos += '<ellipse cx="-25" cy="10" rx="9" ry="11.5" fill="#ffb703" stroke="#5b3a2a" stroke-width="1.6"/>';
-  globos += '<ellipse cx="-17" cy="-3" rx="2.5" ry="4" fill="#fff" opacity=".6"/>';
-  globos += '<ellipse cx="7" cy="-11" rx="2.5" ry="4" fill="#fff" opacity=".6"/>';
-  globos += '<ellipse cx="-1" cy="-21" rx="2" ry="3.5" fill="#fff" opacity=".6"/>';
-  globos += '<polygon points="-1,64 1,64 0,66" fill="#e27d60"/>';
-  globos += '</g>';
-  cabin += globos;
+  // Dos ramos abundantes de globos + jardineras y guirnaldas de flores ("lo llené todo de globos y flores...")
+  function flowerBloom(cx, cy, petalC, centerC, sc) {
+    var s = '<g transform="translate(' + cx + ' ' + cy + ') scale(' + sc + ')">';
+    [0, 60, 120, 180, 240, 300].forEach(function (a) {
+      s += '<ellipse cx="0" cy="-6" rx="3.4" ry="5.5" transform="rotate(' + a + ')" fill="' + petalC + '" stroke="' + INK + '" stroke-width="1"/>';
+    });
+    s += '<circle cx="0" cy="0" r="3.4" fill="' + centerC + '" stroke="' + INK + '" stroke-width="1"/></g>';
+    return s;
+  }
+  function balloonBunch(bx, by, anchorY, sc) {
+    var b = '<g transform="translate(' + bx + ' ' + by + ') scale(' + sc + ')">';
+    var dy = anchorY - by;
+    b += '<path d="M0 ' + dy + ' Q-10 ' + f(dy * .5) + ' -16 -6 M0 ' + dy + ' Q8 ' + f(dy * .48) + ' 14 -12 M0 ' + dy + ' Q-2 ' + f(dy * .45) + ' 2 -24 M0 ' + dy + ' Q16 ' + f(dy * .55) + ' 28 4 M0 ' + dy + ' Q-18 ' + f(dy * .58) + ' -30 8" stroke="#f7e8c6" stroke-width="1.3" fill="none" opacity=".88"/>';
+    b += '<ellipse cx="-30" cy="8" rx="11" ry="13.5" fill="#ffb703" stroke="' + INK + '" stroke-width="1.7"/>' +
+      '<ellipse cx="28" cy="4" rx="10.5" ry="13" fill="#4cc9f0" stroke="' + INK + '" stroke-width="1.7"/>' +
+      '<ellipse cx="-16" cy="-6" rx="11.5" ry="14" fill="#ff4d6d" stroke="' + INK + '" stroke-width="1.7"/>' +
+      '<ellipse cx="14" cy="-12" rx="11.5" ry="14" fill="#ffd166" stroke="' + INK + '" stroke-width="1.7"/>' +
+      '<ellipse cx="2" cy="-24" rx="10.5" ry="13.5" fill="#e066a6" stroke="' + INK + '" stroke-width="1.7"/>' +
+      '<ellipse cx="-20" cy="-10" rx="3" ry="4.5" fill="#fff" opacity=".6"/><ellipse cx="10" cy="-16" rx="3" ry="4.5" fill="#fff" opacity=".6"/><ellipse cx="-1" cy="-28" rx="2.6" ry="4" fill="#fff" opacity=".6"/></g>';
+    return b;
+  }
+  cabin += balloonBunch(1284, 398, 498, 1.15);
+  cabin += balloonBunch(1538, 392, 498, 1.15);
+  // Jardineras y ramos de flores coloridas en las ventanas, baranda del porche y escalones
+  cabin += P('M1214 520 L1320 520 L1314 534 L1220 534Z', '#5a8f3e') + P('M1600 520 L1706 520 L1700 534 L1606 534Z', '#5a8f3e');
+  cabin += P('M1330 492 L1398 492 L1394 504 L1334 504Z', '#5a8f3e') + P('M1522 492 L1590 492 L1586 504 L1526 504Z', '#5a8f3e');
+  cabin += flowerBloom(1234, 514, '#ffd24d', '#b86218', .95) + flowerBloom(1262, 512, '#ff8aa5', '#ffd24d', 1.0) + flowerBloom(1292, 515, '#c994f0', '#ffd24d', .95);
+  cabin += flowerBloom(1620, 514, '#c994f0', '#ffd24d', .95) + flowerBloom(1650, 512, '#ffd24d', '#b86218', 1.0) + flowerBloom(1682, 515, '#ff8aa5', '#ffd24d', .95);
+  cabin += flowerBloom(1346, 488, '#ffd24d', '#b86218', .95) + flowerBloom(1372, 486, '#ff8aa5', '#ffd24d', 1.0) + flowerBloom(1392, 490, '#fff4b8', '#e69824', .85);
+  cabin += flowerBloom(1538, 490, '#fff4b8', '#e69824', .85) + flowerBloom(1558, 486, '#ff8aa5', '#ffd24d', 1.0) + flowerBloom(1582, 488, '#ffd24d', '#b86218', .95);
+  // Ramito de girasol y flores en manos de Mar en el porche
+  cabin += '<g transform="translate(1432 458) rotate(12)">' +
+    '<path d="M0 16 L-4 28 M0 16 L4 28" stroke="#4f8a3a" stroke-width="2.2" stroke-linecap="round"/>' +
+    flowerBloom(-4, 6, '#ffd24d', '#6b4226', .85) + flowerBloom(5, 8, '#ff8aa5', '#ffd24d', .78) +
+    '</g>';
 
   o += '<g filter="url(#k-fig)">' + cabin + '</g>';
 

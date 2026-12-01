@@ -259,13 +259,13 @@
 <g class="a-twinkle" style="animation-delay:-2.4s"><use href="#k-destello" x="1450" y="550" width="20" height="20"/></g>
 
 <!-- Sombra suave de la pareja en la arena -->
-<path d="M1110 784 C1210 778 1370 776 1500 790 C1430 806 1230 808 1110 796Z" fill="#c9a26e" opacity=".45" filter="url(#k-blur4)"/>
+<path transform="translate(52 0)" d="M1110 784 C1210 778 1370 776 1500 790 C1430 806 1230 808 1110 796Z" fill="#c9a26e" opacity=".45" filter="url(#k-blur4)"/>
 
 <!-- 7. LA PAREJA — v3: eco del beso de p11-12 (brazo estándar; 3 contactos distintos: cara, cadera lejana, ninguno repetido) -->
 <g filter="url(#k-fig)">
 
   <!-- ALEJANDRO (izquierda, camisa de lino crema, pantalón beige arremangado, descalzo, abrazándola con ternura) -->
-  <g transform="translate(1036 116) scale(1.1)">
+  <g transform="translate(1088 116) scale(1.1)">
     <!-- v3: brazo IZQUIERDO de él (reloj) rodea la cintura de ella POR DETRÁS (solo el brazo; la mano asoma en la cadera lejana de ella) -->
     <g class="k-arm"><g fill="#5b3a2a" stroke="#5b3a2a" stroke-width="6" stroke-linejoin="round"><path d="M149 236 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0Z"/><path d="M153.3 243.3 L189.2 296.2 A10.5 10.5 0 0 0 207 285.1 L175.3 229.5 A13 13 0 1 0 153.3 243.3Z"/><path d="M195 300.4 L213.4 305.6 A11.1 11.1 0 0 0 218.8 284 L200.1 280 A10.5 10.5 0 1 0 195 300.4Z"/><path d="M214.7 305.9 L252.9 312.2 A8 8 0 0 0 256.7 296.7 L220 284.4 A11.1 11.1 0 1 0 214.7 305.9Z"/></g><g fill="#f3d3b8"><path d="M149 236 a15 15 0 1 0 30 0 a15 15 0 1 0 -30 0Z"/><path d="M153.3 243.3 L189.2 296.2 A10.5 10.5 0 0 0 207 285.1 L175.3 229.5 A13 13 0 1 0 153.3 243.3Z"/><path d="M195 300.4 L213.4 305.6 A11.1 11.1 0 0 0 218.8 284 L200.1 280 A10.5 10.5 0 1 0 195 300.4Z"/><path d="M214.7 305.9 L252.9 312.2 A8 8 0 0 0 256.7 296.7 L220 284.4 A11.1 11.1 0 1 0 214.7 305.9Z"/></g><path d="M164.8 254.3 L192 294" stroke="#e2b796" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M204.7 299.2 L244.5 307.1" stroke="#e2b796" stroke-width="4.5" stroke-linecap="round" opacity=".8"/><circle cx="160" cy="231" r="5" fill="#fbe6d4" opacity=".55"/><path d="M200.4 278.9 Q202 284.7 207.9 284.4" fill="none" stroke="#d4a27f" stroke-width="1.8" stroke-linecap="round"/><path d="M148.3 243.7 L161.2 270 A20.5 20.5 0 0 0 195.8 248.4 L177.8 225.3 A17.5 17.5 0 1 0 148.3 243.7Z" fill="#f3ead8" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/><path d="M163.9 270.8 L195.3 251.2" stroke="#5b3a2a" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></g>
 
@@ -306,7 +306,7 @@
   </g>
 
   <!-- MAR DE MIEL (derecha, piel Opción A #dfba9d / #c39576, sin piercing, girasol en el pelo, vestido playa crema-miel) -->
-  <g transform="translate(1152 109.3) scale(1.067)">
+  <g transform="translate(1204 109.3) scale(1.067)">
     <g transform="translate(34 4) rotate(6 120 120)"><use href="#k-mar-hair-back" width="240" height="480"/></g>
 
     <!-- Piernas y pies descalzos en la arena -->
@@ -333,7 +333,7 @@
     <path d="M48 528 C70 520 98 530 120 524 C146 518 186 528 220 520" fill="none" stroke="#f0b84a" stroke-width="3.4" stroke-linecap="round"/>
 
     <!-- v3: mano IZQUIERDA de él (reloj plateado) asoma en la cadera LEJANA de ella; su brazo pasa por detrás -->
-    <g transform="translate(182 336) rotate(-170)"><g transform="scale(1.0309278350515465)"><path d="M-1 -11 C9 -14 24 -14 30 -6 C34 1 32 11 23 13 C13 15 4 13 -1 10Z" fill="#f3d3b8" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/><path d="M5 -9 C8 -19 17 -20 19 -12 C20 -8 16 -6 12 -6" fill="#f3d3b8" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 2 L30 3 M18 7 L27 9" stroke="#d4a27f" stroke-width="1.6" stroke-linecap="round"/></g></g><g transform="translate(186 336.7) rotate(-170) scale(1)"><path d="M0 -10.5 Q3 0 0 10.5" fill="none" stroke="#8f949b" stroke-width="5.5" stroke-linecap="round"/><circle cx="1.5" cy="0" r="6" fill="#c9ccd1" stroke="#6f747b" stroke-width="1.6"/><circle cx="1.5" cy="0" r="3.8" fill="#f2f4f6"/><path d="M1.5 0 L1.5 -2.4 M1.5 0 L3.3 .8" stroke="#4b4f55" stroke-width=".9" stroke-linecap="round"/></g>
+    <g transform="translate(188 346) rotate(-170)"><g transform="scale(1.0309278350515465)"><path d="M-1 -11 C9 -14 24 -14 30 -6 C34 1 32 11 23 13 C13 15 4 13 -1 10Z" fill="#f3d3b8" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/><path d="M5 -9 C8 -19 17 -20 19 -12 C20 -8 16 -6 12 -6" fill="#f3d3b8" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 2 L30 3 M18 7 L27 9" stroke="#d4a27f" stroke-width="1.6" stroke-linecap="round"/></g></g><g transform="translate(192 346.8) rotate(-170) scale(1)"><path d="M0 -10.5 Q3 0 0 10.5" fill="none" stroke="#8f949b" stroke-width="5.5" stroke-linecap="round"/><circle cx="1.5" cy="0" r="6" fill="#c9ccd1" stroke="#6f747b" stroke-width="1.6"/><circle cx="1.5" cy="0" r="3.8" fill="#f2f4f6"/><path d="M1.5 0 L1.5 -2.4 M1.5 0 L3.3 .8" stroke="#4b4f55" stroke-width=".9" stroke-linecap="round"/></g>
     <!-- v3: brazo IZQUIERDO de ella (moña negra + anillo de flor + uñas vino): su mano se posa sobre la de él (una sola zona de contacto) -->
     <g class="k-arm"><g fill="#5b3a2a" stroke="#5b3a2a" stroke-width="6" stroke-linejoin="round"><path d="M132.5 228 a13.5 13.5 0 1 0 27 0 a13.5 13.5 0 1 0 -27 0Z"/><path d="M136.6 234.6 L172.2 285.5 A9.5 9.5 0 0 0 188.1 275.1 L155.8 222 A11.5 11.5 0 1 0 136.6 234.6Z"/><path d="M170.6 278.8 L168.7 293.9 A10.1 10.1 0 0 0 188.7 295.7 L189.5 280.5 A9.5 9.5 0 1 0 170.6 278.8Z"/><path d="M168.6 295.3 L169 326.1 A7 7 0 0 0 182.9 327.3 L188.6 297 A10.1 10.1 0 1 0 168.6 295.3Z"/></g><g fill="#dfba9d"><path d="M132.5 228 a13.5 13.5 0 1 0 27 0 a13.5 13.5 0 1 0 -27 0Z"/><path d="M136.6 234.6 L172.2 285.5 A9.5 9.5 0 0 0 188.1 275.1 L155.8 222 A11.5 11.5 0 1 0 136.6 234.6Z"/><path d="M170.6 278.8 L168.7 293.9 A10.1 10.1 0 0 0 188.7 295.7 L189.5 280.5 A9.5 9.5 0 1 0 170.6 278.8Z"/><path d="M168.6 295.3 L169 326.1 A7 7 0 0 0 182.9 327.3 L188.6 297 A10.1 10.1 0 1 0 168.6 295.3Z"/></g><path d="M148.2 245.1 L175 283.3" stroke="#c9a082" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M173.4 286.4 L172.6 318.8" stroke="#c9a082" stroke-width="4.5" stroke-linecap="round" opacity=".8"/><circle cx="142" cy="223" r="5" fill="#eed0b8" opacity=".55"/><path d="M169.4 277.8 Q174 281.5 171.7 287" fill="none" stroke="#a87c60" stroke-width="1.8" stroke-linecap="round"/><g transform="translate(176.2 324) rotate(129)"><g transform="scale(0.92)"><path d="M-1 11 C9 14 24 14 30 6 C34 -1 32 -11 23 -13 C13 -15 4 -13 -1 -10Z" fill="#dfba9d" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/><path d="M5 9 C8 19 17 20 19 12 C20 8 16 6 12 6" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 -2 L30 -3 M18 -7 L27 -9" stroke="#a87c60" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="30" cy="0" rx="1.6" ry="1.9" fill="#7a1f2e"/><ellipse cx="30" cy="-5" rx="1.6" ry="1.9" fill="#7a1f2e"/><ellipse cx="28.5" cy="-10" rx="1.6" ry="1.9" fill="#7a1f2e"/></g><g transform="scale(0.92)"><path d="M15 6 l1.5 -8" stroke="#e3b23c" stroke-width="2.2" stroke-linecap="round"/><circle cx="15.5" cy="2" r="2.5" fill="#f1a7b5" stroke="#b5566b" stroke-width=".9"/></g></g><g transform="translate(176.5 320) rotate(95)"><path d="M0 -9.5 Q3 0 0 9.5" fill="none" stroke="#1f1a1c" stroke-width="4.6" stroke-linecap="round"/></g></g>
     <!-- Cabeza Opción A besando la mejilla (sin piercing) + girasol en el pelo -->
@@ -347,7 +347,7 @@
 
 <!-- Corazoncito dorado flotando sobre el beso -->
 <g class="a-float" style="animation-delay:-2s">
-  <path d="M1224 96 c-7 -12 -24 -5 -17 7 l17 16 l17 -16 c7 -12 -10 -19 -17 -7z" fill="#ffd96b" stroke="#fff6d0" stroke-width="2" opacity=".95"/>
+  <path d="M1276 96 c-7 -12 -24 -5 -17 7 l17 16 l17 -16 c7 -12 -10 -19 -17 -7z" fill="#ffd96b" stroke="#fff6d0" stroke-width="2" opacity=".95"/>
 </g>
 
 <rect width="2000" height="1000" filter="url(#k-paper)" style="mix-blend-mode:multiply" pointer-events="none"/>

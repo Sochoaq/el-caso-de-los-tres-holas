@@ -65,8 +65,8 @@
     '<linearGradient id="s10b2-mtn-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87b2be"/><stop offset="1" stop-color="#608f9e"/></linearGradient>' +
     '<linearGradient id="s10b2-mtn-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9e77"/><stop offset="1" stop-color="#3b6f55"/></linearGradient>' +
     '<linearGradient id="s10b2-mtn-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e8a5c"/><stop offset="1" stop-color="#2c593d"/></linearGradient>' +
-    '<linearGradient id="s10b2-dusk" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#304170"/><stop offset=".45" stop-color="#1e2752"/><stop offset="1" stop-color="#131938"/>' +
+    '<linearGradient id="s10b2-dusk" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#293763" stop-opacity="0"/><stop offset=".28" stop-color="#1e2752" stop-opacity=".82"/><stop offset="1" stop-color="#131938" stop-opacity="1"/>' +
     '</linearGradient>' +
     '<linearGradient id="s10b2-deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b54"/><stop offset="1" stop-color="#8a5432"/></linearGradient>' +
     '</defs>';
@@ -186,21 +186,21 @@
   /* ==================== 4. DERECHA: TERRAZA DE SUSHI SOBRE LAS NUBES ==================== */
   // Fondo inferior nocturno-crepúsculo arrancando limpio desde el lomo (x>=1000) detrás de R:[1380..1940, 660..925]
   o += '<g filter="url(#k-gouache-lite)">' +
-    '<path d="M998 632 C1160 598 1340 622 1520 598 C1700 578 1870 608 2040 584 L2040 1040 L998 1040Z" fill="url(#s10b2-dusk)"/>' +
-    '<path d="M1002 688 C1220 644 1480 668 1760 636 C1880 624 1960 636 2040 626 L2040 1040 L1002 1040Z" fill="#171f42" opacity=".75"/>' +
+    '<path d="M1000 632 C1160 598 1340 622 1520 598 C1700 578 1870 608 2040 584 L2040 1040 L1000 1040Z" fill="url(#s10b2-dusk)"/>' +
+    '<path d="M1002 688 C1220 644 1480 668 1760 636 C1880 624 1960 636 2040 626 L2040 1040 L1002 1040Z" fill="#171f42" opacity=".55"/>' +
     '</g>';
-  // Nube acogedora sosteniendo la terraza del sushi y cubriendo el lomo (x: 990..1760)
+  // Nube acogedora sosteniendo la terraza del sushi y cubriendo el lomo (x: 1000..1760)
   o += '<g filter="url(#k-gouache-lite)">' +
     cloudCluster(1000, 626, 1.2, .9) + cloudCluster(1180, 560, 1.35, .96) + cloudCluster(1430, 578, 1.4, .95) + cloudCluster(1680, 558, 1.2, .9) +
     '</g>';
 
-  // PAREJA SENTADA EN LA TERRAZA CELEBRANDO CON MUCHO SUSHI (y: 190..540)
+  // PAREJA SENTADA EN LA TERRAZA CELEBRANDO CON MUCHO SUSHI (y: 190..566)
   // MAR DE MIEL sentada a la izquierda de la mesa de sushi (x≈1120..1270)
   var marSushi = '<g transform="translate(1110 218) scale(0.64)">' +
     '<use href="#k-mar-hair-back" width="240" height="480"/>' +
     '<g transform="translate(0 172)">' +
     P('M110 2 L130 2 L131 44 Q120 51 109 44Z', MAR.skin) +
-    P('M80 42 C96 30 110 30 120 34 C130 30 144 30 160 42 L164 166 L76 166Z', '#7a223b') +
+    P('M80 42 C96 30 110 30 120 34 C130 30 144 30 160 42 L166 218 L74 218Z', '#7a223b') +
     // Brazo derecho (pulsera morada): descansando feliz junto al platito
     arm({ who: 'mar', sh: [76, 68], el: [54, 118], wr: [92, 146], pose: 'open', thumb: 1, acc: 'pulsera' }) +
     // Brazo izquierdo (moña negra + anillo flor): alzando palillos con un rollo de sushi
@@ -213,7 +213,7 @@
   var aleSushi = '<g transform="translate(1470 212) scale(0.64)">' +
     '<g transform="translate(0 172)">' +
     P('M108 2 L132 2 L133 44 Q120 51 107 44Z', ALE.skin) +
-    P('M76 42 C92 30 108 30 120 34 C132 30 148 30 164 42 L168 166 L72 166Z', '#3b5a4a') +
+    P('M76 42 C92 30 108 30 120 34 C132 30 148 30 164 42 L170 224 L70 224Z', '#3b5a4a') +
     // Brazo izquierdo (reloj plateado): sosteniendo tacita de té
     arm({ who: 'ale', sh: [164, 68], el: [188, 118], wr: [148, 148], pose: 'grip', thumb: -1, sleeve: true, sleeveFill: '#3b5a4a', acc: 'reloj', shadeSide: -1 }) +
     // Brazo derecho (manilla negra): alzando palillos hacia el centro
@@ -222,6 +222,19 @@
     '</g>' +
     '<g transform="rotate(-4 120 192) translate(240 0) scale(-1 1)"><use href="#k-ale-head-34-feliz" width="240" height="280"/></g></g>';
 
+  o += '<g transform="translate(55 0)">';
+  // Plataforma acogedora + cojines japoneses (zabuton) + piernas sentadas bajo la mesa baja de sushi
+  o += '<g filter="url(#k-fig)">' +
+    '<path d="M1076 550 L1694 550 L1708 566 L1062 566Z" fill="#7c4b2b" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+    // Cojín zabuton cálido de Mar (izq.) y piernas dobladas bajo la mesa
+    '<ellipse cx="1186" cy="542" rx="48" ry="12" fill="#c95448" stroke="' + INK + '" stroke-width="2.4"/>' +
+    '<path d="M1156 496 L1224 496 C1236 510 1236 532 1216 540 L1158 540 C1146 530 1146 510 1156 496Z" fill="#231c22" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<ellipse cx="1156" cy="540" rx="14" ry="7" fill="#fffaf0" stroke="' + INK + '" stroke-width="2"/>' +
+    // Cojín zabuton teal de Alejandro (der.) y piernas dobladas bajo la mesa
+    '<ellipse cx="1548" cy="542" rx="48" ry="12" fill="#3b6e82" stroke="' + INK + '" stroke-width="2.4"/>' +
+    '<path d="M1510 496 L1578 496 C1588 510 1588 532 1574 540 L1518 540 C1498 532 1498 510 1510 496Z" fill="#2b3344" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<ellipse cx="1582" cy="540" rx="15" ry="7.5" fill="#f5efe6" stroke="' + INK + '" stroke-width="2"/>' +
+    '</g>';
   o += '<g filter="url(#k-fig)">' + marSushi + aleSushi + '</g>';
 
   // MESA DE MADERA REPLETA DE SUSHI (barquito de sushi, makis, nigiris, salsas y té, x: 1120..1660, y: 416..570)
@@ -251,7 +264,8 @@
   o += '<g class="a-float" style="animation-delay:-.6s" filter="url(#k-fig)">' +
     maki(1306, 336, 0.95, -8) + nigiri(1426, 336, 0.95, 8) +
     '</g>';
-  o += '<g transform="translate(1748 310)"><g class="a-float" style="animation-delay:-1.9s">' +
+  o += '</g>';
+  o += '<g transform="translate(1785 310)"><g class="a-float" style="animation-delay:-1.9s">' +
     '<use href="#k-chispa-viva" width="76" height="76"/>' +
     '<g transform="translate(-8 56)">' + maki(0, 0, 0.72, -10) + '</g></g></g>';
 

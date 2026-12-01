@@ -12,30 +12,28 @@
   }
   function plushBee(x, y, s, rot) {
     return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')">' +
-      '<ellipse cx="0" cy="24" rx="32" ry="6" fill="#5b3a2a" opacity=".16"/>' +
-      // Patitas de peluche
-      '<ellipse cx="-14" cy="21" rx="8" ry="5" fill="#5b3a2a" stroke="#452b1e" stroke-width="2"/>' +
-      '<ellipse cx="14" cy="21" rx="8" ry="5" fill="#5b3a2a" stroke="#452b1e" stroke-width="2"/>' +
-      // Alitas de tela crema
-      '<ellipse cx="-14" cy="-22" rx="14" ry="18" transform="rotate(-24 -14 -22)" fill="#fff8ea" stroke="#5b3a2a" stroke-width="2.6"/>' +
-      '<ellipse cx="14" cy="-22" rx="14" ry="18" transform="rotate(24 14 -22)" fill="#fff8ea" stroke="#5b3a2a" stroke-width="2.6"/>' +
-      // Antenas con pompones
-      '<path d="M12 -20 Q16 -34 24 -36 M4 -22 Q6 -35 12 -39" fill="none" stroke="#5b3a2a" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<circle cx="24" cy="-36" r="4.2" fill="#5b3a2a"/><circle cx="12" cy="-39" r="4.2" fill="#5b3a2a"/>' +
-      // Cuerpo esponjoso de abeja de peluche
-      '<ellipse cx="0" cy="0" rx="34" ry="25" fill="#f5b841" stroke="#5b3a2a" stroke-width="3"/>' +
-      '<ellipse cx="-4" cy="-9" rx="22" ry="9" fill="#ffe18c" opacity=".6"/>' +
-      // Franjas de felpa café
-      '<path d="M-15 -22 C-19 -6 -19 8 -15 22" fill="none" stroke="#5b3a2a" stroke-width="8" stroke-linecap="round"/>' +
-      '<path d="M-1 -24 C-5 -6 -5 8 -1 24" fill="none" stroke="#5b3a2a" stroke-width="8" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="24" rx="34" ry="6" fill="#3b2516" opacity=".16"/>' +
+      // Alitas aqua suaves
+      '<ellipse cx="-8" cy="-23" rx="12" ry="17" transform="rotate(-24 -8 -23)" fill="#bfeceb" stroke="#3b2d26" stroke-width="2.4"/>' +
+      '<ellipse cx="10" cy="-24" rx="11" ry="16" transform="rotate(20 10 -24)" fill="#bfeceb" stroke="#3b2d26" stroke-width="2.4"/>' +
+      // Patitas curvas café cacao de peluche
+      '<path d="M-20 14 Q-24 22 -18 25 Q-12 22 -12 15 Z M-5 16 Q-8 24 -2 26 Q4 23 3 16 Z M10 15 Q8 23 14 25 Q19 22 18 14 Z" fill="#694426" stroke="#3b2516" stroke-width="2.2" stroke-linejoin="round"/>' +
+      // Cuerpo mullido ámbar dorado con franjas café cacao
+      '<ellipse cx="-4" cy="2" rx="31" ry="22" fill="#e8a81c" stroke="#3b2516" stroke-width="2.8"/>' +
+      '<path d="M-21 -14 C-26 -2 -26 10 -20 19 L-12 20 C-17 10 -17 -2 -12 -16 Z M-6 -19 C-11 -4 -11 10 -5 23 L6 23 C1 10 1 -4 6 -18 Z" fill="#694426"/>' +
+      '<ellipse cx="-6" cy="-9" rx="19" ry="7" fill="#ffe794" opacity=".42"/>' +
+      '<ellipse cx="-4" cy="2" rx="31" ry="22" fill="none" stroke="#3b2516" stroke-width="2.8"/>' +
       // Pespunte sutil de peluche
-      '<path d="M-26 2 C-16 14 14 14 26 4" fill="none" stroke="#c8861e" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/>' +
-      // Carita de peluche (ojitos botón + sonrisa bordada)
-      '<circle cx="15" cy="-4" r="3.8" fill="#231610"/><circle cx="16.2" cy="-5.2" r="1.4" fill="#fff"/>' +
-      '<circle cx="26" cy="-4" r="3.4" fill="#231610"/><circle cx="27" cy="-5" r="1.2" fill="#fff"/>' +
-      '<ellipse cx="11" cy="3" rx="4" ry="2.4" fill="#f29b9b" opacity=".78"/>' +
-      '<ellipse cx="29" cy="3" rx="3.4" ry="2.1" fill="#f29b9b" opacity=".78"/>' +
-      '<path d="M18 4 Q21 8 24 4" fill="none" stroke="#3b2820" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M-24 4 C-14 14 4 14 12 6" fill="none" stroke="#b37412" stroke-width="1.4" stroke-dasharray="3 3" opacity=".6"/>' +
+      // Collar dorado + carita café cacao ("abita")
+      '<ellipse cx="17" cy="0" rx="18" ry="19" fill="#e8a81c" stroke="#3b2516" stroke-width="2.8"/>' +
+      '<ellipse cx="20" cy="1" rx="14.5" ry="15" fill="#6d4728" stroke="#3b2516" stroke-width="2.5"/>' +
+      // Ojos ovalados brillantes + sonrisa dulce (sin rubor)
+      '<ellipse cx="16" cy="-1" rx="2.9" ry="4" fill="#1e1510"/><ellipse cx="15.1" cy="-2.5" rx="1" ry="1.3" fill="#fff"/>' +
+      '<ellipse cx="27" cy="-1.5" rx="2.2" ry="3.6" fill="#1e1510"/><ellipse cx="26.3" cy="-2.8" rx=".8" ry="1.1" fill="#fff"/>' +
+      '<path d="M19 6 Q23 10 27 6" fill="none" stroke="#3b2314" stroke-width="2" stroke-linecap="round"/>' +
+      // Antenas lisas sin bolitas
+      '<path d="M16 -15 Q14 -26 9 -32 M25 -14 Q29 -24 35 -29" fill="none" stroke="#3b2516" stroke-width="2.8" stroke-linecap="round"/>' +
       '</g>';
   }
   function plushShark(x, y, s, rot) {
@@ -116,7 +114,7 @@
     <path d="M1534 672 L1534 584 C1534 548 1572 528 1682 528 C1792 528 1830 548 1830 584 L1830 672Z"/>
   </clipPath>
   <clipPath id="s1920-nightclip">
-    <path d="M996 -30 L2040 -30 L2040 486 C1960 470 1900 512 1820 496 C1740 480 1680 512 1600 498 C1520 484 1460 514 1380 500 C1300 486 1240 512 1160 498 C1090 486 1040 504 996 496Z"/>
+    <path d="M1000 -30 L2040 -30 L2040 486 C1960 470 1900 512 1820 496 C1740 480 1680 512 1600 498 C1520 484 1460 514 1380 500 C1300 486 1240 512 1160 498 C1090 486 1040 504 1000 496Z"/>
   </clipPath>
   <pattern id="s1920-tiles" width="40" height="40" patternUnits="userSpaceOnUse">
     <rect width="40" height="40" fill="#f6ead6"/>
@@ -533,8 +531,8 @@
   <ellipse cx="1520" cy="952" rx="340" ry="42" fill="#faeccf" opacity=".65"/>
 </g>
 
-<!-- Ventana soleada con sol sonriente asomándose (ubicada arriba de y=680 para respetar zona calma) -->
-<g filter="url(#k-fig)">
+<!-- Ventana soleada con sol sonriente asomándose (elevada arriba de y=635 para despejar el texto R) -->
+<g transform="translate(0 -18) translate(1682 518) scale(1 0.80) translate(-1682 -518)"><g filter="url(#k-fig)">
   <path d="M1534 672 L1534 584 C1534 548 1572 528 1682 528 C1792 528 1830 548 1830 584 L1830 672Z" fill="#cfeaf4" stroke="#5b3a2a" stroke-width="3.4" stroke-linejoin="round"/>
   <g clip-path="url(#s1920-win)">
     <rect x="1524" y="520" width="316" height="160" fill="#bfe6f3"/>
@@ -561,7 +559,7 @@
   <path d="M1556 672 L1560 652 L1582 652 L1586 672Z" fill="#d97b43" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>
   <path d="M1571 652 C1569 642 1561 638 1556 636 M1571 652 C1574 640 1581 637 1586 635" fill="none" stroke="#5f9a3e" stroke-width="3" stroke-linecap="round"/>
   <circle cx="1571" cy="634" r="5" fill="#f7c631" stroke="#5b3a2a" stroke-width="1.4"/>
-</g>
+</g></g>
 
 <!-- Haces amplios y suaves de luz dorada entrando por la ventana hacia Mar y el cuarto -->
 <path d="M1536 604 L1828 604 L1580 910 L1180 860Z" fill="url(#s1920-ray)" opacity=".55"/>

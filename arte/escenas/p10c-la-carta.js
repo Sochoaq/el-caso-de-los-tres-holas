@@ -183,8 +183,8 @@
     '<path d="' + sheet + '" fill="url(#s10c-pagelight)"/>' +
     // pliegue central casi imperceptible
     '</g>';
-  // lacre vino roto en la esquina inferior izquierda (fuera del rectángulo de texto)
-  o += '<g transform="translate(1086 952) rotate(-10)">' +
+  // lacre vino roto dentro del margen seguro inferior izquierdo del pergamino
+  o += '<g transform="translate(1154 888) rotate(-10)">' +
     '<path d="M-30 -4 C-30 -22 -14 -32 2 -30 C6 -18 -2 -8 4 2 C-2 10 4 20 -2 30 C-20 30 -32 14 -30 -4Z" fill="#7a1f2e" stroke="#4e1019" stroke-width="2"/>' +
     '<g transform="translate(9 3) rotate(12)"><path d="M0 -30 C18 -30 32 -16 30 2 C30 18 16 30 0 30 C4 20 -2 10 4 2 C-2 -8 6 -18 0 -30Z" fill="#7a1f2e" stroke="#4e1019" stroke-width="2"/>' +
       '<path d="M8 -10 L14 6 M10 0 L18 0" stroke="#d9a447" stroke-width="2" stroke-linecap="round"/>' +

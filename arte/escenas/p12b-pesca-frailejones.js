@@ -77,15 +77,28 @@
     return o + '</g>';
   }
 
-  // Generador orgánico de pétalos de roseta de frailejón (Espeletia)
+  // Generador orgánico de pétalos de roseta de frailejón (Espeletia) en dos coronas esponjosas gris-verde plateadas
   function frailRosette(cx, cy, rx, ry, col1, col2, col3) {
-    var s = '<ellipse cx="' + cx + '" cy="' + (cy + 3) + '" rx="' + rx + '" ry="' + ry + '" fill="' + col1 + '"/>';
-    for (var i = 0; i < 14; i++) {
-      var a = i * Math.PI * 2 / 14;
-      var lx = cx + Math.cos(a) * rx * .92, ly = cy + Math.sin(a) * ry * .92;
-      s += '<path d="M' + cx + ' ' + cy + ' Q' + f(cx + Math.cos(a - .2) * rx * .55) + ' ' + f(cy + Math.sin(a - .2) * ry * .55) + ' ' + f(lx) + ' ' + f(ly) + ' Q' + f(cx + Math.cos(a + .2) * rx * .55) + ' ' + f(cy + Math.sin(a + .2) * ry * .55) + ' ' + cx + ' ' + cy + 'Z" fill="' + (i % 2 ? col2 : col3) + '" opacity=".92"/>';
+    var s = '<ellipse cx="' + cx + '" cy="' + (cy + 3) + '" rx="' + f(rx * .95) + '" ry="' + f(ry * .9) + '" fill="' + col1 + '" opacity=".95"/>';
+    // Corona trasera de 16 hojas lanceoladas aterciopeladas ligeramente curvas
+    for (var i = 0; i < 16; i++) {
+      var a = i * Math.PI * 2 / 16 + .08;
+      var lx = cx + Math.cos(a) * rx * 1.04, ly = cy + Math.sin(a) * ry * 1.02;
+      var c1x = cx + Math.cos(a - .22) * rx * .62, c1y = cy + Math.sin(a - .22) * ry * .62;
+      var c2x = cx + Math.cos(a + .22) * rx * .62, c2y = cy + Math.sin(a + .22) * ry * .62;
+      s += '<path d="M' + cx + ' ' + cy + ' Q' + f(c1x) + ' ' + f(c1y) + ' ' + f(lx) + ' ' + f(ly) + ' Q' + f(c2x) + ' ' + f(c2y) + ' ' + cx + ' ' + cy + 'Z" fill="' + (i % 2 ? col1 : col2) + '" stroke="#526b58" stroke-width="1.1" stroke-linejoin="round"/>';
     }
-    s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f(rx * .42) + '" ry="' + f(ry * .42) + '" fill="#e5efe0" opacity=".88"/>';
+    // Corona interior de 12 hojas más cortas, erguidas y plateadas
+    for (var j = 0; j < 12; j++) {
+      var b = j * Math.PI * 2 / 12 + .22;
+      var ix = cx + Math.cos(b) * rx * .66, iy = cy + Math.sin(b) * ry * .64 - 2;
+      var ic1x = cx + Math.cos(b - .26) * rx * .4, ic1y = cy + Math.sin(b - .26) * ry * .4 - 1;
+      var ic2x = cx + Math.cos(b + .26) * rx * .4, ic2y = cy + Math.sin(b + .26) * ry * .4 - 1;
+      s += '<path d="M' + cx + ' ' + (cy - 1) + ' Q' + f(ic1x) + ' ' + f(ic1y) + ' ' + f(ix) + ' ' + f(iy) + ' Q' + f(ic2x) + ' ' + f(ic2y) + ' ' + cx + ' ' + (cy - 1) + 'Z" fill="' + (j % 2 ? col3 : '#c9dccb') + '" stroke="#6b8570" stroke-width=".9" stroke-linejoin="round" opacity=".96"/>';
+    }
+    // Centro lanoso plateado de la roseta
+    s += '<ellipse cx="' + cx + '" cy="' + (cy - 1) + '" rx="' + f(rx * .32) + '" ry="' + f(ry * .3) + '" fill="#e2eee1"/>';
+    s += '<ellipse cx="' + cx + '" cy="' + (cy - 2) + '" rx="' + f(rx * .18) + '" ry="' + f(ry * .16) + '" fill="#eef5ec" opacity=".95"/>';
     return s;
   }
 
@@ -120,20 +133,23 @@
     '<radialGradient id="s12b-calmR" cx=".5" cy=".5" r=".5">' +
       '<stop offset="0" stop-color="#122017" stop-opacity=".95"/><stop offset=".68" stop-color="#17281e" stop-opacity=".75"/><stop offset="1" stop-color="#17281e" stop-opacity="0"/>' +
     '</radialGradient>' +
-    // Frailejón aterciopelado orgánico (Espeletia)
+    // Frailejón aterciopelado orgánico (Espeletia): tronco grueso con hojas secas colgantes y roseta esponjosa
     '<symbol id="s12b-frail" viewBox="0 0 120 190" overflow="visible">' +
-      '<path d="M50 82 L70 82 L75 186 L45 186Z" fill="#786145" stroke="#4f3d29" stroke-width="1.8" stroke-linejoin="round"/>' +
-      '<path d="M48 104 Q60 112 72 104 M47 128 Q60 136 73 128 M46 152 Q60 160 74 152" fill="none" stroke="#a3895d" stroke-width="2.4" stroke-linecap="round"/>' +
-      frailRosette(60, 66, 44, 29, '#6f8c73', '#9db89c', '#bfd4bc') +
-      '<path d="M52 54 L44 26 M60 52 L60 17 M68 54 L76 26" fill="none" stroke="#7c9978" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<circle cx="44" cy="24" r="6.8" fill="#f7c631"/><circle cx="44" cy="24" r="2.8" fill="#fff5be"/>' +
-      '<circle cx="60" cy="15" r="8.2" fill="#ffd447"/><circle cx="60" cy="15" r="3.4" fill="#fff8c9"/>' +
-      '<circle cx="76" cy="24" r="6.8" fill="#f7c631"/><circle cx="76" cy="24" r="2.8" fill="#fff5be"/>' +
+      '<path d="M44 82 C40 116 36 152 38 186 L82 186 C84 152 80 116 76 82Z" fill="#69533c" stroke="#4f3d29" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M44 92 Q34 114 39 130 Q49 116 53 96Z M76 92 Q86 114 81 130 Q71 116 67 96Z M42 122 Q32 146 37 162 Q48 148 52 128Z M78 122 Q88 146 83 162 Q72 148 68 128Z" fill="#7f6549" stroke="#503d2a" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M52 104 Q60 128 60 176 M47 138 Q56 154 58 178 M73 138 Q64 154 62 178" fill="none" stroke="#503d2a" stroke-width="2" stroke-linecap="round" opacity=".7"/>' +
+      frailRosette(60, 68, 46, 34, '#6b8873', '#96b49d', '#bed3c1') +
+      '<path d="M50 52 Q43 36 39 22 M60 48 Q59 29 61 13 M70 52 Q77 36 81 22" fill="none" stroke="#7c9978" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="38" cy="21" r="6" fill="#f7c631"/><circle cx="44" cy="27" r="4.2" fill="#ffd95a"/><circle cx="38" cy="21" r="2.4" fill="#fff5be"/>' +
+      '<circle cx="61" cy="13" r="7.5" fill="#ffd447"/><circle cx="55" cy="19" r="4.5" fill="#f7c631"/><circle cx="67" cy="18" r="4.5" fill="#f7c631"/><circle cx="61" cy="13" r="3" fill="#ffe784"/>' +
+      '<circle cx="82" cy="21" r="6" fill="#f7c631"/><circle cx="76" cy="27" r="4.2" fill="#ffd95a"/><circle cx="82" cy="21" r="2.4" fill="#fff5be"/>' +
     '</symbol>' +
     '<symbol id="s12b-frail-far" viewBox="0 0 80 120" overflow="visible">' +
-      '<rect x="34" y="48" width="12" height="70" rx="4" fill="#5b6a55"/>' +
-      '<ellipse cx="40" cy="46" rx="28" ry="18" fill="#9eb89e"/><ellipse cx="40" cy="42" rx="18" ry="12" fill="#c6dbc2"/>' +
-      '<circle cx="31" cy="21" r="4.8" fill="#f7cf54"/><circle cx="40" cy="15" r="5.8" fill="#ffe070"/><circle cx="49" cy="21" r="4.8" fill="#f7cf54"/>' +
+      '<path d="M32 46 C30 72 29 96 31 118 L49 118 C51 96 50 72 48 46Z" fill="#5e5240"/>' +
+      '<ellipse cx="40" cy="48" rx="30" ry="20" fill="#7c9681"/>' +
+      '<ellipse cx="40" cy="44" rx="23" ry="15" fill="#8ea994"/>' +
+      '<ellipse cx="40" cy="40" rx="14" ry="9.5" fill="#bdd1be"/>' +
+      '<circle cx="31" cy="21" r="4.5" fill="#f7cf54"/><circle cx="40" cy="15" r="5.6" fill="#ffe070"/><circle cx="49" cy="21" r="4.5" fill="#f7cf54"/>' +
     '</symbol>' +
     '</defs>';
 
@@ -155,11 +171,11 @@
   // masa continua única de lado a lado (x -30 a 2030)
   o += '<path d="M-30 476 Q260 444 560 474 Q820 500 1050 458 Q1320 406 1600 434 Q1840 458 2030 408 L2030 1030 L-30 1030Z" fill="url(#s12b-fields)"/>';
   // colinas suaves de cultivos en Pesca
-  o += '<path d="M-30 564 Q240 524 540 560 Q790 588 1020 552 Q1220 520 1440 560 L1440 720 Q1100 710 720 688 Q320 660 -30 676Z" fill="#84ba62" opacity=".52"/>';
+  o += '<path d="M-30 564 Q240 524 540 560 Q790 588 1020 552 Q1260 518 1580 562 Q1820 594 2030 556 L2030 720 Q1520 712 1080 698 Q560 678 -30 676Z" fill="#84ba62" opacity=".52"/>';
   // sendero campestre orgánico serpenteando desde el pueblo (x 350, y 980) a través del lomo (x 950-1050) hasta el páramo (x 1380)
   o += '<path d="M260 1030 Q520 910 710 818 Q895 728 1025 656 Q1160 582 1365 552 Q1445 540 1490 562 Q1320 598 1175 662 Q1010 734 835 836 Q650 942 520 1030Z" fill="#bfa376" opacity=".68"/>';
-  // ladera derecha sombreada de musgo profundo (suave y sin corte duro!) para zona R
-  o += '<path d="M980 656 Q1280 578 1640 608 Q1860 626 2030 604 L2030 1030 L960 1030Z" fill="url(#s12b-slopeR)"/>';
+  // ladera derecha sombreada de musgo profundo (suave y sin corte duro, arrancando en x=1002!) para zona R
+  o += '<path d="M1002 652 Q1290 578 1640 608 Q1860 626 2030 604 L2030 1030 L1002 1030Z" fill="url(#s12b-slopeR)"/>';
   o += '</g>';
 
   /* =========================== 3. MAR INFINITO DE MILLONES DE FRAILEJONES EN NIEBLA DORADA =========================== */

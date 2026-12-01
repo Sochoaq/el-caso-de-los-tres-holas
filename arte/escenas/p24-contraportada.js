@@ -142,15 +142,15 @@
   <g class="a-float" style="animation-delay:-1.1s">
     <!-- Estela suave de puntitos dorados -->
     <path d="M36 22 Q20 15 8 8" fill="none" stroke="#fff2b0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1.5 6" opacity=".8"/>
-    <!-- Alas menta translúcidas -->
-    <path d="M-4 -4 C-22 -24 -40 -22 -42 -11 C-43 -2 -26 5 -5 1Z" fill="#d8faf0" fill-opacity=".86" stroke="#6cbfa8" stroke-width="1.2"/>
-    <path d="M4 -5 C20 -25 38 -23 40 -12 C41 -3 25 4 5 0Z" fill="#d8faf0" fill-opacity=".86" stroke="#6cbfa8" stroke-width="1.2"/>
-    <!-- Cuerpo peludo a rayas miel/café alejándose -->
-    <ellipse cx="0" cy="4" rx="18" ry="13" fill="#e8a830" stroke="#5b3a2a" stroke-width="1.6"/>
-    <path d="M-14 0 Q0 -4 14 0 M-16 6 Q0 2 16 6 M-12 11 Q0 8 12 11" fill="none" stroke="#4a2e1a" stroke-width="3.2" stroke-linecap="round"/>
-    <!-- Cabecita y antenas mirando al horizonte -->
-    <circle cx="0" cy="-7" r="7" fill="#6b4226" stroke="#5b3a2a" stroke-width="1.3"/>
-    <path d="M-3 -13 Q-6 -20 -9 -21 M3 -13 Q6 -20 9 -21" fill="none" stroke="#4a2e1a" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Alas aqua translúcidas -->
+    <path d="M-4 -4 C-22 -24 -40 -22 -42 -11 C-43 -2 -26 5 -5 1Z" fill="#b2e6e4" fill-opacity=".86" stroke="#3b2d26" stroke-width="1.3"/>
+    <path d="M4 -5 C20 -25 38 -23 40 -12 C41 -3 25 4 5 0Z" fill="#b2e6e4" fill-opacity=".86" stroke="#3b2d26" stroke-width="1.3"/>
+    <!-- Cuerpo liso a rayas ámbar/café cacao alejándose -->
+    <ellipse cx="0" cy="4" rx="18" ry="13" fill="#e8a81c" stroke="#3b2516" stroke-width="1.7"/>
+    <path d="M-14 0 Q0 -4 14 0 M-16 6 Q0 2 16 6 M-12 11 Q0 8 12 11" fill="none" stroke="#694426" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Cabecita cacao y antenas lisas mirando al horizonte -->
+    <circle cx="0" cy="-7" r="7" fill="#6c4627" stroke="#3b2516" stroke-width="1.4"/>
+    <path d="M-3 -13 Q-6 -20 -9 -21 M3 -13 Q6 -20 9 -21" fill="none" stroke="#4d3c32" stroke-width="1.3" stroke-linecap="round"/>
     <!-- Dos figuritas sentadas en su lomo (Mar de Miel detrás, Alejandro delante) -->
     <path d="M-2 -14 C-2 -19 6 -19 6 -14 L6 -7 L-2 -7Z" fill="#f3ead8" stroke="#4a2e1a" stroke-width="1"/>
     <circle cx="2" cy="-21" r="3.4" fill="#1f1a1c"/>

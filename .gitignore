@@ -5,3 +5,6 @@ Nuestra_Historia_21x21cm.pdf
 .DS_Store
 Thumbs.db
 *.log
+
+# PDF para imprenta (versión con sangrado)
+Nuestra_Historia_IMPRENTA_interior_21.6cm.pdf

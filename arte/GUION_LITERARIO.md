@@ -1,3 +1,5 @@
+> ⚠️ **Documento histórico (versión de 44 páginas).** Ya no coincide con el libro: la fuente de verdad es `libro.html` (48 págs. interiores, comas de oro «¿Quieres ser la mujer de mi vida por siempre?» en 9 comas, sin Chispa en el texto). Actualizado el 2026-12-01.
+
 # Guion Literario y Dirección de Escenas — *"El caso de los tres holas · Un misterio que nunca quiero cerrar"*
 
 > **Edición Maestra Unificada de 44 páginas (24 vistas, `v=0..23`) · 21 × 21 cm**

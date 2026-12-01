@@ -58,6 +58,7 @@
   </pattern>
   <clipPath id="s1718-winclip"><circle cx="526" cy="638" r="95"/></clipPath>
   <clipPath id="s1718-doorclip"><path d="M638 834 L638 632 C638 576 684 548 738 548 C792 548 838 576 838 632 L838 834Z"/></clipPath>
+  <clipPath id="s1718-clipR"><rect x="1000" y="-40" width="1040" height="1080"/></clipPath>
 </defs>
 
 <!-- ==================== PÁGINA IZQUIERDA (p17: Casa semilla de girasol) ==================== -->
@@ -102,8 +103,8 @@
 <!-- Casita de semilla de girasol -->
 <g filter="url(#k-fig)">
   <!-- Tallo y hojas laterales -->
-  <path d="M402 880 C354 820 334 720 346 620 C354 560 346 500 334 455" fill="none" stroke="#5b3a2a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M402 880 C354 820 334 720 346 620 C354 560 346 500 334 455" fill="none" stroke="#5f9a3e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M402 880 C354 820 334 720 346 620 C354 575 340 538 320 514" fill="none" stroke="#5b3a2a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M402 880 C354 820 334 720 346 620 C354 575 340 538 320 514" fill="none" stroke="#5f9a3e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M396 870 C354 812 340 720 350 622" fill="none" stroke="#86c25a" stroke-width="5" stroke-linecap="round" opacity=".7"/>
   <g transform="translate(346 700) rotate(-62)"><use href="#k-hoja-girasol" x="-60" y="-146" width="120" height="150"/></g>
   <g transform="translate(350 600) rotate(55)"><use href="#k-hoja-girasol" x="-50" y="-125" width="100" height="125"/></g>
@@ -378,8 +379,8 @@
     </g>
   </g>
 
-  <!-- Girasol de la izquierda -->
-  <g transform="translate(242 340)"><g class="a-sway" style="animation-delay:-1.2s"><use href="#k-girasol-34" x="0" y="0" width="180" height="180"/></g></g>
+  <!-- Girasol de la izquierda (bajo la zona de texto L) -->
+  <g transform="translate(242 432)"><g class="a-sway" style="animation-delay:-1.2s"><use href="#k-girasol-34" x="0" y="0" width="154" height="154"/></g></g>
 </g>
 
 <!-- Humo de corazón de la chimenea (FUERA de filtros) -->
@@ -426,12 +427,6 @@
   <circle cx="1220" cy="240" r="360" fill="url(#k-sun-halo)" opacity=".45"/>
 </g>
 
-<!-- Sombra suave del pasamanos y barrotes proyectada sobre la pared de yeso -->
-<g opacity=".26" filter="url(#k-blur4)">
-  <path d="M1066 802 L2040 -26" fill="none" stroke="#a67546" stroke-width="16" stroke-linecap="round"/>
-  <path d="M1125 752 v95 M1205 684 v95 M1285 616 v95 M1365 548 v95 M1445 480 v95 M1525 412 v95 M1605 344 v95 M1685 276 v95 M1765 208 v95" fill="none" stroke="#a67546" stroke-width="7" stroke-linecap="round"/>
-</g>
-
 <!-- Ventana arqueada de pasillo con girasoles fuera -->
 <g filter="url(#k-fig)">
   <path d="M1098 318 L1098 148 C1098 98 1138 68 1183 68 C1228 68 1268 98 1268 148 L1268 318Z" fill="#d8eef4" stroke="#5b3a2a" stroke-width="4" stroke-linejoin="round"/>
@@ -465,34 +460,44 @@
   <circle cx="1182" cy="362" r="3.2" fill="#6b4a32"/>
 </g>
 
+<!-- Escalera + pareja + sillón desplazados +50px del lomo (y -42.5 siguiendo la pendiente 0.85) y recortados limpio al lomo -->
+<g clip-path="url(#s1718-clipR)">
+<g transform="translate(50 -42.5)">
+
+<!-- Sombra suave del pasamanos y barrotes proyectada sobre la pared de yeso -->
+<g opacity=".26" filter="url(#k-blur4)">
+  <path d="M946 904 L2040 -26" fill="none" stroke="#a67546" stroke-width="16" stroke-linecap="round"/>
+  <path d="M965 888 v95 M1045 820 v95 M1125 752 v95 M1205 684 v95 M1285 616 v95 M1365 548 v95 M1445 480 v95 M1525 412 v95 M1605 344 v95 M1685 276 v95 M1765 208 v95" fill="none" stroke="#a67546" stroke-width="7" stroke-linecap="round"/>
+</g>
+
 <!-- Pasamanos y barrotes traseros de madera -->
 <g filter="url(#k-fig)">
-  <path d="M1120 714 v140 M1200 646 v140 M1280 578 v140 M1360 510 v140 M1440 442 v140 M1520 374 v140 M1600 306 v140 M1680 238 v140 M1760 170 v140" fill="none" stroke="#9a6644" stroke-width="7" stroke-linecap="round"/>
-  <path d="M1120 714 v140 M1200 646 v140 M1280 578 v140 M1360 510 v140 M1440 442 v140 M1520 374 v140 M1600 306 v140 M1680 238 v140 M1760 170 v140" fill="none" stroke="#5b3a2a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-  <path d="M1060 764.5 L2040 -68.5" fill="none" stroke="#5b3a2a" stroke-width="16" stroke-linecap="round"/>
-  <path d="M1060 764.5 L2040 -68.5" fill="none" stroke="#9a6644" stroke-width="10" stroke-linecap="round"/>
+  <path d="M960 850 v140 M1040 782 v140 M1120 714 v140 M1200 646 v140 M1280 578 v140 M1360 510 v140 M1440 442 v140 M1520 374 v140 M1600 306 v140 M1680 238 v140 M1760 170 v140" fill="none" stroke="#9a6644" stroke-width="7" stroke-linecap="round"/>
+  <path d="M960 850 v140 M1040 782 v140 M1120 714 v140 M1200 646 v140 M1280 578 v140 M1360 510 v140 M1440 442 v140 M1520 374 v140 M1600 306 v140 M1680 238 v140 M1760 170 v140" fill="none" stroke="#5b3a2a" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <path d="M940 866.5 L2040 -68.5" fill="none" stroke="#5b3a2a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M940 866.5 L2040 -68.5" fill="none" stroke="#9a6644" stroke-width="10" stroke-linecap="round"/>
   <path d="M1250 603 v18 M1500 390.5 v18 M1750 178 v18" fill="none" stroke="#5b3a2a" stroke-width="4" stroke-linecap="round"/>
 </g>
 
-<!-- Escalera de madera + zócalo lateral (dejando x1380-1940 y680-925 calmo y claro) -->
+<!-- Escalera de madera + zócalo lateral (extendidos hacia x=910 para cerrar perfecto el borde del lomo) -->
 <g filter="url(#k-gouache-lite)">
-  <path d="M1030 1040 L1030 1070 L2040 211.5 L2040 1040Z" fill="#f4e2c5"/>
-  <path d="M1030 1000 L1030 949 L1090 949 L1090 898 L1150 898 L1150 847 L1210 847 L1210 796 L1270 796 L1270 745 L1330 745 L1330 694 L1390 694 L1390 643 L1450 643 L1450 592 L1510 592 L1510 541 L1570 541 L1570 490 L1630 490 L1630 439 L1690 439 L1690 388 L1750 388 L1750 337 L1810 337 L1810 286 L1870 286 L1870 235 L1930 235 L1930 184 L1990 184 L1990 133 L2050 133 L2050 82 L2110 82 L2040 211.5 L1030 1070Z" fill="url(#s1718-wood)" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M910 1102 L910 1172 L2040 211.5 L2040 1100Z" fill="#f4e2c5"/>
+  <path d="M910 1102 L910 1051 L970 1051 L970 1000 L1030 1000 L1030 949 L1090 949 L1090 898 L1150 898 L1150 847 L1210 847 L1210 796 L1270 796 L1270 745 L1330 745 L1330 694 L1390 694 L1390 643 L1450 643 L1450 592 L1510 592 L1510 541 L1570 541 L1570 490 L1630 490 L1630 439 L1690 439 L1690 388 L1750 388 L1750 337 L1810 337 L1810 286 L1870 286 L1870 235 L1930 235 L1930 184 L1990 184 L1990 133 L2050 133 L2050 82 L2110 82 L2040 211.5 L910 1172Z" fill="url(#s1718-wood)" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/>
   <g fill="#d6a578">
-    <path d="M1030 949 h60 v7 h-60z M1090 898 h60 v7 h-60z M1150 847 h60 v7 h-60z M1210 796 h60 v7 h-60z M1270 745 h60 v7 h-60z M1330 694 h60 v7 h-60z M1390 643 h60 v7 h-60z M1450 592 h60 v7 h-60z M1510 541 h60 v7 h-60z M1570 490 h60 v7 h-60z M1630 439 h60 v7 h-60z M1690 388 h60 v7 h-60z M1750 337 h60 v7 h-60z M1810 286 h60 v7 h-60z M1870 235 h60 v7 h-60z M1930 184 h60 v7 h-60z M1990 133 h60 v7 h-60z"/>
+    <path d="M910 1051 h60 v7 h-60z M970 1000 h60 v7 h-60z M1030 949 h60 v7 h-60z M1090 898 h60 v7 h-60z M1150 847 h60 v7 h-60z M1210 796 h60 v7 h-60z M1270 745 h60 v7 h-60z M1330 694 h60 v7 h-60z M1390 643 h60 v7 h-60z M1450 592 h60 v7 h-60z M1510 541 h60 v7 h-60z M1570 490 h60 v7 h-60z M1630 439 h60 v7 h-60z M1690 388 h60 v7 h-60z M1750 337 h60 v7 h-60z M1810 286 h60 v7 h-60z M1870 235 h60 v7 h-60z M1930 184 h60 v7 h-60z M1990 133 h60 v7 h-60z"/>
   </g>
-  <path d="M1030 1070 L2040 211.5" fill="none" stroke="#6f4630" stroke-width="4" stroke-linecap="round"/>
-  <path d="M1030 1074 L2040 215.5 L2040 234 L1030 1092Z" fill="#dfC39b" opacity=".55"/>
+  <path d="M910 1172 L2040 211.5" fill="none" stroke="#6f4630" stroke-width="4" stroke-linecap="round"/>
+  <path d="M910 1176 L2040 215.5 L2040 234 L910 1194Z" fill="#dfC39b" opacity=".55"/>
 </g>
 
 <!-- Rellano superior donde se atasca el sillón -->
 <g filter="url(#k-gouache)">
-  <rect x="1570.3" y="-40" width="483.7" height="314.7" fill="#f4dfbf"/>
+  <rect x="1570.3" y="-60" width="520" height="334.7" fill="#f4dfbf"/>
 </g>
 <g filter="url(#k-fig)">
-  <path d="M1570.3 274.7 L2050 274.7 L2050 308.7 L1570.3 308.7Z" fill="url(#s1718-wood)" stroke="#5b3a2a" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M1580.3 278.7 L2050 278.7 M1616.3 292.7 L2050 292.7" fill="none" stroke="#7a4c33" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
-  <path d="M1570.3 308.7 L2050 308.7 L2050 322.7 L1584.3 322.7Z" fill="#b98a5e" opacity=".35"/>
+  <path d="M1570.3 274.7 L2090 274.7 L2090 308.7 L1570.3 308.7Z" fill="url(#s1718-wood)" stroke="#5b3a2a" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M1580.3 278.7 L2090 278.7 M1616.3 292.7 L2090 292.7" fill="none" stroke="#7a4c33" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+  <path d="M1570.3 308.7 L2090 308.7 L2090 322.7 L1584.3 322.7Z" fill="#b98a5e" opacity=".35"/>
   <path d="M1578.3 310.7 l8 14 l-6 9 l11 11 M1606.3 309.7 l5 11 l13 4" fill="none" stroke="#8c6a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 
@@ -545,32 +550,13 @@
 </g>
 <path d="M1546 312 l-18 -10 M1550 332 l-22 0 M1636 328 l18 4" fill="none" stroke="#a8804f" stroke-width="3" stroke-linecap="round" opacity=".7"/>
 
-<!-- Chispa sentada muy cómoda encima del sillón con su tacita + abejita abanicándola -->
+<!-- Chispa sentada muy cómoda encima del sillón con su tacita (foco limpio único sin abejas extra ni cojín suelto) -->
 <g transform="translate(1376 266)"><g class="a-float"><use href="#k-chispa-viva" x="0" y="0" width="84" height="84"/></g></g>
 <g transform="translate(1440 304) rotate(-20)" filter="url(#k-fig)">
   <path d="M-2 0 h18 v11 c0 6 -4 9 -9 9 c-5 0 -9 -3 -9 -9z" fill="#fff4dc" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>
   <path d="M0 2 h14 v4 h-14z" fill="#f5b841"/>
   <path d="M16 4 c6 0 6 7 0 7" fill="none" stroke="#5b3a2a" stroke-width="2" stroke-linecap="round"/>
 </g>
-<g transform="translate(1342 356)">
-  <g class="a-float" style="animation-delay:-1.4s">
-    <g transform="rotate(8) scale(-0.8 0.8)">
-      <g class="a-flap" style="animation-delay:-0.12s"><ellipse cx="-4" cy="-22" rx="9" ry="15" transform="rotate(-25 -4 -22)" fill="#c9f2e6" fill-opacity=".85" stroke="#7fbfae" stroke-width="1.6"/><ellipse cx="6" cy="-22" rx="8" ry="13" transform="rotate(18 6 -22)" fill="#c9f2e6" fill-opacity=".75" stroke="#7fbfae" stroke-width="1.6"/></g>
-      <path d="M-26 2 L-34 4 L-26 7Z" fill="#4a2e1a"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="#f5b841" stroke="#5b3a2a" stroke-width="2.4"/><path d="M-12 -17 C-16 -6 -16 6 -12 17 M-2 -19 C-6 -6 -6 6 -2 19" fill="none" stroke="#5b3a2a" stroke-width="6"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="none" stroke="#5b3a2a" stroke-width="2.4"/><path d="M14 -16 C16 -26 22 -28 24 -30 M18 -14 C22 -22 28 -22 31 -24" fill="none" stroke="#4a2e1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="-30" r="2.2" fill="#4a2e1a"/><circle cx="31" cy="-24" r="2.2" fill="#4a2e1a"/><path d="M9 -3 q3 3 6 0 M18 -3 q3 3 6 0" fill="none" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/><path d="M12 9 q3 -2 6 1 q3 2 5 -1" fill="none" stroke="#2b1d16" stroke-width="1.6" stroke-linecap="round"/><path d="M-4 -24 q-3 5 0 7 q3 -2 0 -7z" fill="#bfe6ff" stroke="#6aa7c9" stroke-width="1"/><circle cx="8" cy="5" r="3.4" fill="#f29b9b" opacity=".7"/><circle cx="23" cy="5" r="2.6" fill="#f29b9b" opacity=".7"/>
-    </g>
-    <g transform="translate(-30 -6) rotate(-40)"><use href="#k-hoja-girasol" x="-18" y="-46" width="36" height="45"/></g>
-  </g>
-</g>
-
-<!-- Enjambre de abejitas empujando desde abajo (FUERA de filtros) -->
-<g transform="translate(1402 562)"><g class="a-float" style="animation-delay:0s"><g transform="rotate(1) scale(0.92)"><g class="a-flap"><ellipse cx="-4" cy="-22" rx="9" ry="15" transform="rotate(-25 -4 -22)" fill="#c9f2e6" fill-opacity=".85" stroke="#7fbfae" stroke-width="1.6"/><ellipse cx="6" cy="-22" rx="8" ry="13" transform="rotate(18 6 -22)" fill="#c9f2e6" fill-opacity=".75" stroke="#7fbfae" stroke-width="1.6"/></g><path d="M-26 2 L-34 4 L-26 7Z" fill="#4a2e1a"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="#f5b841" stroke="#5b3a2a" stroke-width="2.4"/><path d="M-12 -17 C-16 -6 -16 6 -12 17 M-2 -19 C-6 -6 -6 6 -2 19" fill="none" stroke="#5b3a2a" stroke-width="6"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="none" stroke="#5b3a2a" stroke-width="2.4"/><path d="M14 -16 C16 -26 22 -28 24 -30 M18 -14 C22 -22 28 -22 31 -24" fill="none" stroke="#4a2e1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="-30" r="2.2" fill="#4a2e1a"/><circle cx="31" cy="-24" r="2.2" fill="#4a2e1a"/><path d="M9 -5 l5 3 l-5 3 M21 -5 l-5 3 l5 3" fill="none" stroke="#2b1d16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9 q4 -3 8 0" fill="none" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="5" r="3.4" fill="#f29b9b" opacity=".7"/><circle cx="23" cy="5" r="2.6" fill="#f29b9b" opacity=".7"/></g><path d="M2 -20 l-2 -14 M12 -16 l4 -13" fill="none" stroke="#5b3a2a" stroke-width="2.6" stroke-linecap="round"/></g></g>
-<g transform="translate(1466 552)"><g class="a-float" style="animation-delay:-0.61s"><g transform="rotate(1) scale(0.92)"><g class="a-flap" style="animation-delay:-0.07s"><ellipse cx="-4" cy="-22" rx="9" ry="15" transform="rotate(-25 -4 -22)" fill="#c9f2e6" fill-opacity=".85" stroke="#7fbfae" stroke-width="1.6"/><ellipse cx="6" cy="-22" rx="8" ry="13" transform="rotate(18 6 -22)" fill="#c9f2e6" fill-opacity=".75" stroke="#7fbfae" stroke-width="1.6"/></g><path d="M-26 2 L-34 4 L-26 7Z" fill="#4a2e1a"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="#f5b841" stroke="#5b3a2a" stroke-width="2.4"/><path d="M-12 -17 C-16 -6 -16 6 -12 17 M-2 -19 C-6 -6 -6 6 -2 19" fill="none" stroke="#5b3a2a" stroke-width="6"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="none" stroke="#5b3a2a" stroke-width="2.4"/><path d="M14 -16 C16 -26 22 -28 24 -30 M18 -14 C22 -22 28 -22 31 -24" fill="none" stroke="#4a2e1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="-30" r="2.2" fill="#4a2e1a"/><circle cx="31" cy="-24" r="2.2" fill="#4a2e1a"/><path d="M9 -5 l5 3 l-5 3 M21 -5 l-5 3 l5 3" fill="none" stroke="#2b1d16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9 q4 -3 8 0" fill="none" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="5" r="3.4" fill="#f29b9b" opacity=".7"/><circle cx="23" cy="5" r="2.6" fill="#f29b9b" opacity=".7"/></g><path d="M2 -20 l-2 -14 M12 -16 l4 -13" fill="none" stroke="#5b3a2a" stroke-width="2.6" stroke-linecap="round"/></g></g>
-<g transform="translate(1530 542)"><g class="a-float" style="animation-delay:-1.22s"><g transform="rotate(1) scale(0.92)"><g class="a-flap" style="animation-delay:-0.14s"><ellipse cx="-4" cy="-22" rx="9" ry="15" transform="rotate(-25 -4 -22)" fill="#c9f2e6" fill-opacity=".85" stroke="#7fbfae" stroke-width="1.6"/><ellipse cx="6" cy="-22" rx="8" ry="13" transform="rotate(18 6 -22)" fill="#c9f2e6" fill-opacity=".75" stroke="#7fbfae" stroke-width="1.6"/></g><path d="M-26 2 L-34 4 L-26 7Z" fill="#4a2e1a"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="#f5b841" stroke="#5b3a2a" stroke-width="2.4"/><path d="M-12 -17 C-16 -6 -16 6 -12 17 M-2 -19 C-6 -6 -6 6 -2 19" fill="none" stroke="#5b3a2a" stroke-width="6"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="none" stroke="#5b3a2a" stroke-width="2.4"/><path d="M14 -16 C16 -26 22 -28 24 -30 M18 -14 C22 -22 28 -22 31 -24" fill="none" stroke="#4a2e1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="-30" r="2.2" fill="#4a2e1a"/><circle cx="31" cy="-24" r="2.2" fill="#4a2e1a"/><path d="M9 -3 q3 3 6 0 M18 -3 q3 3 6 0" fill="none" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/><path d="M12 9 q3 -2 6 1 q3 2 5 -1" fill="none" stroke="#2b1d16" stroke-width="1.6" stroke-linecap="round"/><path d="M-4 -24 q-3 5 0 7 q3 -2 0 -7z" fill="#bfe6ff" stroke="#6aa7c9" stroke-width="1"/><circle cx="8" cy="5" r="3.4" fill="#f29b9b" opacity=".7"/><circle cx="23" cy="5" r="2.6" fill="#f29b9b" opacity=".7"/></g><path d="M2 -20 l-2 -14 M12 -16 l4 -13" fill="none" stroke="#5b3a2a" stroke-width="2.6" stroke-linecap="round"/></g></g>
-<g transform="translate(1590 532)"><g class="a-float" style="animation-delay:-1.83s"><g transform="rotate(1) scale(0.92)"><g class="a-flap" style="animation-delay:-0.21s"><ellipse cx="-4" cy="-22" rx="9" ry="15" transform="rotate(-25 -4 -22)" fill="#c9f2e6" fill-opacity=".85" stroke="#7fbfae" stroke-width="1.6"/><ellipse cx="6" cy="-22" rx="8" ry="13" transform="rotate(18 6 -22)" fill="#c9f2e6" fill-opacity=".75" stroke="#7fbfae" stroke-width="1.6"/></g><path d="M-26 2 L-34 4 L-26 7Z" fill="#4a2e1a"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="#f5b841" stroke="#5b3a2a" stroke-width="2.4"/><path d="M-12 -17 C-16 -6 -16 6 -12 17 M-2 -19 C-6 -6 -6 6 -2 19" fill="none" stroke="#5b3a2a" stroke-width="6"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="none" stroke="#5b3a2a" stroke-width="2.4"/><path d="M14 -16 C16 -26 22 -28 24 -30 M18 -14 C22 -22 28 -22 31 -24" fill="none" stroke="#4a2e1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="-30" r="2.2" fill="#4a2e1a"/><circle cx="31" cy="-24" r="2.2" fill="#4a2e1a"/><path d="M9 -5 l5 3 l-5 3 M21 -5 l-5 3 l5 3" fill="none" stroke="#2b1d16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9 q4 -3 8 0" fill="none" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="5" r="3.4" fill="#f29b9b" opacity=".7"/><circle cx="23" cy="5" r="2.6" fill="#f29b9b" opacity=".7"/></g><path d="M2 -20 l-2 -14 M12 -16 l4 -13" fill="none" stroke="#5b3a2a" stroke-width="2.6" stroke-linecap="round"/></g></g>
-<g transform="translate(1650 451)"><g class="a-float" style="animation-delay:-0.9s"><g transform="scale(-0.85 0.85)"><g class="a-flap"><ellipse cx="-4" cy="-22" rx="9" ry="15" transform="rotate(-25 -4 -22)" fill="#c9f2e6" fill-opacity=".85" stroke="#7fbfae" stroke-width="1.6"/><ellipse cx="6" cy="-22" rx="8" ry="13" transform="rotate(18 6 -22)" fill="#c9f2e6" fill-opacity=".75" stroke="#7fbfae" stroke-width="1.6"/></g><path d="M-26 2 L-34 4 L-26 7Z" fill="#4a2e1a"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="#f5b841" stroke="#5b3a2a" stroke-width="2.4"/><path d="M-12 -17 C-16 -6 -16 6 -12 17 M-2 -19 C-6 -6 -6 6 -2 19" fill="none" stroke="#5b3a2a" stroke-width="6"/><ellipse cx="0" cy="0" rx="25" ry="19" fill="none" stroke="#5b3a2a" stroke-width="2.4"/><path d="M14 -16 C16 -26 22 -28 24 -30 M18 -14 C22 -22 28 -22 31 -24" fill="none" stroke="#4a2e1a" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="-30" r="2.2" fill="#4a2e1a"/><circle cx="31" cy="-24" r="2.2" fill="#4a2e1a"/><path d="M9 -3 q3 3 6 0 M18 -3 q3 3 6 0" fill="none" stroke="#2b1d16" stroke-width="1.8" stroke-linecap="round"/><path d="M12 9 q3 -2 6 1 q3 2 5 -1" fill="none" stroke="#2b1d16" stroke-width="1.6" stroke-linecap="round"/><path d="M-4 -24 q-3 5 0 7 q3 -2 0 -7z" fill="#bfe6ff" stroke="#6aa7c9" stroke-width="1"/><circle cx="8" cy="5" r="3.4" fill="#f29b9b" opacity=".7"/><circle cx="23" cy="5" r="2.6" fill="#f29b9b" opacity=".7"/></g></g></g>
-
-<!-- Cojín aguamarina cayéndose por el impacto -->
-<g transform="translate(1700 436.5)"><g class="a-float" style="animation-delay:-.8s"><g transform="rotate(28)" filter="url(#k-fig)"><path d="M-30 -22 C-10 -29 10 -29 30 -22 C36 0 36 9 30 22 C10 29 -10 29 -30 22 C-36 4 -36 -6 -30 -22Z" fill="url(#s1718-sofa-seat)" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/><path d="M-23 -16 C-8 -21 8 -21 23 -16" fill="none" stroke="#9ee8e4" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" opacity=".8"/><circle r="3.4" fill="#18575c"/></g></g></g>
 
 <!-- ALEJANDRO esforzándose debajo del sillón (pies bien apoyados en dos peldaños) -->
 <g transform="translate(1252 606) scale(0.54)" filter="url(#k-fig)">
@@ -662,6 +648,9 @@
 
   <!-- Cabeza de Mar Opción A (34 sospecha mirando hacia arriba a Alejandro) -->
   <g transform="rotate(-8 120 192)"><use href="#k-mar-head-34-sospecha" width="240" height="280"/></g>
+</g>
+
+</g>
 </g>
 
 <!-- Textura final de papel acuarela/gouache -->

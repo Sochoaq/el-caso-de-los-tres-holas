@@ -1,7 +1,62 @@
-// arte/escenas/p19a-nadar-distancia.js — Vista 16 (Págs. 31–32 · Acto III)
+// arte/escenas/p19a-nadar-distancia.js — Vista 16 (Págs. 37–38 · Acto III)
 // Tema: Aprender a nadar bajo dos lunas bioluminiscentes + barca laboral, faro del hogar y linterna contra la fiebre.
-(window.ESCENAS = window.ESCENAS || {})['p19a-nadar-distancia'] = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice">
+(function () {
+  'use strict';
+  var KA = window.KIT_ARM;
+
+  // Brazos orgánicos con codo doblado (KIT_ARM) escalados al 0.76 de Mar y Alejandro en pág. 37
+  var swimBackArms = '<g transform="scale(0.76)">' +
+    KA.arm({
+      who: 'mar',
+      sh: [516, 704],
+      el: [580, 720],
+      wr: [638, 700],
+      pose: 'open',
+      thumb: -1,
+      handAng: 4,
+      acc: 'mona',
+      ring: true,
+      shadeSide: 1
+    }) +
+    KA.arm({
+      who: 'ale',
+      sh: [776, 703],
+      el: [722, 722],
+      wr: [668, 702],
+      pose: 'open',
+      thumb: 1,
+      handAng: -4,
+      acc: 'manilla',
+      shadeSide: -1
+    }) +
+    '</g>';
+
+  var swimFrontArms = '<g transform="scale(0.76)">' +
+    KA.arm({
+      who: 'mar',
+      sh: [463, 710],
+      el: [534, 738],
+      wr: [614, 718],
+      pose: 'open',
+      thumb: -1,
+      handAng: -6,
+      acc: 'pulsera',
+      shadeSide: 1
+    }) +
+    KA.arm({
+      who: 'ale',
+      sh: [816, 716],
+      el: [748, 738],
+      wr: [668, 718],
+      pose: 'open',
+      thumb: 1,
+      handAng: 6,
+      acc: 'reloj',
+      shadeSide: -1
+    }) +
+    '</g>';
+
+  var svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice">
 <defs>
   <!-- Cielo nocturno profundo aterciopelado estilo Life of Pi -->
   <linearGradient id="s19a-sky" x1="0" y1="0" x2="1" y2=".75">
@@ -234,26 +289,49 @@
     <circle cx="1724" cy="232" r="5" fill="#f7c631" stroke="#5b3a2a" stroke-width="2"/>
   </g>
 
-  <!-- Dos niñitos pequeñitos (sus hermanitos sanos, contentos y a salvo saludando desde la orilla) -->
+  <!-- Dos hermanitos (Luciana y Juanfe) con proporciones de cuento, aterrizados junto al faro -->
   <g id="s19a-two-siblings" filter="url(#k-fig)">
-    <g transform="translate(1812 476)">
-      <path d="M-8 14 L8 14 L12 42 L-12 42Z" fill="#4e598c" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M-4 42 L-4 58 M4 42 L4 58" stroke="#5b3a2a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-8 20 L-18 6 M8 20 L16 30" stroke="#e5b899" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="0" cy="4" r="10.5" fill="#e5b899" stroke="#5b3a2a" stroke-width="2.2"/>
-      <path d="M-11 2 C-11 -9 11 -9 11 2 C12 10 10 18 8 22 L4 12 L-4 12 L-8 22 C-10 18 -12 10 -11 2Z" fill="#1b1619"/>
-      <circle cx="-3.5" cy="4" r="1.4" fill="#2b1d16"/><circle cx="3.5" cy="4" r="1.4" fill="#2b1d16"/>
-      <path d="M-3 8 Q0 11 3 8" fill="none" stroke="#5b3a2a" stroke-width="1.6" stroke-linecap="round"/>
+    <g opacity=".42" fill="#1c382c">
+      <ellipse cx="1808" cy="536" rx="18" ry="5"/>
+      <ellipse cx="1862" cy="536" rx="18" ry="5"/>
     </g>
-    <g transform="translate(1854 478)">
-      <path d="M-8 14 L8 14 L9 38 L-9 38Z" fill="#a83b3b" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M-4 38 L-4 54 M4 38 L4 54" stroke="#5b3a2a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-8 20 L-16 30 M8 20 L18 6" stroke="#f0c8a8" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="0" cy="4" r="10" fill="#f0c8a8" stroke="#5b3a2a" stroke-width="2.2"/>
-      <path d="M-10 2 C-10 -9 10 -9 10 2 C7 -1 3 0 0 1 C-3 0 -7 -1 -10 2Z" fill="#241c1a"/>
-      <circle cx="-3.5" cy="4" r="3" fill="none" stroke="#3b2820" stroke-width="1.4"/>
-      <circle cx="3.5" cy="4" r="3" fill="none" stroke="#3b2820" stroke-width="1.4"/>
-      <path d="M-2.5 8.2 Q0 10.5 2.5 8.2" fill="none" stroke="#5b3a2a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Luciana -->
+    <g transform="translate(1808 478)">
+      <path d="M-8 38 L-3 38 L-3.5 55 L-8.5 55Z M3 38 L8 38 L8.5 55 L3.5 55Z" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2"/>
+      <ellipse cx="-6.5" cy="56" rx="5.5" ry="3" fill="#2c2430" stroke="#5b3a2a" stroke-width="1.8"/>
+      <ellipse cx="6.5" cy="56" rx="5.5" ry="3" fill="#2c2430" stroke="#5b3a2a" stroke-width="1.8"/>
+      <path d="M-8 16 C-15 8 -20 -1 -22 -11 C-23 -15 -17 -16 -15 -12 C-13 -3 -9 4 -4 10Z" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="-19" cy="-13" r="3.4" fill="#dfba9d" stroke="#5b3a2a" stroke-width="1.6"/>
+      <path d="M8 15 C14 21 17 28 16 34 C15 37 10 37 10 33 C10 28 8 24 4 20Z" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-10 12 C-11 7 -5 5 0 5 C5 5 11 7 10 12 L16 40 C6 43 -6 43 -16 40Z" fill="#4e598c" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-6 7 Q0 14 6 7" fill="none" stroke="#fff5df" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-12 -3 C-14 7 -13 18 -9 23 L9 23 C13 18 14 7 12 -3Z" fill="#1b1619" stroke="#5b3a2a" stroke-width="2"/>
+      <circle cx="0" cy="-2" r="11" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2.2"/>
+      <path d="M-11 -3 C-11 -14 11 -14 11 -3 C6 -8 -6 -8 -11 -3Z" fill="#1b1619"/>
+      <circle cx="-3.6" cy="-2" r="1.5" fill="#2b1d16"/><circle cx="3.6" cy="-2" r="1.5" fill="#2b1d16"/>
+      <ellipse cx="-6.2" cy="1.2" rx="2.4" ry="1.4" fill="#f29b9b" opacity=".55"/>
+      <ellipse cx="6.2" cy="1.2" rx="2.4" ry="1.4" fill="#f29b9b" opacity=".55"/>
+      <path d="M-3 3.5 Q0 6.5 3 3.5" fill="none" stroke="#5b3a2a" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <!-- Juanfe -->
+    <g transform="translate(1862 480)">
+      <path d="M-7.5 36 L-2.5 36 L-3 53 L-8 53Z M2.5 36 L7.5 36 L8 53 L3 53Z" fill="#252a38" stroke="#5b3a2a" stroke-width="2"/>
+      <ellipse cx="-6" cy="54" rx="5.5" ry="3" fill="#262129" stroke="#5b3a2a" stroke-width="1.8"/>
+      <ellipse cx="6" cy="54" rx="5.5" ry="3" fill="#262129" stroke="#5b3a2a" stroke-width="1.8"/>
+      <path d="M-8 14 C-14 20 -17 27 -16 33 C-15 36 -10 36 -10 32 C-10 27 -8 23 -4 19Z" fill="#f0c8a8" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8 14 C15 6 20 -3 22 -13 C23 -17 17 -18 15 -14 C13 -5 9 2 4 8Z" fill="#f0c8a8" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="19" cy="-15" r="3.4" fill="#f0c8a8" stroke="#5b3a2a" stroke-width="1.6"/>
+      <path d="M-10 11 C-11 6 -5 4 0 4 C5 4 11 6 10 11 L12 37 C5 39 -5 39 -12 37Z" fill="#b8403c" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-5 6 Q0 12 5 6" fill="none" stroke="#f7e8cf" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="0" cy="-2" r="10.5" fill="#f0c8a8" stroke="#5b3a2a" stroke-width="2.2"/>
+      <path d="M-10.5 -4 C-10.5 -14 10.5 -14 10.5 -4 C7 -8 3 -7 0 -5.5 C-3 -7 -7 -8 -10.5 -4Z" fill="#241c1a"/>
+      <circle cx="-3.6" cy="-2" r="1.4" fill="#2b1d16"/><circle cx="3.6" cy="-2" r="1.4" fill="#2b1d16"/>
+      <circle cx="-3.8" cy="-2" r="3.4" fill="#ffffff" fill-opacity=".16" stroke="#3b2820" stroke-width="1.5"/>
+      <circle cx="3.8" cy="-2" r="3.4" fill="#ffffff" fill-opacity=".16" stroke="#3b2820" stroke-width="1.5"/>
+      <line x1="-0.4" y1="-2" x2="0.4" y2="-2" stroke="#3b2820" stroke-width="1.4"/>
+      <ellipse cx="-6" cy="1.2" rx="2.2" ry="1.3" fill="#f29b9b" opacity=".5"/>
+      <ellipse cx="6" cy="1.2" rx="2.2" ry="1.3" fill="#f29b9b" opacity=".5"/>
+      <path d="M-2.8 3.5 Q0 6 2.8 3.5" fill="none" stroke="#5b3a2a" stroke-width="1.5" stroke-linecap="round"/>
     </g>
   </g>
 </g>
@@ -347,12 +425,10 @@
     <use href="#k-mar-head-34-tierna" x="275" y="365" width="182" height="213"/>
   </g>
 
-  <!-- Brazo IZQUIERDO de Mar de Miel (su lado más alejado) con moña negra -->
-  <path d="M392 528 C432 534 468 534 504 528 L506 543 C468 550 430 550 388 543Z"
-        fill="#c9a082" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M489 529 Q493 537 490 545" fill="none" stroke="#1f1a1c" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- Brazos traseros curvos con KIT_ARM reuniéndose con ternura sobre el agua -->
+  ${swimBackArms}
 
-  <!-- ALEJANDRO flotando alegre (corona y=399, barbilla y=514, hombros y=526..556 — brazos bien debajo de su barbilla!) -->
+  <!-- ALEJANDRO flotando alegre (corona y=399, barbilla y=514, hombros y=526..556) -->
   <g clip-path="url(#s19a-ale-water)">
     <!-- Piernas y torso flotando suavemente hacia la derecha -->
     <path d="M604 532 C652 518 712 518 764 532 C792 540 822 542 850 538 L854 558 C810 564 760 564 712 558 C668 554 628 556 594 554Z"
@@ -366,41 +442,9 @@
     </g>
   </g>
 
-  <!-- Brazo DERECHO de Alejandro (su lado más alejado) con manilla negra -->
-  <path d="M590 530 C562 530 534 530 508 530 L508 544 C534 544 562 544 592 544Z"
-        fill="#e2b796" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M522 530 Q525 537 522 544" fill="none" stroke="#1f1a1c" stroke-width="4.6" stroke-linecap="round"/>
-
-  <!-- Manos traseras unidas + anillo floral + uñas burdeos -->
-  <g transform="translate(505 536)">
-    <ellipse cx="0" cy="0" rx="12" ry="9" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2.4"/>
-    <ellipse cx="6" cy="-5" rx="2" ry="1.5" fill="#7a1f2e"/>
-    <ellipse cx="9" cy="0" rx="2" ry="1.5" fill="#7a1f2e"/>
-    <ellipse cx="7" cy="5" rx="2" ry="1.5" fill="#7a1f2e"/>
-    <circle cx="-1" cy="-3" r="2.6" fill="#f1a7b5" stroke="#b5566b" stroke-width="1"/>
-  </g>
-
-  <!-- Brazo DERECHO de Mar de Miel (primer plano, y=540..562) con pulsera trenzada morada -->
-  <path d="M352 540 C386 550 426 552 468 548 L470 563 C425 568 382 564 345 554Z"
-        fill="#dfba9d" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>
-  <path d="M454 548 Q457 556 454 564" fill="none" stroke="#5c3590" stroke-width="6" stroke-linecap="round"/>
-  <path d="M454 548 Q457 556 454 564" fill="none" stroke="#9b72d4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2.4 2"/>
-
-  <!-- Brazo IZQUIERDO de Alejandro (primer plano, y=544..564, bien debajo de la barbilla y=514!) con reloj plateado -->
-  <path d="M624 544 C584 550 536 550 486 546 L486 561 C536 566 584 566 628 558Z"
-        fill="#f3d3b8" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>
-  <path d="M512 546 Q515 554 512 562" fill="none" stroke="#8f949b" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="513" cy="554" r="5.8" fill="#c9ccd1" stroke="#5b3a2a" stroke-width="1.6"/>
-  <circle cx="513" cy="554" r="3.6" fill="#f5f7f9"/>
-
-  <!-- Manos delanteras unidas tiernamente -->
-  <g transform="translate(478 555)">
-    <ellipse cx="-6" cy="0" rx="12" ry="9" fill="#dfba9d" stroke="#5b3a2a" stroke-width="2.4"/>
-    <ellipse cx="7" cy="1" rx="12" ry="9" fill="#f3d3b8" stroke="#5b3a2a" stroke-width="2.4"/>
-    <ellipse cx="1" cy="-5" rx="1.8" ry="1.4" fill="#7a1f2e"/>
-    <ellipse cx="3" cy="0" rx="1.8" ry="1.4" fill="#7a1f2e"/>
-    <ellipse cx="1" cy="5" rx="1.8" ry="1.4" fill="#7a1f2e"/>
-  </g>
+  <!-- Resplandor cálido en sus manos unidas + brazos delanteros con codos sumergiéndose suavemente -->
+  <ellipse cx="488" cy="544" rx="44" ry="18" fill="url(#s19a-bio-honey)" opacity=".55"/>
+  ${swimFrontArms}
 
   <!-- Línea de superficie del agua brillando en turquesa y miel -->
   <path d="M210 554 C315 549 410 560 505 556 C610 552 750 560 880 550"
@@ -460,17 +504,17 @@
   </g>
 </g>
 
-<!-- 9. CHISPA SOPLANDO BURBUJAS DORADAS LUMINOSAS (x=642, y=318 — fuera de L!) -->
+<!-- 9. CHISPA SOPLANDO BURBUJAS DORADAS LUMINOSAS (x=668, y=300 — despejando la cara/pelo de Alejandro!) -->
 <g class="a-float" style="animation-delay:-.7s">
-  <use href="#k-chispa-viva" x="632" y="310" width="84" height="84"/>
+  <use href="#k-chispa-viva" x="668" y="300" width="84" height="84"/>
 </g>
 <g id="s19a-bubbles">
   <g class="a-float" style="animation-delay:-1.2s">
-    <circle cx="622" cy="378" r="10" fill="url(#s19a-bio-honey)" stroke="#ffe89e" stroke-width="1.5" opacity=".88"/>
-    <circle cx="592" cy="396" r="13" fill="url(#s19a-bio-aqua)" stroke="#c8fbff" stroke-width="1.6" opacity=".85"/>
-    <circle cx="556" cy="422" r="9" fill="url(#s19a-bio-honey)" stroke="#ffe89e" stroke-width="1.4" opacity=".82"/>
-    <circle cx="526" cy="450" r="11" fill="url(#s19a-bio-honey)" stroke="#fff0b8" stroke-width="1.4" opacity=".78"/>
-    <circle cx="640" cy="408" r="8" fill="url(#s19a-bio-aqua)" stroke="#c8fbff" stroke-width="1.3" opacity=".8"/>
+    <circle cx="696" cy="396" r="10" fill="url(#s19a-bio-honey)" stroke="#ffe89e" stroke-width="1.5" opacity=".88"/>
+    <circle cx="722" cy="414" r="13" fill="url(#s19a-bio-aqua)" stroke="#c8fbff" stroke-width="1.6" opacity=".85"/>
+    <circle cx="688" cy="436" r="9" fill="url(#s19a-bio-honey)" stroke="#ffe89e" stroke-width="1.4" opacity=".82"/>
+    <circle cx="716" cy="456" r="11" fill="url(#s19a-bio-honey)" stroke="#fff0b8" stroke-width="1.4" opacity=".78"/>
+    <circle cx="744" cy="388" r="8" fill="url(#s19a-bio-aqua)" stroke="#c8fbff" stroke-width="1.3" opacity=".8"/>
   </g>
 </g>
 
@@ -482,3 +526,6 @@
 <!-- 11. TEXTURA DE PAPEL ENCIMA DE TODO (obligatorio) -->
 <rect width="2000" height="1000" filter="url(#k-paper)" style="mix-blend-mode:multiply" pointer-events="none"/>
 </svg>`;
+
+  (window.ESCENAS = window.ESCENAS || {})['p19a-nadar-distancia'] = svg;
+})();

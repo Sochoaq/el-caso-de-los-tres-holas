@@ -288,8 +288,8 @@
 <g class="a-float" style="animation-delay:-0.5s"><use href="#k-luciernaga" x="150" y="655" width="32" height="32"/></g>
 <g class="a-float" style="animation-delay:-2.1s"><use href="#k-luciernaga" x="515" y="705" width="28" height="28"/></g>
 
-<!-- 6. Centro-derecha (x 1060–1480, y 260–580): La Abeja Grande con Mar de Miel (Opción A) y Alejandro -->
-<g transform="translate(1062 252) scale(.64)">
+<!-- 6. Centro-derecha (x 1110–1530, y 260–580): La Abeja Grande con Mar de Miel (Opción A) y Alejandro -->
+<g transform="translate(1112 252) scale(.64)">
   <g class="a-float" style="animation-delay:-0.8s">
     <!-- Alas de la Abeja Grande -->
     <use href="#k-abeja-ala-atras" x="0" y="0" width="640" height="520"/>
@@ -350,16 +350,16 @@
 
 <!-- 7. Chispa volando justo adelante sosteniendo un pétalo luminoso de girasol como brújula dorada -->
 <g class="a-float" style="animation-delay:-1.3s">
-  <circle cx="1548" cy="392" r="68" fill="url(#k-honey-glow)" opacity=".8"/>
-  <use href="#k-chispa-viva" x="1484" y="346" width="84" height="84"/>
+  <circle cx="1588" cy="392" r="68" fill="url(#k-honey-glow)" opacity=".8"/>
+  <use href="#k-chispa-viva" x="1524" y="346" width="84" height="84"/>
   <!-- Pétalo brújula dorado brillante que Chispa sostiene hacia el horizonte turquesa -->
-  <g transform="translate(1564 394) rotate(10)">
+  <g transform="translate(1604 394) rotate(10)">
     <ellipse cx="14" cy="0" rx="22" ry="14" fill="url(#s20b-petalglow)"/>
     <path d="M-4 0 C6 -8 24 -7 34 0 C24 7 6 8 -4 0Z" fill="#ffe066" stroke="#b87c18" stroke-width="1.6"/>
     <path d="M0 0 L28 0" stroke="#fff8d6" stroke-width="1.8" stroke-linecap="round"/>
   </g>
   <!-- Manita/patita de Chispa sosteniendo la base del pétalo -->
-  <circle cx="1556" cy="395" r="4" fill="#f5b841" stroke="#5b3a2a" stroke-width="1.6"/>
+  <circle cx="1596" cy="395" r="4" fill="#f5b841" stroke="#5b3a2a" stroke-width="1.6"/>
 </g>
 
 <rect width="2000" height="1000" filter="url(#k-paper)" style="mix-blend-mode:multiply" pointer-events="none"/>

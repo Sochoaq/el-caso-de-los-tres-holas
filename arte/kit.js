@@ -146,8 +146,10 @@
   lin('k-dress-mar', [[0, '#342a32'], [1, '#1a1419']], 1, .4);
   lin('k-pants-ale', [[0, '#e2cfae'], [1, '#c8b08a']], 1, 0);
   lin('k-wing', [[0, '#e9fbf5', .85], [.5, '#c9f2e6', .6], [1, '#9fe0cf', .45]], 1, 1);
-  lin('k-wing-big', [[0, '#ecfcf6', .8], [.55, '#bfeee2', .55], [1, '#8fd9c6', .4]], 1, 1);
-  rad('k-bee-face', [[0, '#8a5a36'], [.7, '#6b4226'], [1, '#55331c']], .42, .38, .7);
+  lin('k-wing-big', [[0, '#c9f2ef', .86], [.55, '#a7e4e0', .72], [1, '#86d4d0', .58]], 1, 1);
+  lin('k-bee-gold', [[0, '#f5bf2e'], [.55, '#e8a81c'], [1, '#c98512']]);
+  lin('k-bee-brown', [[0, '#7c5330'], [.55, '#694426'], [1, '#52331a']]);
+  rad('k-bee-face', [[0, '#835834'], [.65, '#6c4627'], [1, '#53341b']], .38, .34, .72);
   lin('k-petal', [[0, '#ffe07a'], [.6, '#f7c631'], [1, '#e9a722']]);
   lin('k-petal-back', [[0, '#e9b02c'], [1, '#c98a1c']]);
   rad('k-disc', [[0, '#8a5a30'], [.5, '#6b4226'], [.85, '#4a2c18'], [1, '#3a2212']], .45, .42, .6);
@@ -903,93 +905,102 @@
   })();
 
   /* ---------- La Abeja Grande, de perfil mirando a la DERECHA (marco 640×520) ----------
+     Diseño unificado ("abita"): contorno suave de cuento, ámbar dorado (#k-bee-gold),
+     café cacao cálido (#k-bee-brown), ojos grandes brillantes sin rubor y antenas lisas.
      Lomo (asientos): de x≈170 a x≈350 en y≈248. Jinete trasero ~ (215,250), delantero ~ (300,246). */
   (function () {
-    seed = 42;
-    var C1 = '#e8a830', C2 = '#4a2e1a';
-    var wingPath = function (rx, ry, tx, ty, w) { // raíz (rx,ry) → punta (tx,ty)
+    var BINK = '#3b2516';
+    var wingPath = function (rx, ry, tx, ty, w) { // raíz (rx,ry) → punta redondeada (tx,ty)
       var dx = tx - rx, dy = ty - ry, L = Math.sqrt(dx * dx + dy * dy), nx = -dy / L, ny = dx / L;
-      var c1 = [rx + dx * .25 + nx * w, ry + dy * .25 + ny * w], c2 = [rx + dx * .95 + nx * w * .9, ry + dy * .95 + ny * w * .9];
-      var c3 = [rx + dx * 1.05 - nx * w * .55, ry + dy * 1.05 - ny * w * .55], c4 = [rx + dx * .3 - nx * w * .5, ry + dy * .3 - ny * w * .5];
+      var c1 = [rx + dx * .26 + nx * w, ry + dy * .26 + ny * w], c2 = [rx + dx * .96 + nx * w * .92, ry + dy * .96 + ny * w * .92];
+      var c3 = [rx + dx * 1.06 - nx * w * .62, ry + dy * 1.06 - ny * w * .62], c4 = [rx + dx * .32 - nx * w * .52, ry + dy * .32 - ny * w * .52];
       var d = 'M' + rx + ' ' + ry + ' C' + r(c1[0]) + ' ' + r(c1[1]) + ' ' + r(c2[0]) + ' ' + r(c2[1]) + ' ' + tx + ' ' + ty + ' C' + r(c3[0]) + ' ' + r(c3[1]) + ' ' + r(c4[0]) + ' ' + r(c4[1]) + ' ' + rx + ' ' + ry + 'Z';
-      var vein = 'M' + rx + ' ' + ry + ' Q' + r(rx + dx * .5 + nx * w * .2) + ' ' + r(ry + dy * .5 + ny * w * .2) + ' ' + r(rx + dx * .92) + ' ' + r(ry + dy * .92) +
-        ' M' + r(rx + dx * .45) + ' ' + r(ry + dy * .45) + ' l' + r(nx * w * .55 + dx * .12) + ' ' + r(ny * w * .55 + dy * .12) +
-        ' M' + r(rx + dx * .6) + ' ' + r(ry + dy * .6) + ' l' + r(-nx * w * .4 + dx * .1) + ' ' + r(-ny * w * .4 + dy * .1);
-      return '<path d="' + d + '" fill="url(#k-wing-big)" stroke="#5fae98" stroke-width="2.6" stroke-linejoin="round"/>' +
-        '<path d="' + vein + '" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' +
-        '<path d="M' + r(rx + dx * .35 + nx * w * .45) + ' ' + r(ry + dy * .35 + ny * w * .45) + ' Q' + r(rx + dx * .6 + nx * w * .62) + ' ' + r(ry + dy * .6 + ny * w * .62) + ' ' + r(rx + dx * .82 + nx * w * .55) + ' ' + r(ry + dy * .82 + ny * w * .55) + '" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>';
+      var vein = 'M' + rx + ' ' + ry + ' Q' + r(rx + dx * .5 + nx * w * .18) + ' ' + r(ry + dy * .5 + ny * w * .18) + ' ' + r(rx + dx * .86) + ' ' + r(ry + dy * .86) +
+        ' M' + r(rx + dx * .46) + ' ' + r(ry + dy * .46) + ' l' + r(nx * w * .48 + dx * .1) + ' ' + r(ny * w * .48 + dy * .1);
+      return '<path d="' + d + '" fill="url(#k-wing-big)" stroke="#3b2d26" stroke-width="3.6" stroke-linejoin="round"/>' +
+        '<path d="' + vein + '" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".52"/>' +
+        '<path d="M' + r(rx + dx * .35 + nx * w * .45) + ' ' + r(ry + dy * .35 + ny * w * .45) + ' Q' + r(rx + dx * .6 + nx * w * .6) + ' ' + r(ry + dy * .6 + ny * w * .6) + ' ' + r(rx + dx * .82 + nx * w * .5) + ' ' + r(ry + dy * .82 + ny * w * .5) + '" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".38"/>';
     };
-    var wingBack = wingPath(296, 168, 96, -96, 92);
-    var wingFront = wingPath(332, 172, 470, -92, 84);
-    // cuerpo
-    defs.push('<clipPath id="k-abeja-clip"><ellipse cx="250" cy="255" rx="200" ry="122"/></clipPath>');
-    var bodyFuzz = fuzz(250, 255, 201, 123, 64, 4);
-    var body = '<path d="' + bodyFuzz + '" fill="' + C1 + '" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+    var wingBack = wingPath(296, 168, 96, -96, 94);
+    var wingFront = wingPath(332, 172, 470, -92, 86);
+    var stinger = '<path d="M82 328 C64 342 54 358 56 368 C68 368 88 358 106 342 Z" fill="url(#k-bee-brown)" stroke="' + BINK + '" stroke-width="4.2" stroke-linejoin="round"/>';
+    // cuerpo liso y regordete con dos franjas café cacao
+    defs.push('<clipPath id="k-abeja-clip"><ellipse cx="256" cy="256" rx="198" ry="122"/></clipPath>');
+    var body = '<ellipse cx="256" cy="256" rx="198" ry="122" fill="url(#k-bee-gold)"/>' +
       '<g clip-path="url(#k-abeja-clip)">' +
-        '<path d="M88 120 C70 190 70 320 92 400 L150 400 C128 320 128 190 146 120Z" fill="' + C2 + '"/>' +
-        '<path d="M206 110 C186 190 186 320 206 400 L270 400 C250 320 250 190 270 110Z" fill="' + C2 + '"/>' +
-        '<ellipse cx="250" cy="350" rx="230" ry="60" fill="#8a5a1e" opacity=".45" filter="url(#k-blur8)"/>' +
-        '<ellipse cx="230" cy="160" rx="150" ry="30" fill="#ffe6a0" opacity=".32" filter="url(#k-blur8)"/>' +
+        '<path d="M104 120 C76 196 76 316 110 396 L168 396 C134 316 134 196 160 120 Z" fill="url(#k-bee-brown)"/>' +
+        '<path d="M232 118 C202 198 202 316 236 396 L354 396 C322 316 322 198 352 118 Z" fill="url(#k-bee-brown)"/>' +
+        '<ellipse cx="250" cy="362" rx="220" ry="52" fill="#4f2d14" opacity=".36" filter="url(#k-blur8)"/>' +
+        '<ellipse cx="228" cy="152" rx="145" ry="26" fill="#ffe794" opacity=".32" filter="url(#k-blur8)"/>' +
       '</g>' +
-      furStrokes(250, 255, 203, 125, 120, 9, '#c2861d', 2, .7) +
-      furStrokes(250, 255, 200, 122, 70, 8, '#ffd98a', 1.6, .6, Math.PI * 1.05, Math.PI * 1.95) +
-      '<path d="M48 258 l-26 6 l24 10Z" fill="' + C2 + '" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/>';
-    // patas
-    var leg = function (x, y, dx) {
-      return '<path d="M' + x + ' ' + y + ' C' + (x + dx * .3) + ' ' + (y + 40) + ' ' + (x + dx) + ' ' + (y + 34) + ' ' + (x + dx * 1.1) + ' ' + (y + 70) + '" fill="none" stroke="' + INK + '" stroke-width="15" stroke-linecap="round"/>' +
-        '<path d="M' + x + ' ' + y + ' C' + (x + dx * .3) + ' ' + (y + 40) + ' ' + (x + dx) + ' ' + (y + 34) + ' ' + (x + dx * 1.1) + ' ' + (y + 70) + '" fill="none" stroke="' + C2 + '" stroke-width="10" stroke-linecap="round"/>';
+      '<ellipse cx="256" cy="256" rx="198" ry="122" fill="none" stroke="' + BINK + '" stroke-width="4.6"/>';
+    // 6 patitas regordetas y curvas en café cacao (abiertas arriba en trazo para fundirse limpio con la panza)
+    var beeLeg = function (x, y, tx, ty, w, fill) {
+      var hw = w * .5, xL = x - hw, xR = x + hw;
+      var cy = y + (ty - y) * .56;
+      var cxL = xL + (tx - x) * .32 - 3, cxR = xR + (tx - x) * .18 + 14;
+      var openD = 'M' + r(xL) + ' ' + r(y) +
+        ' Q' + r(cxL) + ' ' + r(cy) + ' ' + r(tx - 5) + ' ' + r(ty - 3) +
+        ' Q' + r(tx + 1) + ' ' + r(ty + 6) + ' ' + r(tx + 7) + ' ' + r(ty - 2) +
+        ' Q' + r(cxR) + ' ' + r(cy) + ' ' + r(xR) + ' ' + r(y);
+      return '<path d="' + openD + 'Z" fill="' + fill + '"/>' +
+        '<path d="' + openD + '" fill="none" stroke="' + BINK + '" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>';
     };
-    var legsBack = leg(180, 340, -26) + leg(300, 350, 10);
-    var legsFront = leg(230, 352, -14) + leg(360, 345, 22);
-    // cabeza: collar peludo miel + cara café
-    var collar = '<path d="' + fuzz(468, 236, 116, 114, 40, 4.5) + '" fill="' + C1 + '" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/>' +
-      furStrokes(468, 236, 118, 116, 80, 9, '#c2861d', 2, .7) + furStrokes(468, 236, 112, 110, 40, 7, '#ffd98a', 1.6, .6, Math.PI * 1.1, Math.PI * 1.7);
-    var face = '<circle cx="478" cy="240" r="94" fill="url(#k-bee-face)" stroke="' + INK + '" stroke-width="3"/>' +
-      furStrokes(478, 240, 94, 94, 60, 6, '#4a2c18', 1.6, .5) +
-      cuteEye(442, 228, 17, 22) + cuteEye(522, 230, 15.5, 20.5) +
-      '<ellipse cx="420" cy="272" rx="18" ry="10" fill="url(#k-blush)"/><ellipse cx="540" cy="274" rx="15" ry="9" fill="url(#k-blush)"/>' +
-      '<path d="M454 280 Q482 304 512 280" fill="none" stroke="#2a170c" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<path d="M472 292 Q482 296 492 292" fill="none" stroke="#a06a44" stroke-width="2" stroke-linecap="round" opacity=".6"/>' +
-      '<ellipse cx="452" cy="182" rx="36" ry="16" fill="#a8774c" opacity=".45" filter="url(#k-blur4)"/>';
-    var antennae = '<path d="M444 150 C436 110 418 84 392 66 M500 148 C512 108 534 86 562 72" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>' +
-      '<path d="M444 150 C436 110 418 84 392 66 M500 148 C512 108 534 86 562 72" fill="none" stroke="' + C2 + '" stroke-width="6" stroke-linecap="round"/>' +
-      '<circle cx="390" cy="64" r="11" fill="' + C2 + '" stroke="' + INK + '" stroke-width="2.6"/><circle cx="564" cy="70" r="11" fill="' + C2 + '" stroke="' + INK + '" stroke-width="2.6"/>' +
-      '<circle cx="386" cy="60" r="3.4" fill="#fff" opacity=".7"/><circle cx="560" cy="66" r="3.4" fill="#fff" opacity=".7"/>';
-    var cuerpo = legsBack + body + legsFront + antennae + collar + face;
+    var legsBack = beeLeg(168, 344, 132, 408, 24, '#56361c') +
+      beeLeg(268, 354, 236, 414, 25, '#56361c') +
+      beeLeg(366, 344, 334, 408, 25, '#56361c');
+    var legsFront = beeLeg(210, 326, 174, 412, 27, 'url(#k-bee-brown)') +
+      beeLeg(314, 330, 282, 415, 29, 'url(#k-bee-brown)') +
+      beeLeg(422, 326, 386, 410, 29, 'url(#k-bee-brown)');
+    // collar mullido dorado + carita café cacao 3/4 + ojos grandes brillantes + sonrisa dulce
+    var collar = '<ellipse cx="462" cy="240" rx="116" ry="114" fill="url(#k-bee-gold)" stroke="' + BINK + '" stroke-width="4.6"/>' +
+      '<ellipse cx="448" cy="148" rx="68" ry="18" fill="#ffe794" opacity=".28" filter="url(#k-blur4)"/>';
+    var beeEye = function (ex, ey, rx, ry, hx, hy, hrx, hry, hrot) {
+      return '<ellipse cx="' + ex + '" cy="' + ey + '" rx="' + rx + '" ry="' + ry + '" fill="#1e1510"/>' +
+        '<ellipse cx="' + hx + '" cy="' + hy + '" rx="' + hrx + '" ry="' + hry + '" fill="#ffffff" transform="rotate(' + hrot + ' ' + hx + ' ' + hy + ')"/>' +
+        '<circle cx="' + r(ex + rx * .32) + '" cy="' + r(ey + ry * .42) + '" r="' + r(rx * .16) + '" fill="#ffffff" opacity=".45"/>';
+    };
+    var face = '<ellipse cx="484" cy="242" rx="91" ry="96" fill="url(#k-bee-face)" stroke="' + BINK + '" stroke-width="4.2"/>' +
+      '<ellipse cx="470" cy="176" rx="44" ry="16" fill="#a87951" opacity=".32" filter="url(#k-blur4)"/>' +
+      beeEye(454, 232, 20, 28, 448, 220, 6.8, 8.5, -14) +
+      beeEye(538, 228, 14.5, 25, 534, 217, 5.2, 7.4, -12) +
+      '<path d="M474 282 Q504 303 530 280" fill="none" stroke="#3b2314" stroke-width="4.6" stroke-linecap="round"/>' +
+      '<path d="M494 298 Q504 303 514 298" fill="none" stroke="#452816" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>';
+    // antenas curvas ahusadas sin bolitas
+    var antennae = '<path d="M457 146 C446 106 436 74 422 57 Q426 51 432 56 C448 76 460 108 471 146 Z" fill="#4d3c32" stroke="#2d1e15" stroke-width="3.6" stroke-linejoin="round"/>' +
+      '<path d="M519 152 C538 118 558 92 584 79 Q590 80 589 87 C568 102 548 128 533 156 Z" fill="#4d3c32" stroke="#2d1e15" stroke-width="3.6" stroke-linejoin="round"/>';
+    var cuerpo = stinger + legsBack + body + legsFront + collar + face + antennae;
     var T = function (x) { return '<g transform="translate(0 100)">' + x + '</g>'; };
     sym('k-abeja-ala-atras', '0 0 640 520', T(wingBack));
     sym('k-abeja-ala-frente', '0 0 640 520', T(wingFront));
     sym('k-abeja-cuerpo', '0 0 640 520', T(cuerpo));
-    sym('k-abeja', '0 0 640 520', T(wingBack + cuerpo + wingFront));
+    sym('k-abeja', '0 0 640 520', T(wingBack + wingFront + cuerpo));
   })();
 
-  /* ---------- La Abeja Grande de frente (marco 520×480) ---------- */
+  /* ---------- La Abeja Grande de frente (marco 520×520, respaldo unificado) ---------- */
   (function () {
-    seed = 77;
-    var C1 = '#e8a830', C2 = '#4a2e1a';
+    var BINK = '#3b2516';
     var wing = function (flip) {
       return '<g transform="' + (flip ? 'translate(520 0) scale(-1 1)' : '') + '">' +
-        '<path d="M204 196 C150 90 40 -10 8 40 C-24 92 80 196 198 226Z" fill="url(#k-wing-big)" stroke="#5fae98" stroke-width="2.6" stroke-linejoin="round"/>' +
-        '<path d="M198 212 Q110 120 30 50 M130 140 l-50 -14 M140 156 l-40 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>' +
-        '<path d="M140 96 Q90 44 48 28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".4"/></g>';
+        '<path d="M204 196 C150 90 40 -10 8 40 C-24 92 80 196 198 226Z" fill="url(#k-wing-big)" stroke="#3b2d26" stroke-width="3.6" stroke-linejoin="round"/>' +
+        '<path d="M198 212 Q110 120 30 50 M130 140 l-50 -14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".52"/>' +
+        '<path d="M140 96 Q90 44 48 28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".38"/></g>';
     };
     defs.push('<clipPath id="k-abeja-front-clip"><ellipse cx="260" cy="330" rx="150" ry="120"/></clipPath>');
-    var body = '<path d="' + fuzz(260, 330, 150, 120, 50, 4) + '" fill="' + C1 + '" stroke="' + INK + '" stroke-width="3.2"/>' +
-      '<g clip-path="url(#k-abeja-front-clip)"><path d="M100 380 Q260 430 420 380 L420 420 Q260 470 100 420Z" fill="' + C2 + '"/><ellipse cx="260" cy="440" rx="170" ry="40" fill="#8a5a1e" opacity=".5" filter="url(#k-blur8)"/></g>' +
-      furStrokes(260, 330, 152, 122, 90, 9, '#c2861d', 2, .7);
-    var arms = '<path d="M170 380 C160 410 170 440 196 446 M350 380 C360 410 350 440 324 446" fill="none" stroke="' + INK + '" stroke-width="16" stroke-linecap="round"/>' +
-      '<path d="M170 380 C160 410 170 440 196 446 M350 380 C360 410 350 440 324 446" fill="none" stroke="' + C2 + '" stroke-width="11" stroke-linecap="round"/>';
-    var collar = '<path d="' + fuzz(260, 236, 124, 118, 42, 4.5) + '" fill="' + C1 + '" stroke="' + INK + '" stroke-width="3.2"/>' + furStrokes(260, 236, 126, 120, 84, 9, '#c2861d', 2, .7) + furStrokes(260, 236, 120, 114, 40, 7, '#ffd98a', 1.6, .6, Math.PI * 1.1, Math.PI * 1.9);
-    var face = '<circle cx="260" cy="244" r="100" fill="url(#k-bee-face)" stroke="' + INK + '" stroke-width="3"/>' + furStrokes(260, 244, 100, 100, 64, 6, '#4a2c18', 1.6, .5) +
-      cuteEye(222, 232, 18, 23) + cuteEye(298, 232, 18, 23) +
-      '<ellipse cx="196" cy="278" rx="19" ry="10" fill="url(#k-blush)"/><ellipse cx="324" cy="278" rx="19" ry="10" fill="url(#k-blush)"/>' +
-      '<path d="M232 286 Q260 310 288 286" fill="none" stroke="#2a170c" stroke-width="4.5" stroke-linecap="round"/>' +
-      '<ellipse cx="236" cy="184" rx="40" ry="16" fill="#a8774c" opacity=".45" filter="url(#k-blur4)"/>';
-    var antennae = '<path d="M222 148 C212 100 190 70 160 54 M298 148 C308 100 330 70 360 54" fill="none" stroke="' + INK + '" stroke-width="10" stroke-linecap="round"/>' +
-      '<path d="M222 148 C212 100 190 70 160 54 M298 148 C308 100 330 70 360 54" fill="none" stroke="' + C2 + '" stroke-width="6" stroke-linecap="round"/>' +
-      '<circle cx="158" cy="52" r="11" fill="' + C2 + '" stroke="' + INK + '" stroke-width="2.6"/><circle cx="362" cy="52" r="11" fill="' + C2 + '" stroke="' + INK + '" stroke-width="2.6"/>' +
-      '<circle cx="154" cy="48" r="3.4" fill="#fff" opacity=".7"/><circle cx="358" cy="48" r="3.4" fill="#fff" opacity=".7"/>';
-    sym('k-abeja-front', '0 0 520 520', '<g transform="translate(0 40)">' + wing(false) + wing(true) + body + arms + antennae + collar + face + '</g>');
+    var body = '<ellipse cx="260" cy="330" rx="150" ry="120" fill="url(#k-bee-gold)"/>' +
+      '<g clip-path="url(#k-abeja-front-clip)"><path d="M100 380 Q260 430 420 380 L420 420 Q260 470 100 420Z" fill="url(#k-bee-brown)"/><ellipse cx="260" cy="440" rx="170" ry="40" fill="#4f2d14" opacity=".36" filter="url(#k-blur8)"/></g>' +
+      '<ellipse cx="260" cy="330" rx="150" ry="120" fill="none" stroke="' + BINK + '" stroke-width="4.6"/>';
+    var arms = '<path d="M170 380 C160 410 170 440 196 446 M350 380 C360 410 350 440 324 446" fill="none" stroke="' + BINK + '" stroke-width="18" stroke-linecap="round"/>' +
+      '<path d="M170 380 C160 410 170 440 196 446 M350 380 C360 410 350 440 324 446" fill="none" stroke="#694426" stroke-width="11" stroke-linecap="round"/>';
+    var collar = '<ellipse cx="260" cy="236" rx="122" ry="116" fill="url(#k-bee-gold)" stroke="' + BINK + '" stroke-width="4.6"/>';
+    var face = '<ellipse cx="260" cy="244" rx="98" ry="98" fill="url(#k-bee-face)" stroke="' + BINK + '" stroke-width="4.2"/>' +
+      '<ellipse cx="242" cy="180" rx="42" ry="16" fill="#a87951" opacity=".32" filter="url(#k-blur4)"/>' +
+      '<ellipse cx="222" cy="232" rx="18" ry="26" fill="#1e1510"/><ellipse cx="216" cy="221" rx="6.4" ry="8" fill="#fff" transform="rotate(-12 216 221)"/><circle cx="228" cy="243" r="2.8" fill="#fff" opacity=".45"/>' +
+      '<ellipse cx="298" cy="232" rx="18" ry="26" fill="#1e1510"/><ellipse cx="292" cy="221" rx="6.4" ry="8" fill="#fff" transform="rotate(-12 292 221)"/><circle cx="304" cy="243" r="2.8" fill="#fff" opacity=".45"/>' +
+      '<path d="M234 284 Q260 305 286 284" fill="none" stroke="#3b2314" stroke-width="4.6" stroke-linecap="round"/>';
+    var antennae = '<path d="M216 146 C204 102 186 72 162 56 Q167 51 173 56 C194 74 214 106 229 148 Z" fill="#4d3c32" stroke="#2d1e15" stroke-width="3.6" stroke-linejoin="round"/>' +
+      '<path d="M291 148 C306 106 326 74 347 56 Q353 51 358 56 C334 72 316 102 304 146 Z" fill="#4d3c32" stroke="#2d1e15" stroke-width="3.6" stroke-linejoin="round"/>';
+    sym('k-abeja-front', '0 0 520 520', '<g transform="translate(0 40)">' + wing(false) + wing(true) + body + arms + collar + face + antennae + '</g>');
   })();
   /* ---------- La pareja montada en la Abeja Grande (marco 640×520, mismo que k-abeja) ----------
      Orden: alas → cuerpo de la abeja → Mar (detrás) → Alejandro (delante). Jinetes a escala .56 (Mar en translate(162 36), Alejandro en translate(250 32)). */

@@ -258,12 +258,12 @@
   var couple = '<g transform="translate(' + MXo + ' ' + MYo + ') scale(' + MS + ')" filter="url(#k-fig)">' + m + '</g>' +
     '<g transform="translate(' + AXo + ' ' + AYo + ') scale(' + AS + ')" filter="url(#k-fig)">' + a + '</g>' +
     '<g filter="url(#k-fig)">' + carriers + '</g>';
-  o += '<g class="a-float"><g transform="translate(1250 400) scale(1.12) translate(-1250 -400)">' + couple + '</g></g>';
+  o += '<g transform="translate(80 0)"><g class="a-float"><g transform="translate(1250 400) scale(1.12) translate(-1250 -400)">' + couple + '</g></g></g>';
   // chispas de alegría alrededor
   o += '<g filter="url(#k-glow)">' +
-    '<use href="#k-destello" x="1240" y="420" width="26" height="26" class="a-twinkle"/>' +
-    '<use href="#k-destello" x="1460" y="560" width="22" height="22" class="a-twinkle" style="animation-delay:-1.1s"/>' +
-    '<use href="#k-destello" x="1120" y="260" width="20" height="20" class="a-twinkle" style="animation-delay:-2.2s"/></g>';
+    '<use href="#k-destello" x="1320" y="420" width="26" height="26" class="a-twinkle"/>' +
+    '<use href="#k-destello" x="1540" y="560" width="22" height="22" class="a-twinkle" style="animation-delay:-1.1s"/>' +
+    '<use href="#k-destello" x="1200" y="260" width="20" height="20" class="a-twinkle" style="animation-delay:-2.2s"/></g>';
 
   /* ---------------- 5. ETALONAJE + PAPEL ---------------- */
   o += '<rect width="2000" height="1000" fill="url(#s0910-grade)" style="mix-blend-mode:multiply" opacity=".45" pointer-events="none"/>';
