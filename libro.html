@@ -1562,10 +1562,6 @@ function ui(){
   $('#openhint').classList.toggle('gone', pos !== 0);
   dedBtn.hidden = v !== V_TEAMO;
   if (indexDlg.open) syncIndexActive();
-  try {
-    const h = v != null ? '#' + v : pos === 1 ? '#guardas' : ' ';
-    history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h);
-  } catch (e) {}
 }
 
 function burstChispa(){
@@ -1876,18 +1872,14 @@ function encontrarComa(cm){
 // BOOK.forEach(v => probe(v.img));
 buildPrint();
 (function start(){
-  const h = decodeURIComponent((location.hash || '').slice(1));
-  const n = parseInt(h, 10);
-  let key = 'cover';
-  if (h === 'guardas') key = 'guardas';
-  else if (!isNaN(n)) key = Math.max(0, Math.min(BOOK.length - 1, n));
-  if (key !== 'cover') opened = true;
-  render(measure(), key);
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  render(measure(), 'cover');
 })();
-addEventListener('hashchange', () => {
-  const h = location.hash.slice(1), n = parseInt(h, 10);
-  opened = true;
-  if (h === 'guardas') go(1); else if (!isNaN(n)) go(posOfView(Math.max(0, Math.min(BOOK.length - 1, n))));
+addEventListener('pageshow', e => {
+  if (e.persisted){
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    if (pos !== 0){ opened = false; pos = 0; lastFrac = null; layout(); }
+  }
 });
 
 /* ---------- controles ---------- */
