@@ -179,6 +179,12 @@ button{font:inherit}
 .v-p19b-graduacion-familia.side-L .layer{gap:1.15cqw}
 .v-p19b-graduacion-familia.side-L .txt{font-size:2.82cqw;line-height:1.25}
 .v-p19b-graduacion-familia.side-R .txt{font-size:2.95cqw;line-height:1.27}
+.v-p19c-tu-grado.side-L .layer{gap:1.1cqw}
+.v-p19c-tu-grado.side-L .txt{font-size:2.85cqw;line-height:1.27}
+.v-p19c-tu-grado.side-R .txt{font-size:2.85cqw;line-height:1.28}
+.v-p19d-dani-brandon.side-L .layer{gap:1.1cqw}
+.v-p19d-dani-brandon.side-L .txt{font-size:2.9cqw;line-height:1.28}
+.v-p19d-dani-brandon.side-R .txt{font-size:2.9cqw;line-height:1.28}
 .v-p19-20.side-R .txt{font-size:3.15cqw;line-height:1.28}
 .v-p19-20.side-R .nota{font-size:3.55cqw;padding:1cqw 1.9cqw}
 .v-p21-22.side-R .big{font-size:4.95cqw}
@@ -429,7 +435,7 @@ button:focus-visible,.rb-dot:focus-visible,.rb-chispa:focus-visible{outline:2px 
 .mode-page .openhint{bottom:calc(112px + env(safe-area-inset-bottom))}
 @keyframes breathe{0%,100%{opacity:.78}50%{opacity:1}}
 
-/* botón flotante de dedicatoria (página 41) */
+/* botón flotante de dedicatoria (página final "Te amo") */
 .ded-fab{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;height:36px;padding:0 15px 0 12px;border-radius:99px;border:1px solid rgba(255,224,162,.55);background:rgba(30,18,10,.82);color:#fff3d9;font:600 13px/1 Fredoka,sans-serif;letter-spacing:.03em;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.42);backdrop-filter:blur(8px);transition:opacity .45s,transform .2s,background .2s,border-color .2s}
 .ded-fab:hover{background:rgba(58,36,20,.92);border-color:#f7c85a;transform:translateX(-50%) translateY(-1px)}
 .ded-fab[hidden]{display:none}
@@ -515,7 +521,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
   .desk-motes{display:none!important}
 }
 
-/* ---------- impresión: 50 hojas de 21 × 21 cm (o interior en ?imprenta) ---------- */
+/* ---------- impresión: las páginas del libro en 21 × 21 cm (o interior en ?imprenta) ---------- */
 #print{display:none}
 /* la carta impresa: letras clave en miel oscura con punteado sutil, y la solución
    invertida 180° al pie, como en los libros de acertijos */
@@ -639,6 +645,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
 <script src="arte/escenas/p10b2-montanas-nubes.js" onerror="void 0"></script>
 <script src="arte/escenas/p10c-la-carta.js" onerror="void 0"></script>
 <script src="arte/escenas/p11-12.js" onerror="void 0"></script>
+<script src="arte/escenas/p11b-caso-nuevo.js" onerror="void 0"></script>
 <script src="arte/escenas/p12a-tame-paraiso.js" onerror="void 0"></script>
 <script src="arte/escenas/p13-14.js" onerror="void 0"></script>
 <script src="arte/escenas/p15-16.js" onerror="void 0"></script>
@@ -647,9 +654,10 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
 <script src="arte/escenas/p19-20.js" onerror="void 0"></script>
 <script src="arte/escenas/p19a-nadar-distancia.js" onerror="void 0"></script>
 <script src="arte/escenas/p19b-graduacion-familia.js" onerror="void 0"></script>
+<script src="arte/escenas/p19c-tu-grado.js" onerror="void 0"></script>
+<script src="arte/escenas/p19d-dani-brandon.js" onerror="void 0"></script>
 <script src="arte/escenas/p20b-travesia.js" onerror="void 0"></script>
 <script src="arte/escenas/p21-22.js" onerror="void 0"></script>
-<script src="arte/escenas/p11b-caso-nuevo.js" onerror="void 0"></script>
 <script src="arte/escenas/p23-te-amo.js" onerror="void 0"></script>
 <script src="arte/escenas/p24-contraportada.js" onerror="void 0"></script>
 </head>
@@ -780,7 +788,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
 <dialog id="pdfdlg" aria-labelledby="pdft">
   <form method="dialog" class="dlg">
     <h2 id="pdft">Guardar el libro en PDF</h2>
-    <p>Se abre la ventana de impresión con las 50 páginas (portada, guardas de flores, historia y contratapa), cada una de 21 × 21 cm.</p>
+    <p>Se abre la ventana de impresión con las 54 páginas (portada, guardas de flores, historia y contratapa), cada una de 21 × 21 cm.</p>
     <ol>
       <li>En <b>Destino</b>, elige <b>Guardar como PDF</b>.</li>
       <li>En <b>Más opciones</b>, pon <b>Márgenes: Ninguno</b>.</li>
@@ -808,14 +816,14 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:drawerIn .28s c
   <div class="drw-foot">
     <button class="drw-dedbtn" id="indexded" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      Personalizar dedicatoria (pág. <span class="p-teamo">45</span>)
+      Personalizar dedicatoria (pág. <span class="p-teamo">49</span>)
     </button>
   </div>
 </dialog>
 
 <dialog id="deddlg" aria-labelledby="dedt">
   <form method="dialog" class="dlg" id="dedform">
-    <h2 id="dedt">Dedicatoria personal · pág. <span class="p-teamo">45</span></h2>
+    <h2 id="dedt">Dedicatoria personal · pág. <span class="p-teamo">49</span></h2>
     <p>Escribe unas palabras para Mar de Miel debajo de <i>«Te amo ♡»</i>. También aparecerán en el PDF de impresión.</p>
     <textarea class="ded-field" id="dedinput" rows="4" maxlength="220" placeholder="Por ejemplo: Gracias por este primer año lleno de luz, hogar y girasoles."></textarea>
     <div class="ded-meta">
@@ -954,7 +962,7 @@ const BOOK = [
 
   { type:'spread', img:'p11b-caso-nuevo', bg:'linear-gradient(110deg,#141736 0%,#2b2557 50%,#7a4f6e 100%)',
     magia:'La misma noche del sí: Chispa crece por etapas sobre los girasoles hasta volverse la Abeja Grande; ellos dos, de espaldas, la miran.',
-    L:{ pos:N.top, html:`${caso('Expediente nuevo', 'El caso que nunca quiero cerrar')}<div class="box"><p class="txt">Esa noche, el farolito de aquel tercer hola, lleno con la miel de todas nuestras pistas, empezó a crecer entre los girasoles hasta despertar a la Abeja Grande.</p></div>` },
+    L:{ pos:N.top, html:`${caso('Expediente nuevo', 'Primera página en blanco')}<div class="box"><p class="txt">Esa noche, el farolito de aquel tercer hola, lleno con la miel de todas nuestras pistas, empezó a crecer entre los girasoles hasta despertar a la Abeja Grande.</p></div>` },
     R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Entonces abrí mi libreta de detective en una página en blanco y escribí un caso nuevo, de esos que no se resuelven en una sola noche:</p></div><p class="nota">¿Cómo se ama a alguien un poco más cada día?</p>` } },
 
   { type:'spread', img:'p12a-tame-paraiso', bg:'linear-gradient(115deg,#fbd88b 0%,#8ecae6 42%,#243258 68%,#161c38 100%)',
@@ -990,22 +998,32 @@ const BOOK = [
 
   { type:'spread', img:'p19a-nadar-distancia', bg:'linear-gradient(115deg,#0d1b36 0%,#103b5c 48%,#132a4a 78%,#2c476b 100%)',
     magia:'Estilo Life of Pi: océano bioluminiscente nocturno donde Mar de Miel durante dos lunas le enseña a flotar y nadar sin miedo; la barquita en aguas oscuras unida al faro dorado del hogar y el farol disipando la nube del dengue hasta volver el sol.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 15', 'Dos lunas y un faro')}<div class="box"><p class="txt">Tú amas el agua y sueñas con las olas: durante dos lunas confié en tus manos mientras me enseñabas a nadar rumbo a un mar de siete colores, y cuando el trabajo me alejaba una semana, tu faro de miel guiaba mi barca.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">También llegaron días grises en que la tristeza se sentó a la mesa y te abracé junto a tus hermanitos Luciana y Juanfe. Anoté otra respuesta en mi libreta:</p></div><p class="nota">Amar también es sostenernos cuando la noche pesa.</p>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 15', 'Dos lunas y un faro')}<div class="box"><p class="txt">Tú amas el agua y sueñas con las olas. Durante dos lunas confié en tus manos mientras me enseñabas a nadar rumbo a un mar de siete colores; cuando el trabajo me alejaba una semana, tu faro de miel guiaba mi barca.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">También llegaron días grises en que la tristeza se sentó a la mesa y te abracé junto a tus hermanitos Luciana y Juanfe. Y allí quedó escrita otra verdad:</p></div><p class="nota">Amar también es sostenernos cuando la noche pesa.</p>` } },
 
   { type:'spread', img:'p19b-graduacion-familia', bg:'linear-gradient(115deg,#ffe2b0 0%,#f7c67e 45%,#f5a962 78%,#d97b43 100%)',
-    magia:'Atardecer dorado festivo: graduación universitaria de Mar de Miel rodeada por el círculo luminoso de abuelitos, papás y sus tres hermanitos celebrando juntos como una constelación familiar.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 16', 'La constelación familiar')}<span class="date">Octubre de 2026</span><div class="box"><p class="txt">Llegó tu grado y la casa se llenó de los tuyos: tus abuelos vinieron desde Tame y tu tío desde Manizales. Entre disfraces de Halloween le regalaste una foto a cada hogar —abuelos, tío y papás con tus hermanos— para que <span style="white-space:nowrap">nunca<span class="coma-miel" data-palabra="mi">,</span></span> mi amor, se apague ese abrazo.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Mirarte con el birrete y el diploma en alto, rodeada de los tuyos y de las mujeres de tu casa —todas de inicial M—, me confirmó que tu alegría ya es parte de la <span style="white-space:nowrap">familia<span class="coma-miel" data-palabra="vida">,</span></span> vida mía, que hoy quiero construir contigo.</p></div>` } },
+    magia:'Atardecer dorado festivo: Halloween en familia rodeados de sus abuelitos de Tame, tío de Manizales, papás, sus hermanitos Luciana y Juanfe, y las mujeres de inicial M.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 16', 'Halloween en familia')}<span class="date">Octubre de 2026</span><div class="box"><p class="txt">En octubre la casa se llenó de los tuyos: tus abuelos vinieron desde Tame y tu tío desde Manizales. Entre disfraces de Halloween le regalaste una foto a cada hogar —abuelos, tío y papás con tus hermanos— para que <span style="white-space:nowrap">nunca<span class="coma-miel" data-palabra="mi">,</span></span> mi amor, se apague ese calor.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Verte reír aquel atardecer, rodeada de tu gente y de todas las mujeres que llevan la M en su nombre, me confirmó que tu alegría ya late en lo que hoy quiero construir contigo.</p></div>` } },
+
+  { type:'spread', img:'p19c-tu-grado', bg:'linear-gradient(115deg,#f6efe2 0%,#e5d5bc 48%,#221723 55%,#14101a 100%)',
+    magia:'Izquierda: retrato familiar de graduación frente a la Universidad Nacional con tu vestido rojo largo, tu diploma y todos los tuyos reunidos. Derecha: noche de celebración con vestido rojo, traje y corbata roja, globos, cortinas y girasoles.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 17', 'Tu graduación')}<span class="date">Universidad Nacional · 2026</span><div class="box"><p class="txt">Llegó el día que tanto soñaste: con tu vestido rojo y tu diploma de Ingeniera Industrial en las manos, brillaste junto a todos los que te aman.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">No sabes lo orgulloso que estoy de ti: estrecharte así tras tanto esfuerzo me dio la certeza de que contigo quiero celebrar cada <span style="white-space:nowrap">triunfo<span class="coma-miel" data-palabra="vida">,</span></span> vida mía, de los que nos esperan.</p></div>` } },
+
+  { type:'spread', img:'p19d-dani-brandon', bg:'linear-gradient(115deg,#17203a 0%,#28395d 48%,#2b4a35 100%)',
+    magia:'Atardecer en el césped universitario bajo guirnaldas de luces: Dani, Mar de Miel y Brandon, unidos por un hilo de detective hasta Alejandro y la pista de que Brandon resultó ser su primo en segundo grado.',
+    L:{ pos:N.top, html:`${caso('Caso n.º 18', 'Tus cómplices de siempre')}<span class="date">Cómplices · Dani y Brandon</span><div class="box"><p class="txt">Y en ese mismo campus, bajo guirnaldas de luces, te acompañan Dani y Brandon: tus mejores amigos, refugio fiel y apoyo de tantos días.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">Y el giro más inesperado de todo el expediente: sin imaginarlo siquiera, al llegar a tu vida descubrí que Brandon era mi primo en segundo grado. Hasta la sangre escondía hilos secretos para acercarnos.</p></div>` } },
 
   { type:'spread', img:'p20b-travesia', bg:'linear-gradient(115deg,#1b1f3b 0%,#2e2a5c 58%,#0fa3b1 100%)',
     magia:'Constelaciones hechas de las pistas del año: farolito, murciélago, sombrero de bruja, una coma dorada, girasol, sillón y casita; una pequeña en forma de tren nocturno.',
-    L:{ pos:N.top, html:`${caso('Caso n.º 17', 'La travesía de estrellas')}<div class="box"><p class="txt">Al llegar nuestro primer año hicimos las maletas para cumplir al fin ese anhelo: llevarte al agua que tanto amas.</p></div>` },
-    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">La Abeja Grande nos llevó entre constelaciones hechas de nuestras <span style="white-space:nowrap">pistas<span class="coma-miel" data-palabra="por">,</span></span> por encima de las nubes, rumbo a aguas color turquesa.</p></div>` } },
+    L:{ pos:N.top, html:`${caso('Caso n.º 19', 'La travesía de estrellas')}<div class="box"><p class="txt">Al llegar nuestro primer año, hicimos las maletas para cumplir al fin ese anhelo: regalarte la inmensidad del mar.</p></div>` },
+    R:{ pos:N.bottom, html:`<div class="box"><p class="txt">La Abeja Grande nos alzó entre constelaciones hechas de nuestras <span style="white-space:nowrap">pistas<span class="coma-miel" data-palabra="por">,</span></span> por encima de las nubes, rumbo a costas color turquesa.</p></div>` } },
 
   { type:'spread', img:'p21-22', bg:'linear-gradient(180deg,#ff9f68 0%,#f5b841 30%,#0fa3b1 62%,#0b6f7c 100%)',
     magia:'En la arena, sus huellas dibujan un signo de interrogación que la espuma convierte en corazón; el sendero dorado de Chispa es el último hilo de la pista.',
-    L:{ pos:N.top, html:`${caso('Caso abierto', 'San Andrés')}<span class="date">6 de diciembre de 2026</span><div class="box"><p class="txt">Un año después de aquel campo de girasoles, la Abeja Grande nos dejó frente al mar. Todas las pistas conducían aquí.</p></div>` },
+    L:{ pos:N.top, html:`${caso('Caso abierto', 'San Andrés')}<span class="date">6 de diciembre de 2026</span><div class="box"><p class="txt">Un año después de aquel campo de girasoles, la Abeja Grande nos dejó junto al mar. Todas las pistas conducían aquí.</p></div>` },
     R:{ pos:N.bottom, html:`<span class="sello">Caso abierto</span><div class="box"><p class="big" style="font-size:5.4cqw">Aquí, donde el Mar y la Miel se <span style="white-space:nowrap">encuentran<span class="coma-miel" data-palabra="siempre?">,</span></span> siempre seremos tú y yo frente al horizonte.</p></div>` } },
 
   { type:'single', img:'p23-te-amo', bg:'linear-gradient(170deg,#fffaf0 0%,#bdeef7 100%)',
@@ -1020,7 +1038,7 @@ const BOOK = [
 /* Página final "Te amo" (P_TEAMO): unas palabras tuyas para ella, debajo del "Te amo".
    Devuelve '' si prefieres dejarla solo con el "Te amo" y tu firma. */
 function dedicatoria(){
-  return '<p class="txt ded-personal">Hoy, frente al mar de San Andrés, celebro contigo<br>este primer año y el hogar que ya somos en cada detalle.<br>Eres el amor que quiero y mi lugar favorito en el mundo.</p>';
+  return '<p class="txt ded-personal">Hoy, ante el mar de San Andrés, celebro contigo<br>este primer año y el hogar que ya somos en cada detalle.<br>Eres el amor que quiero y mi lugar favorito en el mundo.</p>';
 }
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1034,7 +1052,7 @@ function dedicatoriaHtml(){
   return dedicatoria();
 }
 function p23Html(){
-  return `<div class="box" style="text-align:center"><p class="txt cierre">Hay misterios que se resuelven una sola vez.<br>Tú eres el misterio que quiero resolver todos los días de mi vida.</p><p class="title" style="font-size:11cqw">Te amo ♡</p>${dedicatoriaHtml()}<p class="sign">Alejandro</p><p class="pd-sutil">P. D.: Como al final del arcoíris, aquí se esconde un tesoro:<br>sigue como migajas de pan la palabra tras cada pausa que brilla.</p></div>`;
+  return `<div class="box" style="text-align:center"><p class="txt cierre">Hay misterios que se resuelven una sola vez.<br>Tú eres el misterio que quiero resolver todos los días de mi vida.</p><p class="title" style="font-size:11cqw">Te amo ♡</p>${dedicatoriaHtml()}<p class="sign">Alejandro</p><p class="pd-sutil">P. D.: Como al final del arcoíris, aquí se esconde un tesoro:<br>sigue, como migajas de pan, la palabra tras cada pausa que brilla.</p></div>`;
 }
 
 /* =====================================================================
@@ -1062,6 +1080,8 @@ const ZONAS = {
   'p19-20':                  { L:[ 60,  50,  620, 420, 'claro',  'start'], R:[1380, 646, 1940, 932, 'claro',  'end'] },
   'p19a-nadar-distancia':    { L:[ 60,  50,  620, 390, 'oscuro', 'start'], R:[1380, 635, 1940, 920, 'oscuro', 'end'] },
   'p19b-graduacion-familia': { L:[ 60,  46,  620, 392, 'claro',  'start'], R:[1380, 660, 1940, 925, 'claro',  'end'] },
+  'p19c-tu-grado':           { L:[ 52,  48,  535, 315, 'claro',  'start'], R:[1425, 660, 1945, 905, 'oscuro', 'end'] },
+  'p19d-dani-brandon':       { L:[ 55,  48,  635, 325, 'oscuro', 'start'], R:[1365, 625, 1945, 900, 'oscuro', 'end'] },
   'p20b-travesia':           { L:[ 60,  50,  620, 380, 'oscuro', 'start'], R:[1380, 640, 1940, 925, 'oscuro', 'end'] },
   'p21-22':                  { L:[ 60,  50,  620, 390, 'claro',  'start'], R:[1380, 700, 1940, 925, 'claro',  'end'] },
   'p11b-caso-nuevo':         { L:[ 60,  50,  620, 380, 'oscuro', 'start'], R:[1380, 600, 1940, 925, 'oscuro', 'end'] },
@@ -1082,7 +1102,7 @@ const ACTOS_IDS = [
   ['p00-la-flor',       'p00-la-flor',             'Prólogo · Antes del caso'],
   ['p03-04',            'p10b2-montanas-nubes',    'Acto I · Tres holas y una chispa'],
   ['p10c-la-carta',     'p11-12',                  'Acto II · La pista final y el sí'],
-  ['p11b-caso-nuevo',   'p19b-graduacion-familia', 'Acto III · El caso que nunca quiero cerrar'],
+  ['p11b-caso-nuevo',   'p19d-dani-brandon',       'Acto III · El caso que nunca quiero cerrar'],
   ['p20b-travesia',     'p21-22',                  'Acto IV · Caso abierto']
 ];
 
@@ -1271,7 +1291,7 @@ function backExt(){
 
 /* ---------- las hojas del libro en pantalla ----------
    Modo libro (pantalla ancha): cada hoja tiene frente (derecha) y dorso (izquierda).
-     0 tapa · 1 guarda · 2 pág.1/verso · 3 pág.2/pág.3 · … · 24 pág.44/pág.45 · 25 contratapa
+     0 tapa · 1 guarda · 2 pág.1/verso · 3 pág.2/pág.3 · … · 25 pág.48/pág.49 · 26 contratapa
      posición = hojas ya pasadas; la vista n del libro está en la posición n + 2.
    Modo página (celular en vertical): una hoja a la vez, las dobles en dos mitades. */
 function leavesFor(mode){
@@ -1633,7 +1653,7 @@ addEventListener('resize', () => {
   rT = setTimeout(() => { const m = measure(); if (m !== mode) render(m, currentKey()); else { lastFrac = null; layout(); } }, 140);
 });
 
-/* ---------- impresión: las 50 hojas en orden (o interior en ?imprenta) ---------- */
+/* ---------- impresión: las hojas del libro en orden (o interior en ?imprenta) ---------- */
 /* Modo imprenta (libro.html?imprenta): solo el interior, con 3 mm de sangrado,
    una página en blanco tras la portadilla para que las dobles (3|4, 5|6…) queden
    enfrentadas en papel, y relleno en blanco hasta múltiplo de 4. La tapa va aparte
@@ -1693,14 +1713,16 @@ const INDEX_ITEMS = [
   { id:'p11b-caso-nuevo', title:'Expediente nuevo', sub:'Nace la Abeja Grande' },
   { id:'p12a-tame-paraiso', title:'Nuestro Paraíso', sub:'Caso n.º 9 · Tame, Arauca' },
   { id:'p13-14', title:'El desierto de La Tatacoa', sub:'Caso n.º 10 · Estrellas y campamento' },
-  { id:'p15-16', title:"La ruta de los teatros y Storia D'Amore", sub:'Caso n.º 11 · 6 de junio de 2026' },
+  { id:'p15-16', title:"La ruta de los teatros y Storia D’Amore", sub:'Caso n.º 11 · 6 de junio de 2026' },
   { id:'p12b-pesca-frailejones', title:'Mis raíces en Pesca', sub:'Caso n.º 12 · Pesca, Boyacá' },
   { id:'p17-18', title:'El misterio del sillón', sub:'Caso n.º 13 · ¿Tu tres o mi tres?' },
   { id:'p19-20', title:'Chef y suchef', sub:'Caso n.º 14 · La libreta de detective' },
   { id:'p19a-nadar-distancia', title:'Dos lunas y un faro', sub:'Caso n.º 15 · Océano y distancia' },
-  { id:'p19b-graduacion-familia', title:'La constelación familiar', sub:'Caso n.º 16 · Tu graduación' },
+  { id:'p19b-graduacion-familia', title:'Halloween en familia', sub:'Caso n.º 16 · Casa llena de los tuyos' },
+  { id:'p19c-tu-grado', title:'Tu graduación', sub:'Caso n.º 17 · Ingeniera Industrial' },
+  { id:'p19d-dani-brandon', title:'Tus cómplices de siempre', sub:'Caso n.º 18 · Dani y Brandon' },
   { act:'Acto IV · Caso abierto' },
-  { id:'p20b-travesia', title:'La travesía de estrellas', sub:'Caso n.º 17 · Constelaciones de pistas' },
+  { id:'p20b-travesia', title:'La travesía de estrellas', sub:'Caso n.º 19 · Constelaciones de pistas' },
   { id:'p21-22', title:'Caso abierto · San Andrés', sub:'6 de diciembre de 2026' },
   { id:'p23-te-amo', title:'Te amo ♡', sub:'Un misterio para resolver todos los días' },
   { id:'p24-contraportada', title:'Contraportada', sub:'De tres holas a un hogar' }

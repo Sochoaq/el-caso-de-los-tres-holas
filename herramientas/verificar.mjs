@@ -58,7 +58,7 @@ const checks = await ev(`(async () => {
   out.temps = document.querySelectorAll('#print .is-temp').length;
   // navegar a cada vista y anotar dedBtn
   const dedViews = [];
-  for (let v = 0; v < BOOK.length; v++){ go(posOfView(v)); await new Promise(r => setTimeout(r, 30)); if (!dedBtn.hidden) dedViews.push(v + ':' + BOOK[v].img); }
+  for (let v = 0; v < BOOK.length; v++){ pos = posOfView(v); layout(); await new Promise(r => setTimeout(r, 15)); if (!dedBtn.hidden) dedViews.push(v + ':' + BOOK[v].img); }
   out.dedBtnVisibleOn = dedViews;
   out.label = document.querySelector('#label').textContent;
   // overflow de texto en hojas impresas
@@ -67,12 +67,22 @@ const checks = await ev(`(async () => {
   return out;
 })()`);
 console.log(JSON.stringify(checks, null, 1));
-const extra = await ev(`(async () => { const r = {}; for (const v of [20,21,22,23]){ pos = posOfView(v); layout(); r[v + ':' + BOOK[v].img] = dedBtn.hidden ? 'oculto' : 'VISIBLE'; } 
+const extra = await ev(`(async () => { const r = {}; for (const v of [V_TEAMO-3,V_TEAMO-2,V_TEAMO-1,V_TEAMO]){ pos = posOfView(v); layout(); r[v + ':' + BOOK[v].img] = dedBtn.hidden ? 'oculto' : 'VISIBLE'; } 
   pos = posOfView(VIEW_BY_ID['p10c-la-carta'].index); layout(); await new Promise(r=>setTimeout(r,300));
   const c = document.querySelector('#book .carta'); if (c){ revelar(c); await new Promise(r=>setTimeout(r,5000)); r.cartaRevelada = c.classList.contains('revelada') + ' ' + c.querySelector('.carta-aviso').textContent; }
   r.comasInDom = document.querySelectorAll('#print .coma-miel').length;
   return r; })()`);
 console.log(JSON.stringify(extra, null, 1));
 console.log('--- LOGS ---'); logs.filter(l=>!l.includes('/ilustraciones/')).forEach(l => console.log(l)); console.log('404 ilustraciones:', logs.filter(l=>l.startsWith('NETFAIL')&&l.includes('/ilustraciones/')).length);
+if (!reducedArg) {
+  await send('Page.navigate', { url: URL + '?imprenta' });
+  await sleep(3000);
+  const imp = await ev('({ imprentaSheets: document.querySelectorAll("#print .psheet").length })');
+  console.log(JSON.stringify(imp));
+  if (imp.imprentaSheets !== 52 || imp.imprentaSheets % 4 !== 0) {
+    console.error('ERROR: imprenta sheets =', imp.imprentaSheets);
+    process.exit(1);
+  }
+}
 ws.close(); ch.kill();
 process.exit(0);

@@ -1,7 +1,7 @@
-// arte/escenas/p19b-graduacion-familia.js — Vista 17 (Págs. 39–40 · Acto III)
-// Tema: Graduación de Mar de Miel (vestido celeste + birrete + diploma, SIN toga) celebrando con abrazo de Alejandro,
-// sus tres grupos familiares (abuelos de Tame, tío de Manizales, papás con Luciana y las mujeres M) con sus mini fotos
-// y Juanfe con su varita mágica bajo un atardecer dorado Ghibli.
+// arte/escenas/p19b-graduacion-familia.js — Págs. 39–40 · Acto III (Caso n.º 16 · Halloween en familia)
+// Tema: Octubre de 2026 — Halloween en familia con los disfraces reales de las fotos (abuelo de bombín, saco, chaleco y corbatín;
+// abuela con cárdigan rosa y flor en el moño; Mar de Miel con vestido celeste de capelina y Polaroid en mano; Alejandro de rojo)
+// junto al tío de Manizales, papás, las mujeres M, Luciana angelito y Juanfe mago bajo un atardecer dorado.
 (function () {
   'use strict';
   var KA = window.KIT_ARM;
@@ -45,9 +45,11 @@
     '<path d="M84 210 C96 203 108 202 120 205 C132 202 144 203 156 210 C168 216 174 228 172 246 C168 292 164 336 164 374 C140 383 100 383 76 374 C76 336 72 292 68 246 C66 228 72 216 84 210Z" fill="url(#s19b-red-shirt)" stroke="#5b3a2a" stroke-width="3.2" stroke-linejoin="round"/>' +
     '<path d="M102 206 Q120 228 138 206 Q120 218 102 206Z" fill="#9c231c" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M148 250 C152 292 152 332 156 372" fill="none" stroke="#8f1e18" stroke-width="10" stroke-linecap="round" opacity=".32"/>' +
-    // Tira sutil e integrada de morral café sobre su hombro izquierdo, rematando suave en el borde de la camiseta
+    // Tira de morral café con peluche café de su disfraz vikingo sobre el hombro izquierdo (fotos reales de Halloween)
     '<path d="M144 205 C154 242 158 296 156 375 C160 375 164 374 166 372 C169 300 165 242 155 208Z" fill="#9e744a" stroke="#5b3a2a" stroke-width="2.4" stroke-linejoin="round"/>' +
     '<path d="M150 250 L162 252 M152 300 L164 302" stroke="#6c4b2b" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M138 202 C152 214 168 232 172 260 C176 286 168 312 162 324 C150 308 144 268 136 226 Z" fill="#6b4b32" stroke="#422c1b" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M144 220 Q158 228 164 246 M148 256 Q162 266 166 284 M152 288 Q162 296 162 312" fill="none" stroke="#966c49" stroke-width="2.1" stroke-linecap="round"/>' +
     // Brazo izquierdo alzado celebrando (reloj plateado) con KIT_ARM
     KA.arm({
       who: 'ale',
@@ -78,23 +80,27 @@
     '<path d="M96 562 L117 562 L119 592 L80 592 C73 592 73 580 82 574 Z" fill="#fbf8f2" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>' +
     '<path d="M123 562 L144 562 L158 574 C167 580 167 592 160 592 L121 592 Z" fill="#fbf8f2" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>' +
     '<path d="M77 586 Q98 590 118 586 M122 586 Q142 590 163 586" fill="none" stroke="#cfc6b8" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path d="M84 576 L92 585 M91 575 L99 585 M156 576 L148 585 M149 575 L141 585" fill="none" stroke="#262026" stroke-width="2.6" stroke-linecap="round"/>' +
     // Cuello
     '<path d="M110 174 L130 174 L131 216 Q120 223 109 216Z" fill="#dfba9d" stroke="#5b3a2a" stroke-width="3"/>' +
-    // Vestido azul cielo (SIN toga): corpiño y falda acampanada con cintura marcada y pliegues
+    // Vestido azul cielo con capelina y cuello Peter Pan con botones (SIN toga ni birrete)
     '<path d="M88 212 C100 204 140 204 152 212 C162 222 158 264 150 304 C172 368 188 432 194 486 C162 500 78 500 46 486 C52 432 68 368 90 304 C82 264 78 222 88 212Z" fill="url(#s19b-sky-dress)" stroke="#5b3a2a" stroke-width="3.2" stroke-linejoin="round"/>' +
-    '<path d="M98 214 Q120 236 142 214" fill="none" stroke="#5493bc" stroke-width="2.2"/>' +
+    '<path d="M84 210 C68 224 58 256 54 282 Q120 296 186 282 C182 256 172 224 156 210 C142 204 98 204 84 210Z" fill="#a8d8f7" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>' +
+    '<path d="M104 206 L120 225 L94 233 C92 222 96 210 104 206Z M136 206 L120 225 L146 233 C148 222 144 210 136 206Z" fill="#8bc7ef" stroke="#5b3a2a" stroke-width="2.3" stroke-linejoin="round"/>' +
+    '<circle cx="120" cy="240" r="3.4" fill="#64a4cf" stroke="#5b3a2a" stroke-width="1.4"/>' +
+    '<circle cx="120" cy="257" r="3.4" fill="#64a4cf" stroke="#5b3a2a" stroke-width="1.4"/>' +
     '<path d="M89 304 Q120 315 151 304" fill="none" stroke="#5493bc" stroke-width="3" stroke-linecap="round"/>' +
     '<path d="M100 326 C92 384 82 438 74 490 M120 328 L120 494 M140 326 C148 384 158 438 166 490" fill="none" stroke="#64a4cf" stroke-width="2.1" stroke-linecap="round" opacity=".82"/>' +
     '<path d="M150 222 C154 252 150 280 144 300" fill="none" stroke="#c8ebff" stroke-width="3" stroke-linecap="round" opacity=".65"/>' +
-    // Brazo derecho de Mar alzando el diploma dorado con KIT_ARM (pulsera morada + manga celeste)
+    // Brazo derecho de Mar alzando alegremente su mano abierta saludando (limpio, sin objetos encima)
     KA.arm({
       who: 'mar',
       sh: [76, 232],
       el: [30, 178],
       wr: [22, 108],
-      pose: 'grip',
+      pose: 'open',
       thumb: 1,
-      handAng: -15,
+      handAng: -12,
       sleeve: true,
       sleeveFill: '#87c7f0',
       acc: 'pulsera',
@@ -102,22 +108,9 @@
     }) +
     '<g class="a-twinkle" style="animation-delay:-.3s"><use href="#k-destello" x="-22" y="42" width="24" height="24" opacity=".92"/></g>' +
     '<g class="a-twinkle" style="animation-delay:-1.2s"><use href="#k-estrella" x="62" y="34" width="20" height="20" opacity=".88"/></g>' +
-    // Cabeza 3/4 risa mirando cálidamente hacia Alejandro + birrete oscuro con borla dorada
+    // Cabeza 3/4 risa mirando cálidamente hacia Alejandro (cabello suelto con clip discreto, SIN birrete)
     '<g transform="rotate(4 120 192)"><use href="#k-mar-head-34-risa" width="240" height="280"/>' +
-      '<g transform="translate(116 44) rotate(-6)">' +
-        '<path d="M-38 10 L-34 -10 L34 -10 L38 10 Q0 19 -38 10Z" fill="#231c22" stroke="#5b3a2a" stroke-width="2.6"/>' +
-        '<polygon points="0,-31 66,-12 0,7 -66,-12" fill="#2d242b" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>' +
-        '<circle cx="0" cy="-12" r="4.5" fill="#f5b841" stroke="#5b3a2a" stroke-width="1.5"/>' +
-        '<path d="M0 -12 Q-38 -9 -48 22" fill="none" stroke="#f5b841" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<path d="M-54 20 L-42 20 L-40 36 L-56 36 Z" fill="#f7c631" stroke="#b87c18" stroke-width="1.5"/>' +
-      '</g>' +
-    '</g>' +
-    // Diploma enrollado crema/dorado con cinta roja nítido delante de su mano derecha alzada
-    '<g transform="translate(18 96) rotate(-28)">' +
-      '<rect x="-44" y="-11.5" width="88" height="23" rx="6" fill="url(#s19b-diploma)" stroke="#5b3a2a" stroke-width="2.6"/>' +
-      '<ellipse cx="42" cy="0" rx="5" ry="11.5" fill="#e6b038" stroke="#5b3a2a" stroke-width="2"/>' +
-      '<rect x="-8" y="-12.5" width="16" height="25" rx="2" fill="#d94238" stroke="#5b3a2a" stroke-width="2"/>' +
-      '<path d="M-3 11.5 L-13 32 L-2 26 M3 11.5 L13 32 L2 26" fill="#d94238" stroke="#5b3a2a" stroke-width="2" stroke-linejoin="round"/>' +
+      '<ellipse cx="118" cy="54" rx="11" ry="4.2" fill="#4f82b5" stroke="#5b3a2a" stroke-width="1.8" transform="rotate(-8 118 54)"/>' +
     '</g>' +
     // Brazo izquierdo de Mar rodeando con cariño la cintura/costado de Alejandro (moña negra + anillo floral + manga celeste)
     KA.arm({
@@ -243,10 +236,10 @@
 <g class="a-drift" style="animation-delay:-5s"><use href="#k-nube-atardecer" x="680" y="92" width="260" height="138" opacity=".62"/></g>
 <g class="a-drift" style="animation-delay:-22s"><use href="#k-nube-atardecer" x="1665" y="72" width="265" height="140" opacity=".58"/></g>
 
-<!-- Girasoles suaves en las orillas laterales -->
+<!-- Girasoles suaves en las orillas laterales (tallo derecho despejado encima de R y=660) -->
 <g opacity=".88">
   <use href="#k-girasol-planta" x="34" y="618" width="112" height="336"/>
-  <use href="#k-girasol-planta" x="1845" y="348" width="115" height="345"/>
+  <use href="#k-girasol-planta" x="1868" y="325" width="102" height="306"/>
 </g>
 
 <!-- 3. CONSTELACIÓN COMPARTIDA -->
@@ -285,7 +278,7 @@
 <!-- 4A. NÚCLEO 1 (ABUELOS DE TAME) + NÚCLEO 2 (TÍO DE MANIZALES) + NÚCLEO 3 (PAPÁ Y MUJERES M) -->
 <g id="s19b-family-back" filter="url(#k-fig)">
 
-  <!-- 1) Abuelo (desde Tame): sombrero negro ancho, estola rayada, mano derecha saludando, brazo izquierdo abrazando a la abuelita -->
+  <!-- 1) Mujer de sombrero ancho negro y bufanda rayada café/crema saludando (extremo izquierdo de foto grupal Halloween) -->
   <g transform="translate(218 548)">
     <!-- Piernas y zapatos aterrizados en y_local=+276 (y=824) -->
     <path d="M-23 144 L-5 144 L-7 262 L-25 262Z M5 144 L23 144 L25 262 L7 262Z" fill="#242026" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>
@@ -296,15 +289,14 @@
     <!-- Brazo derecho curvado saludando con ternura -->
     <path d="M-32 10 C-52 -4 -60 -24 -64 -44 C-65 -52 -52 -55 -48 -46 C-44 -28 -36 -14 -22 -4Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>
     <circle cx="-58" cy="-50" r="8" fill="#ebcab2" stroke="#5b3a2a" stroke-width="2.4"/>
-    <!-- Brazo izquierdo curvado hacia la espalda/hombro de la abuela -->
+    <!-- Brazo izquierdo hacia la espalda/hombro de la abuela -->
     <path d="M30 8 C52 22 68 46 72 70 C74 78 62 82 56 72 C52 52 40 32 24 22Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>
-    <!-- Abrigo oscuro con hombros suaves y pliegues -->
+    <!-- Abrigo negro con bufanda rayada -->
     <path d="M-34 6 C-38 -12 -22 -18 0 -18 C22 -18 38 -12 34 6 L46 168 C20 178 -20 178 -46 168Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M-24 -6 L-10 38 M24 -6 L10 38 M-16 80 L-22 158 M16 80 L22 158" stroke="#524654" stroke-width="2.1" stroke-linecap="round"/>
-    <!-- Bufanda / estola rayada -->
+    <path d="M-24 -6 L-12 42 M24 -6 L12 42 M-16 80 L-22 158 M16 80 L22 158" stroke="#524654" stroke-width="2.1" stroke-linecap="round"/>
     <path d="M-16 -12 L-30 134 L-10 136 L-2 -4 Z M4 -8 L16 132 L34 130 L20 -12 Z" fill="#e7caa0" stroke="#5b3a2a" stroke-width="2.2" stroke-linejoin="round"/>
     <path d="M-14 6 L-24 124 M-8 6 L-16 124 M10 6 L21 122 M16 6 L27 122" stroke="#7b4a2a" stroke-width="2.3" stroke-linecap="round"/>
-    <!-- Cuello, cabeza cálida con rubor y sombrero ancho -->
+    <!-- Rostro cálido sin gafas y sombrero negro de ala ancha -->
     <path d="M-10 -38 L10 -38 L11 -14 Q0 -8 -11 -14Z" fill="#ebcab2" stroke="#5b3a2a" stroke-width="2.6"/>
     <path d="M0 -92 C22 -92 32 -76 31 -58 C30 -40 16 -28 0 -28 C-16 -28 -30 -40 -31 -58 C-32 -76 -22 -92 0 -92Z" fill="#ebcab2" stroke="#5b3a2a" stroke-width="2.8"/>
     <use href="#s19b-eye" x="-11" y="-61" width="14" height="16"/><use href="#s19b-eye" x="11" y="-61" width="14" height="16"/>
@@ -403,30 +395,32 @@
     <path d="M-8 -45 Q0 -38 8 -45" fill="none" stroke="#5b3a2a" stroke-width="2.3" stroke-linecap="round"/>
   </g>
 
-  <!-- 5) Mujer M #2 (vestido negro fluido, diadema clara, manos juntas con ternura al frente) -->
+  <!-- 5) Hombre disfrazado con peluca negra hasta los hombros, cuello blanco, barbita sutil y puño en alto (extremo derecho de foto real) -->
   <g transform="translate(836 576)">
     <path d="M-20 142 L-5 142 L-6 200 L-20 200Z M5 142 L20 142 L20 200 L6 200Z" fill="#231f25" stroke="#5b3a2a" stroke-width="2.6"/>
     <path d="M-25 198 L-5 198 L-4 208 L-27 208 C-30 204 -29 199 -25 198Z" fill="#1c181e" stroke="#5b3a2a" stroke-width="2.2"/>
     <path d="M5 198 L25 198 C29 199 30 204 27 208 L4 208 Z" fill="#1c181e" stroke="#5b3a2a" stroke-width="2.2"/>
-    <!-- Vestido negro fluido con cintura suave y cuello blanco -->
-    <path d="M-36 4 C-32 -14 -16 -20 0 -20 C16 -20 32 -14 36 4 C32 32 30 56 36 80 L48 154 C18 162 -18 162 -48 154 L-36 80 C-30 56 -32 32 -36 4Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Brazo derecho alzado celebrando con puño en alto como en la foto -->
+    <path d="M-28 4 C-46 -22 -54 -56 -56 -88 C-58 -96 -44 -98 -42 -88 C-40 -58 -32 -28 -18 -6Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="2.8" stroke-linejoin="round"/>
+    <circle cx="-49" cy="-93" r="8.5" fill="#e5be9e" stroke="#5b3a2a" stroke-width="2.3"/>
+    <!-- Túnica/saco negro con cuello blanco -->
+    <path d="M-36 4 C-32 -14 -16 -20 0 -20 C16 -20 32 -14 36 4 L44 154 C18 162 -18 162 -44 154Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="3" stroke-linejoin="round"/>
     <path d="M-18 -18 L0 2 L18 -18 Z" fill="#faf5ec" stroke="#5b3a2a" stroke-width="2.2"/>
-    <path d="M-22 60 Q0 68 22 60 M-18 82 L-24 150 M18 82 L24 150" stroke="#483e4a" stroke-width="2.1" stroke-linecap="round"/>
-    <!-- Brazos suavemente unidos al frente -->
-    <path d="M-34 6 C-42 32 -32 54 -10 62 L-4 50 C-18 42 -24 28 -20 12Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M34 6 C42 32 32 54 10 62 L4 50 C18 42 24 28 20 12Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="56" rx="11" ry="7.5" fill="#e5be9e" stroke="#5b3a2a" stroke-width="2.2"/>
-    <!-- Melena natural y diadema clara -->
-    <path d="M-32 -66 C-38 -42 -38 -18 -30 -10 L30 -10 C38 -18 38 -42 32 -66 C26 -96 -26 -96 -32 -66Z" fill="#1b171b" stroke="#5b3a2a" stroke-width="2.6"/>
+    <path d="M-18 52 L-22 148 M18 52 L22 148" stroke="#483e4a" stroke-width="2.1" stroke-linecap="round"/>
+    <!-- Brazo izquierdo descansando -->
+    <path d="M34 6 C44 34 44 64 36 90 L24 86 C30 62 30 36 22 14Z" fill="url(#s19b-coat)" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="30" cy="92" r="7" fill="#e5be9e" stroke="#5b3a2a" stroke-width="2.2"/>
+    <!-- Peluca negra de disfraz hasta los hombros + bigote/barbita sutil -->
+    <path d="M-34 -64 C-40 -40 -40 -14 -30 -4 L30 -4 C40 -14 40 -40 34 -64 C28 -96 -28 -96 -34 -64Z" fill="#1b171b" stroke="#5b3a2a" stroke-width="2.6"/>
     <path d="M-10 -38 L10 -38 L11 -16 Q0 -10 -11 -16Z" fill="#e5be9e" stroke="#5b3a2a" stroke-width="2.4"/>
     <path d="M0 -86 C20 -86 28 -73 27 -56 C26 -39 14 -28 0 -28 C-14 -28 -26 -39 -27 -56 C-28 -73 -20 -86 0 -86Z" fill="#e5be9e" stroke="#5b3a2a" stroke-width="2.8"/>
-    <path d="M-27 -66 C-20 -88 20 -88 27 -66 C14 -80 -14 -80 -27 -66Z" fill="#1b171b"/>
-    <path d="M-24 -72 Q0 -90 24 -72" fill="none" stroke="#f7eed8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-27 -66 C-18 -86 18 -86 27 -66 C14 -76 2 -74 0 -66 C-2 -74 -14 -76 -27 -66Z" fill="#1b171b"/>
     <use href="#s19b-eye" x="-9" y="-59" width="14" height="16"/><use href="#s19b-eye" x="9" y="-59" width="14" height="16"/>
-    <path d="M-14 -69 Q-9 -72 -4 -69 M4 -69 Q9 -72 14 -69" fill="none" stroke="#2b1d16" stroke-width="2" stroke-linecap="round"/>
-    <ellipse cx="-15" cy="-50" rx="6" ry="3.5" fill="#f29b9b" opacity=".52"/>
-    <ellipse cx="15" cy="-50" rx="6" ry="3.5" fill="#f29b9b" opacity=".52"/>
-    <path d="M-7 -43 Q0 -37 7 -43" fill="none" stroke="#5b3a2a" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M-14 -69 Q-9 -72 -4 -69 M4 -69 Q9 -72 14 -69" fill="none" stroke="#2b1d16" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="-15" cy="-50" rx="5.5" ry="3.2" fill="#f29b9b" opacity=".42"/>
+    <ellipse cx="15" cy="-50" rx="5.5" ry="3.2" fill="#f29b9b" opacity=".42"/>
+    <path d="M-8 -45 Q0 -48 8 -45" fill="none" stroke="#3a2c26" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M-6 -41 Q0 -36 6 -41" fill="none" stroke="#5b3a2a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
 </g>
 
@@ -461,6 +455,15 @@
     <circle cx="0" cy="-97" r="14" fill="#635a60" stroke="#5b3a2a" stroke-width="2.6"/>
     <path d="M0 -94 C21 -94 29 -80 28 -62 C27 -45 14 -33 0 -33 C-14 -33 -27 -45 -28 -62 C-29 -80 -21 -94 0 -94Z" fill="#e6be9c" stroke="#5b3a2a" stroke-width="2.8"/>
     <path d="M-27 -72 C-27 -96 27 -96 27 -72 C16 -87 -16 -87 -27 -72Z" fill="#776d73" stroke="#5b3a2a" stroke-width="2.4"/>
+    <!-- Balaca / moño de florecitas rosadas y blancas visible encima del cabello (fotos 0 y 3) -->
+    <g>
+      <circle cx="-13" cy="-91" r="5" fill="#f9a8c8" stroke="#5b3a2a" stroke-width="1.4"/>
+      <circle cx="-4" cy="-93" r="4.8" fill="#fffaf4" stroke="#5b3a2a" stroke-width="1.4"/>
+      <circle cx="5" cy="-93" r="5" fill="#f9a8c8" stroke="#5b3a2a" stroke-width="1.4"/>
+      <circle cx="13" cy="-91" r="4.6" fill="#fffaf4" stroke="#5b3a2a" stroke-width="1.4"/>
+      <circle cx="-4" cy="-93" r="1.4" fill="#f7c631"/>
+      <circle cx="5" cy="-93" r="1.4" fill="#f7c631"/>
+    </g>
     <use href="#s19b-eye" x="-10" y="-65" width="14" height="16"/><use href="#s19b-eye" x="10" y="-65" width="14" height="16"/>
     <rect x="-21" y="-73" width="18" height="14" rx="4" fill="#ffffff" fill-opacity=".26" stroke="#9b7c86" stroke-width="2.1"/>
     <rect x="3" y="-73" width="18" height="14" rx="4" fill="#ffffff" fill-opacity=".26" stroke="#9b7c86" stroke-width="2.1"/>
@@ -595,14 +598,10 @@
   </g>
 </g>
 
-<!-- 6. CHISPA VOLANDO FELIZ SOBRE EL ABRAZO CON DIMINUTO BIRRETE DORADO -->
+<!-- 6. CHISPA VOLANDO FELIZ SOBRE EL ABRAZO -->
 <g transform="translate(1470 86)">
   <g class="a-float" style="animation-delay:-.8s">
     <use href="#k-chispa-viva" x="-44" y="-44" width="88" height="88"/>
-    <g transform="translate(0 -14) rotate(-8)">
-      <polygon points="0,-10 18,-3 0,4 -18,-3" fill="#f7c631" stroke="#5b3a2a" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M0 -3 Q12 -1 14 10" fill="none" stroke="#d94238" stroke-width="1.8" stroke-linecap="round"/>
-    </g>
   </g>
 </g>
 
