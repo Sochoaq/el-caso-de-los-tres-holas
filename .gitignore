@@ -8,3 +8,7 @@ Thumbs.db
 
 # PDF para imprenta (versión con sangrado)
 Nuestra_Historia_IMPRENTA_interior_21.6cm.pdf
+
+# PDFs de tapa y guardas para imprenta
+Nuestra_Historia_IMPRENTA_*.pdf
+GUIA_tapa_*.pdf

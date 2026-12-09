@@ -1665,8 +1665,60 @@ if (IMPRENTA){
   st.textContent = '@page{size:21.6cm 21.6cm;margin:0}@media print{.psheet{width:21.6cm!important;height:21.6cm!important}.imprenta #print .folio{bottom:calc(4.2cqw + 3mm)!important}.imprenta #print .folio.L{left:calc(4.6cqw + 3mm)!important}.imprenta #print .folio.R{right:calc(4.6cqw + 3mm)!important}}';
   document.head.append(st);
 }
+/* Modo tapa (libro.html?tapa&lomo=9&doblez=15): la tapa dura extendida en una sola hoja,
+   doblez | contratapa | lomo | tapa | doblez. Cada cartón sobresale 3 mm del libro por
+   arriba, abajo y el canto. lomo y doblez van en mm y los confirma la imprenta; &guia
+   dibuja las líneas de doblez, lomo y cartón (solo para revisar, no para imprimir).
+   Modo guardas (libro.html?guardas): los dos pliegos de guardas, 42 × 21 cm + 3 mm de sangrado. */
+const QS = new URLSearchParams(location.search);
+const TAPA = QS.has('tapa'), GUARDAS = QS.has('guardas'), GUIA = QS.has('guia');
+const LOMO = parseFloat(QS.get('lomo')) || 9, DOBLEZ = parseFloat(QS.get('doblez')) || 15, VUELO = 3;
+const TABLA = 210 + VUELO, TAPA_W = 2 * DOBLEZ + 2 * TABLA + LOMO, TAPA_H = 2 * DOBLEZ + 210 + 2 * VUELO;
+if (TAPA || GUARDAS){
+  const st = document.createElement('style');
+  st.textContent = (TAPA ? `@page{size:${TAPA_W}mm ${TAPA_H}mm;margin:0}@media print{.psheet.tapa{width:${TAPA_W}mm!important;height:${TAPA_H}mm!important}}`
+                         : '@page{size:426mm 216mm;margin:0}@media print{.psheet.guarda{width:426mm!important;height:216mm!important}}') +
+    `#print .tapa{background-color:var(--cloth);background-image:var(--linen),linear-gradient(140deg,rgba(255,255,255,.04),rgba(0,0,0,.18));background-size:240px 240px,auto}
+     #print .tapa .cara{position:absolute;width:210mm;height:210mm}
+     #print .tapa .cloth{background:none}
+     #print .tapa .hinge{display:none}
+     #print .tapa .lomo{position:absolute;top:0;bottom:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 22%,transparent 78%,rgba(0,0,0,.16))}
+     #print .tapa .lomo p{writing-mode:vertical-rl;margin:0;white-space:nowrap;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;
+       font-size:${Math.min(LOMO * .5, 6)}mm;letter-spacing:.04em;text-shadow:0 .2mm 0 rgba(0,0,0,.6)}
+     #print .tapa .lomo svg{width:${Math.min(LOMO * .6, 7)}mm;height:${Math.min(LOMO * .6, 7)}mm;margin:4mm 0}
+     #print .tapa .g{position:absolute;border:0 dashed #ff2d55;z-index:20}
+     #print .tapa .g.v{top:0;bottom:0;border-left-width:.35mm}
+     #print .tapa .g.h{left:0;right:0;border-top-width:.35mm}
+     #print .tapa .g span{position:absolute;font:700 3mm/1 Nunito,sans-serif;color:#ff2d55;background:#fff;padding:.6mm 1mm;white-space:nowrap}`;
+  document.head.append(st);
+}
+function buildTapa(pr){
+  const mm = v => v + 'mm';
+  const ps = el('div', 'psheet tapa');
+  const back = el('div', 'cara'); back.style.cssText = `left:${mm(DOBLEZ + VUELO)};top:${mm(DOBLEZ + VUELO)}`; back.append(backExt());
+  const front = el('div', 'cara'); front.style.cssText = `left:${mm(DOBLEZ + TABLA + LOMO)};top:${mm(DOBLEZ + VUELO)}`; front.append(coverExt());
+  const lomo = el('div', 'lomo', `<svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#m-sf-flat" fill="url(#m-foil)"/></svg><p class="foil">El caso de los tres holas</p><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#m-sf-flat" fill="url(#m-foil)"/></svg>`);
+  lomo.style.cssText = `left:${mm(DOBLEZ + TABLA)};width:${mm(LOMO)}`;
+  ps.append(back, lomo, front);
+  if (GUIA){
+    const g = (cls, pos, txt) => { const d = el('div', 'g ' + cls, txt ? `<span>${txt}</span>` : ''); d.style[cls === 'v' ? 'left' : 'top'] = mm(pos); return d; };
+    ps.append(g('v', DOBLEZ, 'doblez ' + DOBLEZ + ' mm'), g('v', DOBLEZ + TABLA, 'lomo ' + LOMO + ' mm'), g('v', DOBLEZ + TABLA + LOMO),
+              g('v', TAPA_W - DOBLEZ), g('h', DOBLEZ), g('h', TAPA_H - DOBLEZ));
+  }
+  pr.append(ps);
+}
+function buildGuardas(pr){
+  for (let i = 0; i < 2; i++){
+    const ps = el('div', 'psheet guarda');
+    ps.innerHTML = '<svg viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><rect width="2000" height="1000" fill="#f4e1b0"/><rect width="2000" height="1000" fill="url(#m-guarda)"/></svg>';
+    pr.append(ps);
+  }
+}
 function buildPrint(){
   const pr = $('#print'); pr.textContent = '';
+  if (TAPA) return buildTapa(pr);
+  if (GUARDAS) return buildGuardas(pr);
   if (IMPRENTA){
     const blanca = () => { const b = el('div', 'psheet'); b.style.background = '#fff'; return b; };
     for (let p = 1; p <= P_TOTAL; p++){
