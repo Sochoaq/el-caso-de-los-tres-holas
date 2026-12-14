@@ -9,7 +9,7 @@
 //   objeto:      <g data-apoya="mesa">...</g>            (taza, plato, canasta)
 // La base del objeto (centro y ambos lados) debe caer dentro de la superficie.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -20,8 +20,9 @@ const recorte = process.argv[3] && process.argv[3].split(',').map(Number);
 const out = process.env.LUPA_OUT || join(tmpdir(), 'lupa-libro');
 mkdirSync(out, { recursive: true });
 
+const perfil = mkdtempSync(join(tmpdir(), 'prof-'));
 const port = 9300 + Math.floor(Math.random() * 500);
-const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'prof-'))}`, '--no-first-run', '--window-size=2000,1000', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${perfil}`, '--no-first-run', '--window-size=2000,1000', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 150 && !ws; i++) {
@@ -76,5 +77,10 @@ try {
     }
   }
   console.log('Capturas en ' + out);
-} finally { ws.close(); ch.kill(); }
+} finally {
+  // En Windows ch.kill() solo mata el lanzador: hay que pedirle a Chrome que se cierre.
+  await Promise.race([send('Browser.close'), sleep(3000)]);
+  ws.close(); ch.kill(); await sleep(1000);
+  try { rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch { console.log('No se pudo borrar ' + perfil); }
+}
 process.exit(fallos ? 1 : 0);
