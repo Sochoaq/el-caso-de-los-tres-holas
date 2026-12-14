@@ -54,6 +54,14 @@
       '</g>';
   }
 
+  // Ramo de pie en un florero de cobre; (x, y) es el punto donde el florero toca la mesa
+  function floreroConRamo(x, y, sc, nombre) {
+    return '<ellipse cx="' + (x + 4) + '" cy="' + y + '" rx="' + 24 * sc + '" ry="5" fill="#42312a" opacity=".35"/>' +
+      bouquet(x, y - 62 * sc, 0, sc) +
+      '<g data-apoya="mesa-ramos" data-nombre="' + nombre + '"><path d="M' + (x - 21 * sc) + ' ' + (y - 28 * sc) + ' L' + (x + 21 * sc) + ' ' + (y - 28 * sc) + ' L' + (x + 14 * sc) + ' ' + y + ' Q' + x + ' ' + (y + 4) + ' ' + (x - 14 * sc) + ' ' + y + 'Z" fill="#c47a52" stroke="#5b3a2a" stroke-width="2.6" stroke-linejoin="round"/></g>' +
+      '<path d="M' + (x - 14 * sc) + ' ' + (y - 21 * sc) + ' L' + (x - 10 * sc) + ' ' + (y - 6 * sc) + '" stroke="#f0b48c" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
+  }
+
   function diplomaFrame(x, y, w, h, rot) {
     var hw = w / 2, hh = h / 2;
     return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')">' +
@@ -549,11 +557,12 @@ ${coupleCelebration}
   <path d="M1920 472 Q1928 518 1916 566" fill="none" stroke="#d8b084" stroke-width="1.8"/>
   ${balloon(1916, 430, 35, 41, 's19c-bal-rose', 10)}
   <!-- Patas metálicas de la mesita aterrizadas sobre el piso abajo (x >= 1952 para despejar R, o mesa recogida en x=1672..1948 con faldón y patas laterales discretas) -->
-  <rect x="1672" y="564" width="276" height="20" rx="5" fill="#d9cab4" stroke="#42312a" stroke-width="2.4"/>
-  <path d="M1682 584 L1682 652 L1938 652 L1938 584 Z" fill="#2b212d" stroke="#42312a" stroke-width="2"/>
-  <path d="M1696 584 L1696 664 M1924 584 L1924 664" stroke="#3c3040" stroke-width="6" stroke-linecap="round"/>
-  ${bouquet(1736, 512, -12, 1.36)}
-  ${bouquet(1866, 522, 10, 1.32)}
+  <path data-superficie="mesa-ramos" d="M1690 558 L1930 558 L1948 588 L1672 588Z" fill="#d9cab4" stroke="#42312a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M1672 588 L1948 588 L1947 599 L1673 599Z" fill="#b9a68c" stroke="#42312a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M1682 599 L1682 652 L1938 652 L1938 599 Z" fill="#2b212d" stroke="#42312a" stroke-width="2"/>
+  <path d="M1696 602 L1696 664 M1924 602 L1924 664" stroke="#3c3040" stroke-width="6" stroke-linecap="round"/>
+  ${floreroConRamo(1752, 577, 1.3, 'florero izquierdo')}
+  ${floreroConRamo(1862, 577, 1.26, 'florero derecho')}
 </g>
 
 <!-- Arco festivo de globos (bajados ~10px para corte limpio de 3mm) + globo estrella destacado -->
@@ -573,7 +582,7 @@ ${coupleCelebration}
   ${balloon(1790, 282, 38, 42, 's19c-bal-rose', 20)}
   ${balloon(1792, 356, 36, 40, 's19c-bal-pearl', 10)}
   <!-- Globo estrella metálico negro con filo plateado, reflejos nítidos y cinta colgante -->
-  <path d="M1676 452 Q1692 508 1680 564" fill="none" stroke="#b9b1c2" stroke-width="1.7" opacity=".78"/>
+  <path d="M1676 452 Q1694 508 1698 566" fill="none" stroke="#b9b1c2" stroke-width="1.7" opacity=".78"/>
   <g transform="translate(1668 418) rotate(-14)">
     <polygon points="0,-42 12,-14 42,-12 18,8 26,38 0,20 -26,38 -18,8 -42,-12 -12,-14" fill="url(#s19c-bal-black)" stroke="#a398ad" stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M-18 -20 L-6 -7 M4 -28 L8 -14 M-28 -4 L-12 -2" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
