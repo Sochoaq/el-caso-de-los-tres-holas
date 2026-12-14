@@ -218,12 +218,15 @@
   mirr += P('M922 262 C922 228 955 214 1000 214 C1045 214 1078 228 1078 262 L1078 512 L922 512Z', 'url(#s10b-mirror)');
   mirr += '<path d="M942 292 L1035 234 M946 332 L1056 264 M958 430 L1056 372" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".68"/>';
   // mesita de tocador
-  mirr += P('M862 520 L1138 520 L1146 548 L854 548Z', '#b87a52');
-  mirr += P('M880 548 L900 548 L896 688 L880 688Z', '#8c5a3c') + P('M1100 548 L1120 548 L1120 688 L1104 688Z', '#8c5a3c');
+  mirr += P('M904 556 L918 556 L917 668 L905 668Z', '#6f4530') + P('M1082 556 L1096 556 L1095 668 L1083 668Z', '#6f4530');
+  mirr += '<path data-superficie="tocador" d="M868 514 L1132 514 L1148 548 L852 548Z" fill="#b87a52"' + OL + '/>';
+  mirr += P('M852 548 L1148 548 L1147 560 L853 560Z', '#9c6440');
+  mirr += P('M880 560 L900 560 L896 688 L880 688Z', '#8c5a3c') + P('M1100 560 L1120 560 L1120 688 L1104 688Z', '#8c5a3c');
   // tazones de tinte, brochitas y frasco sobre la mesa
-  mirr += P('M944 494 L986 494 L980 520 L950 520Z', '#f4ede4') + '<ellipse cx="965" cy="494" rx="21" ry="5.5" fill="#d97b43" stroke="' + INK + '" stroke-width="2"/>';
-  mirr += P('M1014 494 L1056 494 L1050 520 L1020 520Z', '#f4ede4') + '<ellipse cx="1035" cy="494" rx="21" ry="5.5" fill="#b79be0" stroke="' + INK + '" stroke-width="2"/>';
-  mirr += '<path d="M970 494 L992 460 M1030 494 L1012 458" stroke="#5b3a2a" stroke-width="4" stroke-linecap="round"/>';
+  mirr += '<ellipse cx="967" cy="537" rx="22" ry="5" fill="#5b3a2a" opacity=".28"/><ellipse cx="1037" cy="537" rx="22" ry="5" fill="#5b3a2a" opacity=".28"/><g transform="translate(0 17)">';
+  mirr += '<g data-apoya="tocador" data-nombre="tazón naranja">' + P('M944 494 L986 494 L980 520 L950 520Z', '#f4ede4') + '</g>' + '<ellipse cx="965" cy="494" rx="21" ry="5.5" fill="#d97b43" stroke="' + INK + '" stroke-width="2"/>';
+  mirr += '<g data-apoya="tocador" data-nombre="tazón lila">' + P('M1014 494 L1056 494 L1050 520 L1020 520Z', '#f4ede4') + '</g>' + '<ellipse cx="1035" cy="494" rx="21" ry="5.5" fill="#b79be0" stroke="' + INK + '" stroke-width="2"/>';
+  mirr += '<path d="M970 494 L992 460 M1030 494 L1012 458" stroke="#5b3a2a" stroke-width="4" stroke-linecap="round"/></g>';
   o += '<g filter="url(#k-fig)">' + mirr + '</g>';
 
   var bulbs = [
