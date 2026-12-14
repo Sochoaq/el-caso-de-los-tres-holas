@@ -266,12 +266,22 @@
   /* =========================== 6. CANASTILLA DE EMPANADAS DEL PICAFLOR + COLIBRÍ LUMINOSO =========================== */
   var emp = '';
   // pasto cálido y terracita campestre bajo la mesa
-  emp += '<ellipse cx="400" cy="918" rx="230" ry="26" fill="#3a6332" opacity=".32"/>';
-  emp += P('M210 742 L590 742 L614 786 L186 786Z', '#9b643f');
-  emp += P('M240 786 L264 786 L264 920 L240 920Z', '#74482c');
-  emp += P('M536 786 L560 786 L560 920 L536 920Z', '#74482c');
-  emp += P('M246 742 L554 742 L566 774 Q480 792 400 778 Q320 792 234 774Z', '#fff5e0');
+  emp += '<ellipse cx="400" cy="912" rx="236" ry="26" fill="#3a6332" opacity=".32"/>';
+  // mesa: patas traseras, patas delanteras, tablero con profundidad (y 712-782) y canto frontal.
+  // Todo lo que va encima debe tener la base DENTRO del tablero (lo revisa herramientas/lupa.mjs).
+  emp += P('M246 790 L264 790 L264 892 L246 892Z', '#5a3722');
+  emp += P('M536 790 L554 790 L554 892 L536 892Z', '#5a3722');
+  emp += P('M200 790 L226 790 L224 918 L202 918Z', '#74482c');
+  emp += P('M574 790 L600 790 L598 918 L576 918Z', '#74482c');
+  emp += P('M226 712 L574 712 L614 782 L186 782Z', '#9b643f', OL + ' data-superficie="mesa"');
+  emp += P('M186 782 L614 782 L612 800 L188 800Z', '#855233');
+  emp += P('M242 717 L558 717 L594 772 Q500 780 400 774 Q300 780 206 772Z', '#fff5e0');
+  // sombras de contacto sobre el mantel
+  emp += '<ellipse cx="376" cy="758" rx="84" ry="11" fill="#8c5425" opacity=".3"/>';
+  emp += '<ellipse cx="248" cy="761" rx="31" ry="8" fill="#8c5425" opacity=".3"/>';
+  emp += '<ellipse cx="524" cy="757" rx="46" ry="11" fill="#8c5425" opacity=".3"/>';
   // canastilla tejida
+  emp += '<g data-apoya="mesa" data-nombre="canasta">';
   emp += P('M276 692 L462 692 C454 742 432 762 369 762 C306 762 284 742 276 692Z', '#c98a4b');
   emp += '<path d="M286 712 Q369 726 452 712 M296 734 Q369 746 442 734 M322 694 L328 758 M369 694 L369 760 M416 694 L410 758" fill="none" stroke="#8c5425" stroke-width="2.4" stroke-linecap="round"/>';
   emp += P('M274 692 Q320 676 369 686 Q418 676 464 692 Q420 704 369 700 Q318 704 274 692Z', '#fff1cf');
@@ -285,12 +295,19 @@
       '<ellipse cx="-8" cy="1" rx="12" ry="4" fill="#ffd97d" opacity=".65"/>' +
       '</g>';
   });
-  // platito pequeño con tazón de ají + tacita caliente
-  emp += '<ellipse cx="508" cy="744" rx="44" ry="12" fill="#fcf7eb" stroke="' + INK + '" stroke-width="2.4"/>';
-  emp += P('M484 720 L532 720 C530 742 486 742 484 720Z', '#e86a42');
-  emp += '<ellipse cx="508" cy="720" rx="22" ry="5" fill="#70ad47"/>';
-  emp += P('M216 710 L254 710 C252 742 218 742 216 710Z', '#e8dfd0');
-  emp += '<path d="M254 716 Q266 716 266 726 Q266 734 252 734" fill="none" stroke="' + INK + '" stroke-width="2.6"/>';
+  emp += '</g>';
+  // platito con tazón de ají
+  emp += '<g data-apoya="mesa" data-nombre="plato del ají"><ellipse data-superficie="plato-aji" cx="520" cy="752" rx="42" ry="11" fill="#fcf7eb" stroke="' + INK + '" stroke-width="2.4"/></g>';
+  emp += '<g data-apoya="plato-aji" data-nombre="tazón del ají">' + P('M494 724 C495 742 506 754 520 754 C534 754 545 742 546 724Z', '#b9663c') + '</g>';
+  emp += '<ellipse cx="520" cy="724" rx="26" ry="7" fill="#d98a5a" stroke="' + INK + '" stroke-width="2.4"/>';
+  emp += '<ellipse cx="520" cy="725" rx="20" ry="4.6" fill="#d9452b"/>';
+  emp += '<path d="M510 724 L514 725 M521 727 L525 726 M528 723 L531 724 M517 722 L520 722" fill="none" stroke="#5f9a3c" stroke-width="2.2" stroke-linecap="round"/>';
+  // tacita de café sobre su platito
+  emp += '<g data-apoya="mesa" data-nombre="platito del café"><ellipse data-superficie="platito-cafe" cx="245" cy="756" rx="29" ry="8" fill="#fcf7eb" stroke="' + INK + '" stroke-width="2.4"/></g>';
+  emp += '<path d="M260 734 Q274 732 273 741 Q272 749 257 748" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>';
+  emp += '<g data-apoya="platito-cafe" data-nombre="tacita">' + P('M225 728 C226 746 233 758 243 758 C253 758 260 746 261 728Z', '#e8dfd0') + '</g>';
+  emp += '<ellipse cx="243" cy="728" rx="18" ry="5" fill="#fcf7eb" stroke="' + INK + '" stroke-width="2.4"/>';
+  emp += '<ellipse cx="243" cy="728.6" rx="13" ry="3" fill="#6b3f24"/>';
   o += '<g filter="url(#k-fig)">' + emp + '</g>';
 
   // matitas de pasto y flores en los campos de Pesca
